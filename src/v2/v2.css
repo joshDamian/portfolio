@@ -724,6 +724,76 @@
 .v2-root .diagram img { width: 100%; height: auto; display: block; }
 .v2-root .gallery figure.is-tall img { max-height: 70vh; width: auto; margin-inline: auto; }
 
+/* Viewport tabs above the gallery. Real buttons; the selected one is marked by
+   an underline as well as colour. */
+.v2-root .tabs { display: flex; gap: var(--s2); margin-top: var(--s5); border-bottom: 1px solid var(--line); }
+.v2-root .tabs__tab {
+  font: inherit; font-size: var(--step--1); color: var(--text-2); background: none;
+  border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: var(--s3) var(--s4); min-height: 44px; cursor: pointer;
+}
+.v2-root .tabs__tab:hover { color: var(--accent-text); }
+.v2-root .tabs__tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent-text); }
+
+/* Phone screens: 2 across on small screens, 3 from tablet width up, so a
+   whole screen fits in the window instead of filling it twice over. */
+.v2-root .gallery--phones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+@media (min-width: 760px) {
+  .v2-root .gallery--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+}
+@media (min-width: 1100px) {
+  .v2-root .gallery--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Phone captures come with a soft shadow of their own and square corners, so
+   they sit on a matte instead of running into the card edge. Flush against the
+   rounded border the shadow showed as a pale rim at every corner. */
+.v2-root .gallery--phones button.thumb { padding: var(--s3); }
+.v2-root .gallery--phones button.thumb img { border-radius: var(--r-sm); }
+@media (min-width: 760px) {
+  .v2-root .gallery--phones button.thumb { padding: var(--s4); }
+}
+
+/* A demo clip on a case study. The phone capture gets the same matte as the
+   phone gallery, and the copy beside it says in words what the clip shows. */
+.v2-root .demo { display: grid; gap: var(--s5); margin-top: var(--s5); align-items: center; }
+@media (min-width: 860px) {
+  .v2-root .demo { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--s7); }
+}
+.v2-root .demo__media {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  padding: var(--s3);
+}
+.v2-root .demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  background: #0a0f14;
+}
+.v2-root .demo figcaption {
+  padding: var(--s3) var(--s2) var(--s1);
+  font-size: var(--step--2);
+  color: var(--text-3);
+}
+.v2-root .demo__copy .h2 { margin: 0; }
+.v2-root .demo__steps {
+  margin: var(--s4) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s2);
+}
+.v2-root .demo__steps li {
+  display: flex;
+  gap: var(--s3);
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+
 .v2-root .gallery figcaption,
 .v2-root .diagram figcaption {
   display: flex;

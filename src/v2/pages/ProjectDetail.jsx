@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import projects from "../../data/projects.json";
 import { v2Routes } from "../config";
-import { asset, captionFor, gallerySpan, showcaseOf, yearOf } from "../lib/format";
+import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screensOf, yearOf } from "../lib/format";
 import { cardSize, gallerySize } from "../data/imageSizes";
 import Reveal from "../components/Reveal";
 import Lightbox from "../components/Lightbox";
@@ -11,10 +11,12 @@ export default function ProjectDetail() {
   const { id } = useParams();
   const project = projects.find((item) => item.id === id);
   const [active, setActive] = useState(null);
+  const [tab, setTab] = useState(null);
 
   // Landing on a different case study must not leave the previous lightbox open.
   useEffect(() => {
     setActive(null);
+    setTab(null);
   }, [id]);
 
   useEffect(() => {
@@ -45,10 +47,15 @@ export default function ProjectDetail() {
   }
 
   const cover = asset(project.image);
+  const video = project.video
+    ? { ...project.video, src: asset(project.video.src), poster: asset(project.video.poster) }
+    : null;
   const diagrams = (project.diagrams || []).map((item) => ({ ...item, src: asset(item.src) }));
-  let images = showcaseOf(project);
+  let screens = screensOf(project);
   // shiga-digital repeats its cover as the first showcase entry — skip it.
-  if (images.length && images[0] === cover) images = images.slice(1);
+  if (screens.length && screens[0].src === cover) screens = screens.slice(1);
+  const groups = groupByViewport(screens, project.viewportLabels);
+  const group = groups.find((item) => item.viewport === tab) || groups[0];
 
   const caseStudies = projects.filter((item) => item.id);
   const at = caseStudies.indexOf(project);
@@ -99,10 +106,6 @@ export default function ProjectDetail() {
               <dd className="meta__v">{yearOf(project.timestamp)}</dd>
             </div>
             <div className="meta__item">
-              <dt className="meta__k">Screens</dt>
-              <dd className="meta__v">{images.length}</dd>
-            </div>
-            <div className="meta__item">
               <dt className="meta__k">Role</dt>
               {/* Per-project, defaulting to what every earlier case study
                   shipped as. Bench was built solo. */}
@@ -112,6 +115,45 @@ export default function ProjectDetail() {
         </div>
       </section>
 
+      {/* A clip of the product doing the thing beats any description of it,
+          and most case studies will not have one, so it is opt-in per project
+          like the diagrams below. */}
+      {video && (
+        <Reveal className="section wrap">
+          <div className="demo">
+            <figure className="demo__media">
+              <video
+                src={video.src}
+                poster={video.poster}
+                width={video.width}
+                height={video.height}
+                controls
+                playsInline
+                preload="none"
+                aria-label={`${video.title}: ${video.intro}`}
+              />
+              {/* The copy beside the clip says what it shows, so a caption is
+                  opt-in rather than a second description of the same thing. */}
+              {video.caption && <figcaption>{video.caption}</figcaption>}
+            </figure>
+            <div className="demo__copy">
+              <h2 className="h2">{video.title}</h2>
+              <p className="muted" style={{ marginTop: "var(--s3)" }}>
+                {video.intro}
+              </p>
+              <ol className="demo__steps">
+                {video.steps.map((step, index) => (
+                  <li key={step}>
+                    <span className="fig-num">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Reveal>
+      )}
+
       {/* Only Bench has these so far, so it is opt-in per project rather than a
           section every case study grows. Two levels of the C4 model: the
           containers, then the components inside the API server. */}
@@ -119,8 +161,12 @@ export default function ProjectDetail() {
         <Reveal className="section wrap">
           <h2 className="h2">How it&rsquo;s built</h2>
           <p className="muted" style={{ fontSize: "var(--step--1)", marginTop: "var(--s2)" }}>
-            Bench runs as one Node process that holds the database, the Claude
-            sessions, the git work and the terminals. Browsers only talk to it.
+            Bench runs as one Go process that holds the API, the web app, the
+            Claude sessions, the git work and the terminals. Every client talks
+            to it: a browser, the Mac app, an Android phone or the CLI. Each
+            session is a claude process the server drives over the Agent SDK&rsquo;s
+            stream-json protocol, and the same server can drive a shared
+            browser, join a call or send work to a machine in the worker pool.
             Both diagrams use the C4 model; select one to see it full size.
           </p>
           <div className="diagram">
@@ -159,9 +205,50 @@ export default function ProjectDetail() {
           Select any screen to view it full size.
         </p>
 
-        <div className="gallery">
-          {images.map((src, index) => {
-            const caption = captionFor(src);
+        {groups.length > 1 && (
+          <div className="tabs" role="tablist" aria-label="Screens by device">
+            {groups.map((item) => {
+              const selected = item === group;
+              return (
+                <button
+                  key={item.viewport}
+                  id={`tab-${item.viewport}`}
+                  className="tabs__tab"
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls="screens-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setTab(item.viewport)}
+                  onKeyDown={(event) => {
+                    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+                    if (!step) return;
+                    event.preventDefault();
+                    const next = groups[(groups.indexOf(item) + step + groups.length) % groups.length];
+                    setTab(next.viewport);
+                    document.getElementById(`tab-${next.viewport}`)?.focus();
+                  }}
+                >
+                  {item.label} <span className="fig-num">{item.screens.length}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <div
+          id="screens-panel"
+          role={groups.length > 1 ? "tabpanel" : undefined}
+          aria-labelledby={groups.length > 1 ? `tab-${group.viewport}` : undefined}
+          className={
+            group.viewport === "phone" || isPhoneGallery(group.screens.map((item) => gallerySize(item.src)))
+              ? "gallery gallery--phones"
+              : "gallery"
+          }
+        >
+          {group.screens.map((screen, index) => {
+            const { src } = screen;
+            const caption = screen.caption || captionFor(src);
             const [width, height] = gallerySize(src);
             const span = gallerySpan(src, [width, height]);
             return (

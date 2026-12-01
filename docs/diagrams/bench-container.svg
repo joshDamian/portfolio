@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1030" viewBox="0 0 1680 1030">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1240" viewBox="0 0 1800 1240">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b6b78"/></marker></defs>
-<rect width="1680" height="1030" fill="#f2f8fb"/>
+<rect width="1800" height="1240" fill="#f2f8fb"/>
 <text x="48" y="62" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="34" font-weight="700" fill="#0c2230" text-anchor="start">Bench · Container diagram</text>
 <text x="48" y="94" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="17" font-weight="400" fill="#39505f" text-anchor="start">C4 Level 2: the parts Bench is made of, and the systems it depends on.</text>
 <text x="48" y="156" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#1d6c96" text-anchor="start" letter-spacing="1.5">Key</text>
@@ -14,109 +14,147 @@
 <text x="537.5" y="155" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="400" fill="#39505f" text-anchor="start">External system</text>
 <line x1="686" y1="150" x2="726" y2="150" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
 <text x="738" y="155" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="400" fill="#39505f" text-anchor="start">Dependency: intent, then [technology]</text>
-<rect x="290" y="230" width="690" height="730" rx="16" fill="#e3f1f8" stroke="#87ceeb" stroke-width="2" stroke-dasharray="10 7"/>
-<rect x="312" y="210" width="237.7" height="40" rx="8" fill="#1d6c96" stroke="#155578" stroke-width="1.5"/>
-<text x="328" y="237" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">Bench</text>
-<text x="404.5" y="236" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#d6ecf7" text-anchor="start">[Software system]</text>
-<rect x="30" y="310" width="210" height="150" rx="10" fill="#1d6c96" stroke="#155578" stroke-width="2"/>
-<circle cx="64" cy="344" r="10" fill="#fff"/><path d="M48 376 a16 14 0 0 1 32 0 z" fill="#fff"/>
-<text x="92" y="340" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">Developer</text>
-<text x="92" y="362" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#d6ecf7" text-anchor="start">[Person]</text>
-<text x="92" y="388" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">Codes with</text>
-<text x="92" y="408" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">Claude, from a</text>
-<text x="92" y="428" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">desk or a</text>
-<text x="92" y="448" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">phone.</text>
-<rect x="30" y="660" width="180" height="160" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
-<text x="48" y="690" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Tailscale</text>
-<text x="48" y="712" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
-<text x="48" y="738" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Private network</text>
-<text x="48" y="758" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">to the</text>
-<text x="48" y="778" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">developer's</text>
-<text x="48" y="798" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">devices.</text>
-<rect x="340" y="320" width="210" height="140" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
-<text x="358" y="350" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Web application</text>
-<text x="358" y="372" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Preact + htm]</text>
-<text x="358" y="398" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Single-page app, no</text>
-<text x="358" y="418" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">build step. Runs in</text>
-<text x="358" y="438" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">the browser.</text>
-<rect x="700" y="290" width="240" height="420" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
-<text x="718" y="320" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">API server</text>
-<text x="718" y="342" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Node.js]</text>
-<text x="718" y="368" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">One process: routes,</text>
-<text x="718" y="388" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">pairing and the event</text>
-<text x="718" y="408" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">hub. Owns the Claude</text>
-<text x="718" y="428" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">sessions, git worktrees</text>
-<text x="718" y="448" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">and terminals.</text>
-<rect x="340" y="640" width="210" height="200" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
-<text x="358" y="670" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">bench CLI</text>
-<text x="358" y="692" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Node.js]</text>
-<text x="358" y="718" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">serve, share, pair,</text>
-<text x="358" y="738" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">shell and admin</text>
-<text x="358" y="758" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">commands.</text>
-<path d="M700 784 L700 931 A120 14 0 0 0 940 931 L940 784" fill="#ffffff" stroke="#1d6c96" stroke-width="2.5"/><ellipse cx="820" cy="784" rx="120" ry="14" fill="#ffffff" stroke="#1d6c96" stroke-width="2.5"/>
-<text x="718" y="824" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Database</text>
-<text x="718" y="846" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: SQLite]</text>
-<text x="718" y="872" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Projects, tasks,</text>
-<text x="718" y="892" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">sessions and transcripts</text>
-<text x="718" y="912" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">in one file.</text>
-<rect x="1110" y="300" width="240" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
-<text x="1128" y="330" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Claude Code</text>
-<text x="1128" y="352" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
-<text x="1128" y="378" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Spawned by the Agent</text>
-<text x="1128" y="398" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">SDK: tools, permissions,</text>
-<text x="1128" y="418" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">transcript.</text>
-<rect x="1110" y="470" width="240" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
-<text x="1128" y="500" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">git &amp; GitHub</text>
-<text x="1128" y="522" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
-<text x="1128" y="548" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Local branches and</text>
-<text x="1128" y="568" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">worktrees; pull requests</text>
-<text x="1128" y="588" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">via gh.</text>
-<rect x="1110" y="640" width="240" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
-<text x="1128" y="670" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Web push services</text>
-<text x="1128" y="692" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
-<text x="1128" y="718" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Deliver notifications to</text>
-<text x="1128" y="738" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">paired devices.</text>
-<rect x="1440" y="300" width="210" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
-<text x="1458" y="330" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Model providers</text>
-<text x="1458" y="352" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
-<text x="1458" y="378" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Anthropic, DeepSeek,</text>
-<text x="1458" y="398" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">OpenRouter,</text>
-<text x="1458" y="418" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Fireworks.</text>
-<line x1="240" y1="390" x2="340" y2="390" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="290" y="364" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Uses</text>
-<text x="290" y="382" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[HTTP]</text>
-<line x1="135" y1="460" x2="135" y2="660" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="135" y="554" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">From a phone or tablet</text>
-<text x="135" y="572" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[HTTPS over the tailnet]</text>
-<line x1="210" y1="690" x2="400" y2="460" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="437" y="557" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Forwards remote traffic</text>
-<text x="437" y="575" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[tailscale serve]</text>
-<line x1="340" y1="760" x2="210" y2="760" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="275" y="730" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Publishes it</text>
-<text x="275" y="748" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[tailscale serve]</text>
-<line x1="550" y1="390" x2="700" y2="390" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="625" y="364" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Calls the API</text>
-<text x="625" y="382" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[JSON, WebSocket]</text>
-<line x1="550" y1="680" x2="700" y2="680" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="625" y="654" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Starts, pairs</text>
-<text x="625" y="672" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[bench serve; HTTP]</text>
-<line x1="550" y1="830" x2="700" y2="830" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="625" y="804" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Reads &amp; writes</text>
-<text x="625" y="822" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[node:sqlite]</text>
-<line x1="820" y1="710" x2="820" y2="770" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="830" y="730" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="start" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Reads &amp; writes</text>
-<text x="830" y="748" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="start" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[node:sqlite]</text>
-<line x1="940" y1="370" x2="1110" y2="370" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1025" y="344" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Runs sessions</text>
-<text x="1025" y="362" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[Agent SDK]</text>
-<line x1="940" y1="540" x2="1110" y2="540" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1025" y="514" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Branches &amp; PRs</text>
-<text x="1025" y="532" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[git, gh]</text>
-<line x1="940" y1="690" x2="1110" y2="690" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1025" y="664" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Notifies devices</text>
-<text x="1025" y="682" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[Web Push]</text>
-<line x1="1350" y1="370" x2="1440" y2="370" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1395" y="344" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Calls models</text>
-<text x="1395" y="362" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[HTTPS]</text>
-<text x="48" y="1000" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="400" fill="#587080" text-anchor="start">C4 model, Level 2. The components inside the API server are drawn in the Level 3 diagram.</text>
+<rect x="700" y="220" width="600" height="800" rx="16" fill="#e3f1f8" stroke="#87ceeb" stroke-width="2" stroke-dasharray="10 7"/>
+<rect x="722" y="200" width="237.7" height="40" rx="8" fill="#1d6c96" stroke="#155578" stroke-width="1.5"/>
+<text x="738" y="227" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">Bench</text>
+<text x="814.5" y="226" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#d6ecf7" text-anchor="start">[Software system]</text>
+<rect x="20" y="250" width="210" height="160" rx="10" fill="#1d6c96" stroke="#155578" stroke-width="2"/>
+<circle cx="54" cy="284" r="10" fill="#fff"/><path d="M38 316 a16 14 0 0 1 32 0 z" fill="#fff"/>
+<text x="82" y="280" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start">Developer</text>
+<text x="82" y="302" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#d6ecf7" text-anchor="start">[Person]</text>
+<text x="82" y="328" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">Runs Claude in</text>
+<text x="82" y="348" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">a browser, an</text>
+<text x="82" y="368" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#eaf4fa" text-anchor="start">app or the CLI.</text>
+<rect x="300" y="220" width="290" height="800" rx="14" fill="none" stroke="#8fc9e0" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="314" y="244" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#587080" text-anchor="start" letter-spacing="0.6">Your clients</text>
+<text x="416.8" y="244" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="12" font-weight="400" fill="#587080" text-anchor="start">[web, Mac, Android, CLI]</text>
+<rect x="325" y="265" width="240" height="150" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
+<text x="343" y="295" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Web application</text>
+<text x="343" y="317" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Preact + htm]</text>
+<text x="343" y="343" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">The reference client,</text>
+<text x="343" y="363" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">served by the server as</text>
+<text x="343" y="383" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">plain ES modules.</text>
+<rect x="325" y="445" width="240" height="180" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
+<text x="343" y="475" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Mac app</text>
+<text x="343" y="497" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: SwiftUI]</text>
+<text x="343" y="523" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Full client: sessions,</text>
+<text x="343" y="543" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">tasks and approvals.</text>
+<text x="343" y="563" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Also shares its screen,</text>
+<text x="343" y="583" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">folders, apps and what</text>
+<text x="343" y="603" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">it can run.</text>
+<rect x="325" y="650" width="240" height="180" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
+<text x="343" y="680" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Android app</text>
+<text x="343" y="702" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Kotlin, Compose]</text>
+<text x="343" y="728" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Full client: approvals,</text>
+<text x="343" y="748" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">sessions and diffs. Also</text>
+<text x="343" y="768" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">shares messages, apps,</text>
+<text x="343" y="788" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">notifications and</text>
+<text x="343" y="808" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">calendar.</text>
+<rect x="325" y="855" width="240" height="140" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
+<text x="343" y="885" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">bench CLI</text>
+<text x="343" y="907" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Node.js]</text>
+<text x="343" y="933" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Installs the service,</text>
+<text x="343" y="953" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">pairs devices, sets up</text>
+<text x="343" y="973" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Tailscale.</text>
+<rect x="730" y="270" width="540" height="460" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
+<text x="748" y="300" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Bench server</text>
+<text x="748" y="322" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Go]</text>
+<text x="748" y="348" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">One process: the API, the event hub and the web app; Claude</text>
+<text x="748" y="368" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">sessions and tasks; git; checks and loops; terminals; the</text>
+<text x="748" y="388" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">browser; devices, workers and push. A session keeps its</text>
+<text x="748" y="408" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">tasks, branches and context when you change provider.</text>
+<path d="M750 804 L750 966 A120 14 0 0 0 990 966 L990 804" fill="#ffffff" stroke="#1d6c96" stroke-width="2.5"/><ellipse cx="870" cy="804" rx="120" ry="14" fill="#ffffff" stroke="#1d6c96" stroke-width="2.5"/>
+<text x="768" y="844" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Database</text>
+<text x="768" y="866" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: SQLite]</text>
+<text x="768" y="892" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Projects, tasks,</text>
+<text x="768" y="912" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">sessions, transcripts,</text>
+<text x="768" y="932" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">devices, workers and</text>
+<text x="768" y="952" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">jobs.</text>
+<rect x="1010" y="790" width="230" height="190" rx="10" fill="#eaf5fa" stroke="#8fc9e0" stroke-width="2"/>
+<text x="1028" y="820" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#0c2230" text-anchor="start">Bench worker</text>
+<text x="1028" y="842" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d6c96" text-anchor="start">[Container: Go]</text>
+<text x="1028" y="868" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">Runs checks, renders</text>
+<text x="1028" y="888" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">and boards on machines</text>
+<text x="1028" y="908" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#39505f" text-anchor="start">you lend it.</text>
+<rect x="40" y="1040" width="240" height="150" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
+<text x="58" y="1070" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Tailscale</text>
+<text x="58" y="1092" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
+<text x="58" y="1118" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Private network that</text>
+<text x="58" y="1138" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">publishes the server to</text>
+<text x="58" y="1158" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">your other devices.</text>
+<rect x="1390" y="250" width="310" height="150" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
+<text x="1408" y="280" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Claude Code</text>
+<text x="1408" y="302" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
+<text x="1408" y="328" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">The executable the Agent SDK</text>
+<text x="1408" y="348" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">ships, run per session over its</text>
+<text x="1408" y="368" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">stream-json protocol: tools and</text>
+<text x="1408" y="388" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">approvals.</text>
+<rect x="1390" y="440" width="310" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
+<text x="1408" y="470" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Model providers</text>
+<text x="1408" y="492" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
+<text x="1408" y="518" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Anthropic, DeepSeek, OpenRouter</text>
+<text x="1408" y="538" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">and Fireworks.</text>
+<rect x="1390" y="620" width="310" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
+<text x="1408" y="650" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">git &amp; GitHub</text>
+<text x="1408" y="672" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
+<text x="1408" y="698" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Local branches, worktrees and</text>
+<text x="1408" y="718" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">merges; pull requests through</text>
+<text x="1408" y="738" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">gh.</text>
+<rect x="1390" y="800" width="310" height="140" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
+<text x="1408" y="830" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Web push services</text>
+<text x="1408" y="852" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
+<text x="1408" y="878" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">Deliver notifications to the</text>
+<text x="1408" y="898" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">web, Mac and Android apps.</text>
+<rect x="1390" y="980" width="310" height="170" rx="10" fill="#eceff2" stroke="#9aa6b2" stroke-width="2"/>
+<text x="1408" y="1010" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="18" font-weight="700" fill="#4a5560" text-anchor="start">Chromium</text>
+<text x="1408" y="1032" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="700" fill="#4a5560" text-anchor="start">[Software system]</text>
+<text x="1408" y="1058" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">One shared browser with your</text>
+<text x="1408" y="1078" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">sign-ins. Sessions drive it; you</text>
+<text x="1408" y="1098" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="15" font-weight="400" fill="#5b6672" text-anchor="start">can take over.</text>
+<line x1="230" y1="330" x2="300" y2="330" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="265" y="304" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Uses</text>
+<line x1="590" y1="340" x2="730" y2="340" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="640" y="314" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Calls the API</text>
+<text x="640" y="332" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[JSON, WebSocket]</text>
+<line x1="590" y1="475" x2="730" y2="475" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="640" y="449" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Calls the API</text>
+<text x="640" y="467" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[JSON, WebSocket]</text>
+<line x1="590" y1="570" x2="730" y2="540" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="646" y="529" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Shares screen</text>
+<text x="646" y="547" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[device link]</text>
+<line x1="590" y1="670" x2="730" y2="670" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="640" y="644" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Calls the API</text>
+<text x="640" y="662" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[JSON, WebSocket]</text>
+<line x1="590" y1="800" x2="730" y2="700" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="654" y="724" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Shares apps</text>
+<text x="654" y="742" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[device link]</text>
+<line x1="590" y1="920" x2="730" y2="730" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="650" y="799" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Pairs, installs</text>
+<text x="650" y="817" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[HTTP]</text>
+<line x1="1270" y1="340" x2="1390" y2="340" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1330" y="314" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Runs sessions</text>
+<text x="1330" y="332" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[stream-json]</text>
+<line x1="1545" y1="400" x2="1545" y2="440" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1555" y="414" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="start" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Calls models</text>
+<text x="1555" y="432" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="start" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[HTTPS]</text>
+<line x1="1270" y1="660" x2="1390" y2="690" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1316" y="649" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Branches, PRs</text>
+<text x="1316" y="667" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[git, gh]</text>
+<line x1="1270" y1="730" x2="1390" y2="865" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1320" y="783.5" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Notifies devices</text>
+<text x="1320" y="801.5" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[Web Push]</text>
+<line x1="1270" y1="730" x2="1390" y2="1045" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1300" y="895.5" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">Browser control</text>
+<text x="1300" y="913.5" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#e3f1f8" stroke-width="7" stroke-linejoin="round">[CDP]</text>
+<line x1="870" y1="730" x2="870" y2="790" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="880" y="754" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="start" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Reads and writes</text>
+<text x="880" y="772" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="start" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[SQLite, WAL]</text>
+<line x1="1125" y1="730" x2="1125" y2="790" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1135" y="754" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="start" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Sends jobs</text>
+<text x="1135" y="772" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="start" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[WebSocket]</text>
+<line x1="280" y1="1115" x2="700" y2="990" stroke="#5b6b78" stroke-width="2" marker-end="url(#ah)"/>
+<text x="496" y="1052.5" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="700" fill="#39505f" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">Forwards remote traffic</text>
+<text x="496" y="1070.5" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="13" font-weight="400" fill="#587080" text-anchor="middle" paint-order="stroke" stroke="#f2f8fb" stroke-width="7" stroke-linejoin="round">[tailscale serve]</text>
+<text x="48" y="1200" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="400" fill="#587080" text-anchor="start">C4 model, Level 2. The components inside the server are drawn in the Level 3 diagram.</text>
+<text x="48" y="1222" font-family="'DejaVu Sans','Liberation Sans',Arial,sans-serif" font-size="14" font-weight="400" fill="#587080" text-anchor="start">Remote clients reach the server over the tailnet; on its own machine the API listens on loopback.</text>
 </svg>

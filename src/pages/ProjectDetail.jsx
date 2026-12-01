@@ -28,13 +28,17 @@ export default function ProjectDetail() {
         <p className={"shrink-0 text-white/70"}>{project.timestamp}</p>
       </section>
       <section className={"flex flex-col gap-8"}>
-        {project.showcase.map((image) => (
+        {project.showcase.map((item) => {
+          const image = typeof item === "string" ? item : item.src;
+          return (
           <img
+            key={image}
             className={"rounded-2xl shadow-xl"}
             src={`${project.mediaFolder}${image}`}
             alt={project.name}
           />
-        ))}
+          );
+        })}
       </section>
       <Link
         to={v1Path("/projects")}

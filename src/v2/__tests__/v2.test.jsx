@@ -6,7 +6,7 @@ import projects from "../../data/projects.json";
 import { EXPERIENCE } from "../data/experience";
 import PINS from "../data/pins";
 import { TYPE_LABEL, pinLabel } from "../components/PinCard";
-import { yearOf, yearsOf, mailtoHref } from "../lib/format";
+import { yearOf, yearsOf, mailtoHref, groupByViewport } from "../lib/format";
 import { MY_EMAIL } from "../../constants/strings";
 
 /* App.jsx calls AOS.init() at module scope. It is a scroll-animation library
@@ -240,10 +240,10 @@ describe("v2 case study", () => {
     expect(document.querySelectorAll(".gallery figure")).toHaveLength(7);
 
     const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual([yearOf(shiga.timestamp), "7", "Development lead"]);
+    expect(meta).toEqual([yearOf(shiga.timestamp), "Development lead"]);
   });
 
-  it("shows Bench: solo role, Sep 2026, a public repo and 12 screens", () => {
+  it("shows Bench: solo role, Sep 2026, a public repo and 19 screens", () => {
     const bench = projects.find((p) => p.id === "bench");
     expect(bench).toBeTruthy();
     expect(bench.timestamp).toBe("Sep 2026");
@@ -251,19 +251,20 @@ describe("v2 case study", () => {
 
     renderAt("/projects/bench");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Bench");
-    // No cover repeated in the showcase data, so all twelve are a gallery.
-    expect(document.querySelectorAll(".gallery figure")).toHaveLength(12);
+    // Nineteen screens in all, split over two tabs: thirteen Mac, six Android.
+    expect(bench.showcase).toHaveLength(19);
+    expect(document.querySelectorAll(".gallery figure")).toHaveLength(13);
 
     // The two C4 diagrams are their own section, not a thirteenth screen.
     expect(screen.getByRole("heading", { name: /How it.s built/ })).toBeInTheDocument();
     const diagrams = document.querySelectorAll(".diagram img");
     expect(diagrams).toHaveLength(2);
-    expect(diagrams[0]).toHaveAttribute("src", "/project-images/bench/c4-container.png");
-    expect(diagrams[1]).toHaveAttribute("src", "/project-images/bench/c4-component.png");
+    expect(diagrams[0]).toHaveAttribute("src", "/project-images/bench/c4-container-v2.png");
+    expect(diagrams[1]).toHaveAttribute("src", "/project-images/bench/c4-component-v2.png");
     expect(Number(diagrams[1].getAttribute("width"))).toBeGreaterThan(0);
 
     const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual(["2026", "12", "Solo builder"]);
+    expect(meta).toEqual(["2026", "Solo builder"]);
 
     // Bench's case study points at its public repo, so the link is external
     // and says so.
@@ -274,7 +275,51 @@ describe("v2 case study", () => {
     expect(repo).toHaveAccessibleName(/opens in a new tab/);
   });
 
-  it("wires prev/next across the four case studies, wrapping", () => {
+  it("shows Bench's device-control clip, and only on Bench", () => {
+    renderAt("/projects/bench");
+    const video = document.querySelector(".demo video");
+    expect(video).toBeTruthy();
+    expect(video.getAttribute("src")).toBe(
+      "/project-images/bench/demo/bench-device-control.mp4"
+    );
+    expect(video).toHaveAttribute(
+      "poster",
+      "/project-images/bench/demo/bench-device-control-poster.jpg"
+    );
+    // Nothing downloads until a visitor presses play.
+    expect(video).toHaveAttribute("preload", "none");
+    expect(screen.getByRole("heading", { name: "Device control" })).toBeInTheDocument();
+  });
+
+  it("keeps desktop screenshots in the two-up grid, not the phone grid", () => {
+    renderAt("/projects/bench");
+    expect(document.querySelector(".gallery")).not.toHaveClass("gallery--phones");
+  });
+
+  it("groups Bench screens into labelled viewport tabs and swaps the grid", () => {
+    renderAt("/projects/bench");
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent.replace(/\d+$/, "").trim())).toEqual(["Desktop", "Mobile"]);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", tabs[0].id);
+
+    fireEvent.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(document.querySelectorAll(".gallery figure")).toHaveLength(6);
+    expect(document.querySelector(".gallery")).toHaveClass("gallery--phones");
+    expect(document.querySelector(".gallery img").getAttribute("src")).toMatch(/\/screens\/phone\//);
+
+    // Arrow keys move between tabs.
+    fireEvent.keyDown(tabs[1], { key: "ArrowLeft" });
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("shows no tabs when every screen shares one viewport", () => {
+    renderAt("/projects/shiga-digital");
+    expect(screen.queryByRole("tablist")).toBeNull();
+  });
+
+  it("wires prev/next across the case studies, wrapping", () => {
     renderAt("/projects/shiga-digital");
     const links = within(document.querySelector(".pager")).getAllByRole("link");
     expect(links[0]).toHaveAttribute(
@@ -611,5 +656,22 @@ describe("scroll on navigation", () => {
     } finally {
       window.scrollTo = original;
     }
+  });
+});
+
+describe("groupByViewport", () => {
+  it("groups in order of first appearance and applies the label map", () => {
+    const groups = groupByViewport(
+      [
+        { src: "a", viewport: "desktop" },
+        { src: "b", viewport: "phone" },
+        { src: "c", viewport: "desktop" },
+      ],
+      { phone: "Android app" },
+    );
+    expect(groups.map((g) => [g.viewport, g.label, g.screens.length])).toEqual([
+      ["desktop", "Desktop", 2],
+      ["phone", "Android app", 1],
+    ]);
   });
 });

@@ -134,6 +134,28 @@ export class Diagram {
     if (tech) this.text(lx, ly + 18, `[${tech}]`, { size: 13, fill: C.text3, anchor, halo });
   }
 
+  /* A soft, unfilled box that groups related boxes without claiming a C4
+     boundary: used for the clients, which are four containers in one place. */
+  group(x, y, w, h, name, sub) {
+    this.add(
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="${C.containerLine}" stroke-width="1.5" stroke-dasharray="7 6"/>`
+    );
+    this.text(x + 14, y + 24, name, { size: 14, weight: 700, fill: C.text3, ls: 0.6 });
+    if (sub) this.text(x + 22 + name.length * 7.9, y + 24, sub, { size: 12, fill: C.text3 });
+  }
+
+  /* An orthogonal route for a dependency that has to go around other boxes.
+     points is [[x,y], ...]; the label is drawn at labelAt with the intent on
+     the first line and [technology] under it. */
+  route(points, intent, tech, { labelAt, anchor = "middle", halo = C.bg } = {}) {
+    const d = points.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+    this.add(`<path d="${d}" fill="none" stroke="${C.arrow}" stroke-width="2" marker-end="url(#ah)"/>`);
+    if (intent && labelAt) {
+      this.text(labelAt[0], labelAt[1], intent, { size: 14, weight: 700, fill: C.text2, anchor, halo });
+      if (tech) this.text(labelAt[0], labelAt[1] + 18, `[${tech}]`, { size: 13, fill: C.text3, anchor, halo });
+    }
+  }
+
   key(x, y, items) {
     let cx = x;
     this.text(cx, y + 6, "Key", { size: 14, weight: 700, fill: C.accent, ls: 1.5 });

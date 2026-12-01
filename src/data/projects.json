@@ -1,39 +1,135 @@
 [
   {
     "name": "Bench",
-    "description": "An app for running Claude Code across your projects. You approve the edits that need a person, from your computer or your phone. I built it on my own with Preact and htm, with no build step.",
+    "description": "Bench is a workbench for Claude Code that runs on a server you control. I built it because my work with AI kept getting locked to one provider and one laptop: a usage limit or an outage stopped everything, and when I left the laptop the work stayed there. Sessions keep their tasks, branches and context across providers, and the same work opens from a Mac, phone or tablet. Bench can also use and control apps on your phone. The server is in Go; the Mac and Android apps are native, and the web client uses Preact and htm.",
     "url": "https://github.com/joshDamian/bench-ai",
-    "image": "/project-images/bench/cover-chrome.png",
+    "image": "/project-images/bench/cover-mac.png",
     "diagrams": [
       {
-        "src": "/project-images/bench/c4-container.png",
+        "src": "/project-images/bench/c4-container-v2.png",
         "caption": "Container diagram",
-        "alt": "C4 container diagram of Bench. A developer uses the web application, which calls the API server over HTTP and WebSocket; from a phone or tablet, Tailscale forwards that traffic over HTTPS. The bench CLI starts the server, publishes it with tailscale serve and pairs devices. The API server reads and writes an SQLite database, runs Claude Code sessions through the Agent SDK, uses git and gh for branches and pull requests, and sends notifications through web push services. Claude Code is what calls the model providers."
+        "alt": "C4 container diagram of Bench. A developer uses the web app, the Mac app, the Android app or the bench CLI. The web app, the Mac app and the Android app all call the Bench server over JSON and WebSocket; the Mac and Android apps are full clients and also share devices, the Mac sharing its screen, folders, apps and what it can run, the Android app sharing app messages, the calendar, contacts, texts, apps it can use and notifications. The CLI pairs devices and installs the service. The server is one Go process that reads and writes an SQLite database, sends jobs to a bench worker over WebSocket, runs the Claude Code executable the Agent SDK ships for each session over its stream-json protocol, uses git and gh, drives a shared Chromium over CDP and sends notifications through web push services. Claude Code calls the model providers. Tailscale publishes the server to remote clients."
       },
       {
-        "src": "/project-images/bench/c4-component.png",
+        "src": "/project-images/bench/c4-component-v2.png",
         "caption": "Component diagram",
-        "alt": "C4 component diagram of the Bench API server. The web application calls server.mjs, which serves metrics.mjs and terminal.mjs, sends web push notifications and delegates every operation to service.mjs. The bench CLI calls service.mjs in-process. service.mjs uses store.mjs for the SQLite database, git.mjs for git and gh, and runtime.mjs to start Claude Code sessions through the Agent SDK; runtime.mjs takes provider settings from providers.mjs, and Claude Code calls the model providers."
+        "alt": "C4 component diagram of the Bench server. Clients call the HTTP and WebSocket edge, which notifies devices through web push services and delegates every operation to the domain service. The domain service uses the store for SQLite, git and gh for worktrees and pull requests, checks and loops, and the device and meeting work. Sessions run one claude process each over the Agent SDK protocol, with provider settings and subagent routing; Claude Code calls the model providers. Bench tools read links from websites, the browser component drives a shared Chromium, and workers and jobs run on worker machines."
       }
     ],
+    "video": {
+      "src": "/project-images/bench/demo/bench-device-control.mp4",
+      "poster": "/project-images/bench/demo/bench-device-control-poster.jpg",
+      "width": 720,
+      "height": 1280,
+      "title": "Device control",
+      "intro": "One part of what Bench does: it can use and control apps on a phone. Here it books an inDrive ride. You give it the time and a set of rules; it waits, opens the app by itself, reads the fare, and takes the first driver that fits.",
+      "steps": [
+        "Ask for a ride in plain words.",
+        "Bench waits for the time you set.",
+        "Bench opens inDrive and books the ride."
+      ]
+    },
     "linkIsExternal": true,
     "timestamp": "Sep 2026",
     "id": "bench",
     "role": "Solo builder",
     "mediaFolder": "/project-images/bench",
     "showcase": [
-      "/gallery/add_a_project.png",
-      "/gallery/open_a_folder.png",
-      "/gallery/project_and_tasks.png",
-      "/gallery/approve_an_edit.png",
-      "/gallery/from_your_phone.png",
-      "/gallery/everything_waiting_on_you.png",
-      "/gallery/review_the_plan.png",
-      "/gallery/task_finished.png",
-      "/gallery/review_the_changes.png",
-      "/gallery/pair_a_phone.png",
-      "/gallery/pick_a_theme.png",
-      "/gallery/dashboard.png"
+      {
+        "src": "/screens/mac/approve_an_edit.png",
+        "viewport": "desktop",
+        "caption": "Approve an edit and see the exact diff first"
+      },
+      {
+        "src": "/screens/mac/approve_a_command.png",
+        "viewport": "desktop",
+        "caption": "Approve a command before it runs"
+      },
+      {
+        "src": "/screens/mac/command_palette.png",
+        "viewport": "desktop",
+        "caption": "Jump to any session, task or project with Cmd+K"
+      },
+      {
+        "src": "/screens/mac/review_the_diff.png",
+        "viewport": "desktop",
+        "caption": "Review every change in a task before it merges"
+      },
+      {
+        "src": "/screens/mac/task_overview.png",
+        "viewport": "desktop",
+        "caption": "See where a task stands: check, changes and cost"
+      },
+      {
+        "src": "/screens/mac/files_viewer.png",
+        "viewport": "desktop",
+        "caption": "Browse and read the project files"
+      },
+      {
+        "src": "/screens/mac/changes_and_preview_link.png",
+        "viewport": "desktop",
+        "caption": "See what changed, with a live link to the running page"
+      },
+      {
+        "src": "/screens/mac/preview_local_link.png",
+        "viewport": "desktop",
+        "caption": "Open local links in the in-app preview"
+      },
+      {
+        "src": "/screens/mac/attachment_viewer.png",
+        "viewport": "desktop",
+        "caption": "Open files Claude makes in the viewer"
+      },
+      {
+        "src": "/screens/mac/terminal_beside_the_chat.png",
+        "viewport": "desktop",
+        "caption": "A terminal in the task, beside the chat"
+      },
+      {
+        "src": "/screens/mac/model_picker.png",
+        "viewport": "desktop",
+        "caption": "Pick any model and effort"
+      },
+      {
+        "src": "/screens/mac/approval_over_any_app.png",
+        "viewport": "desktop",
+        "caption": "Approve a command over any app"
+      },
+      {
+        "src": "/screens/mac/shared_with_bench.png",
+        "viewport": "desktop",
+        "caption": "Choose what this Mac shares with Bench"
+      },
+      {
+        "src": "/screens/phone/home.png",
+        "viewport": "phone",
+        "caption": "Everything that needs you, in one place"
+      },
+      {
+        "src": "/screens/phone/approve_a_command.png",
+        "viewport": "phone",
+        "caption": "Approve a command from your phone"
+      },
+      {
+        "src": "/screens/phone/drives_a_phone_app.png",
+        "viewport": "phone",
+        "caption": "Watch Bench drive an app, then take over"
+      },
+      {
+        "src": "/screens/phone/can_reach.png",
+        "viewport": "phone",
+        "caption": "What Bench can reach, device by device"
+      },
+      {
+        "src": "/screens/phone/asks_first.png",
+        "viewport": "phone",
+        "caption": "Rules for what it asks first and what it never does"
+      },
+      {
+        "src": "/screens/phone/browser_sign_ins.png",
+        "viewport": "phone",
+        "caption": "Saved sign-ins for its browser"
+      }
     ]
   },
   {
