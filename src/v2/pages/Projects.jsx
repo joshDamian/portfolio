@@ -4,8 +4,10 @@ import projects from "../../data/visibleProjects";
 import { yearOf, yearsOf } from "../lib/format";
 import ProjectCard from "../components/ProjectCard";
 import { WORK_TYPES, projectType } from "../data/workTypes";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 export default function Projects() {
+  usePageMetadata({ title: "Projects — Joshua Avoaja", description: "A selection of products, client engagements, independent projects and experiments.", path: "/projects" });
   const [searchParams, setSearchParams] = useSearchParams();
   const type = searchParams.get("type") || "all";
   const year = searchParams.get("year") || "all";
