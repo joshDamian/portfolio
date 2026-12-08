@@ -6,6 +6,8 @@ import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screen
 import { cardSize, gallerySize } from "../data/imageSizes";
 import Reveal from "../components/Reveal";
 import Lightbox from "../components/Lightbox";
+import { CASE_STUDIES } from "../data/caseStudies";
+import { projectTypeLabel } from "../data/workTypes";
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -64,56 +66,38 @@ export default function ProjectDetail() {
 
   return (
     <>
-      <section className="wrap" style={{ paddingTop: "var(--s7)" }}>
-        <p style={{ margin: "0 0 var(--s4)" }}>
-          <Link className="navlink" to={v2Routes.projects}>
-            ← All projects
-          </Link>
-        </p>
-
-        <div className="case__cover">
-          {/* Intrinsic ratio is set by the CSS box, so no width/height here —
-              this one is above the fold and should not be lazy. */}
-          <img src={cover} alt={`${project.name} cover`} fetchpriority="high" decoding="async" />
-        </div>
-
-        <div className="case__head">
-          <span className="eyebrow">{project.timestamp}</span>
-          <h1 className="display" style={{ fontSize: "var(--step-4)" }}>
-            {project.name}
-          </h1>
-          <p className="lead" style={{ marginTop: "var(--s5)" }}>
-            {project.description}
-          </p>
-          {/* A case study usually lives in-app, but Bench's is a public repo.
-              External links say so, like the cards do. */}
-          {project.url && project.linkIsExternal && (
-            <p style={{ marginTop: "var(--s4)" }}>
-              <a
-                className="btn"
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View the repository ↗
-                <span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </p>
-          )}
-          <dl className="meta">
-            <div className="meta__item">
-              <dt className="meta__k">Year</dt>
-              <dd className="meta__v">{yearOf(project.timestamp)}</dd>
-            </div>
-            <div className="meta__item">
-              <dt className="meta__k">Role</dt>
-              {/* Per-project, defaulting to what every earlier case study
-                  shipped as. Bench was built solo. */}
-              <dd className="meta__v">{project.role || "Product engineering"}</dd>
-            </div>
+      <section className="wrap case-intro">
+        <p className="case-intro__back"><Link className="navlink" to={v2Routes.projects}>← All projects</Link></p>
+        <div className="case-intro__grid">
+          <div>
+            <span className="eyebrow">{projectTypeLabel(project)} · {yearOf(project.timestamp)}</span>
+            <h1 className="display case-intro__title">{project.name}</h1>
+            <p className="lead case-intro__lead">{project.description}</p>
+          </div>
+          <dl className="case-facts">
+            <div><dt>Role</dt><dd>{project.role || "See contribution below"}</dd></div>
+            <div><dt>Period</dt><dd>{project.timestamp}</dd></div>
+            {project.linkIsExternal && project.url && <div><dt>External link</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer">Visit project / repository ↗</a></dd></div>}
           </dl>
         </div>
+        <figure className="case-cover">
+          <img src={cover} alt={`${project.name} product cover`} fetchpriority="high" decoding="async" />
+        </figure>
       </section>
+
+      {CASE_STUDIES[project.id] && (
+        <Reveal className="wrap case-story">
+          {["context", "contribution", "approach"].filter((key) => CASE_STUDIES[project.id][key]).map((key, index) => {
+            const section = CASE_STUDIES[project.id][key];
+            return (
+              <section className="case-story__section" key={key}>
+                <span className="eyebrow">{String(index + 1).padStart(2, "0")} · {section.eyebrow}</span>
+                <div><h2 className="h2">{section.title}</h2><p>{section.body}</p></div>
+              </section>
+            );
+          })}
+        </Reveal>
+      )}
 
       {/* A clip of the product doing the thing beats any description of it,
           and most case studies will not have one, so it is opt-in per project
@@ -197,12 +181,12 @@ export default function ProjectDetail() {
       )}
 
       <Reveal className="section wrap">
-        <h2 className="h2">Screens</h2>
+        <h2 className="h2">Inside the product</h2>
         <p
           className="muted"
           style={{ fontSize: "var(--step--1)", marginTop: "var(--s2)" }}
         >
-          Select any screen to view it full size.
+          Product screens and supporting material. Select an image to view it full size.
         </p>
 
         {groups.length > 1 && (
