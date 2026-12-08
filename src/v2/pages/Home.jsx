@@ -3,7 +3,7 @@ import projects from "../../data/visibleProjects";
 import { v2Routes } from "../config";
 import Reveal from "../components/Reveal";
 import ProjectCard, { ArrowR } from "../components/ProjectCard";
-import { FEATURED_PROJECT_IDS } from "../data/portfolio";
+import { FEATURED_PROJECT_IDS, HOME_METRICS } from "../data/portfolio";
 
 const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((project) => project.id === id || project.name.toLowerCase().replaceAll(" ", "-") === id)).filter(Boolean);
 
@@ -33,6 +33,24 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Reveal className="section wrap editorial-proof" aria-label="Selected outcomes">
+        <div className="editorial-proof__heading">
+          <span className="eyebrow">A little proof</span>
+          <p>Some of the outcomes behind the work.</p>
+        </div>
+        <div className="editorial-proof__grid">
+          {HOME_METRICS.map((metric) => (
+            <article className="editorial-proof__item" key={`${metric.value}-${metric.label}`}>
+              <strong>{metric.value}</strong>
+              <span className="editorial-proof__label">{metric.label}</span>
+              <p>{metric.detail}</p>
+              <small>{metric.context}</small>
+              {metric.href ? <a href={metric.href} target="_blank" rel="noreferrer">Source: {metric.sourceLabel} ↗</a> : <small>Source: {metric.sourceLabel}</small>}
+            </article>
+          ))}
+        </div>
+      </Reveal>
 
       <Reveal className="section wrap editorial-featured">
         <div className="section-head">
