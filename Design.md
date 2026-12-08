@@ -8,7 +8,7 @@ The tokens are the `.v2-root` custom properties at the top of `src/v2/v2.css` (C
 - Type: Instrument Serif for display and figures; Geist for body and controls. IBM Plex Mono only for dates and data, never for labels.
 - Borders, not shadows, for structure. Shadows only on the pinned paper objects (the polaroid and clock) and on floating UI (menu, dialogs).
 - The radius per level is 8 / 14 / 20, plus pills for buttons and chips.
-- Smallest text: 13.9px (--step--1) for metadata. Body text is 16.96px.
+- Smallest text: 14px (--step--1, clamp from 0.875rem) for metadata such as dates, roles and captions. Body text is 16.96px (--step-0). The design gate runs with `bodyPx: 14` for this reason: metadata is a deliberate smaller step, and running text never uses it.
 
 ## Waivers
 - `overused-font`: Geist is part of the existing identity that Josh signed off on, and the brief keeps the identity. It is paired with Instrument Serif, which carries the character.

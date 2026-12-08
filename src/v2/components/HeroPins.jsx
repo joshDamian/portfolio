@@ -52,7 +52,7 @@ export default function HeroPins() {
       </figure>
 
       <p className="hero-pin hero-pin--clock">
-        <span className="hero-pin__k">Nigeria · WAT</span>
+        <span className="hero-pin__k">Nigeria, WAT</span>
         <time className="hero-pin__time" dateTime={now.toISOString()}>
           {label}
         </time>

@@ -8,7 +8,6 @@ import NotFound from "./NotFound";
 import usePageMetadata from "../hooks/usePageMetadata";
 import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screensOf, yearOf } from "../lib/format";
 import { cardSize, gallerySize } from "../data/imageSizes";
-import Reveal from "../components/Reveal";
 import Lightbox from "../components/Lightbox";
 
 export default function ProjectDetail() {
@@ -137,7 +136,7 @@ export default function ProjectDetail() {
           and most case studies will not have one, so it is opt-in per project
           like the diagrams below. */}
       {video && (
-        <Reveal className="section wrap">
+        <section className="section wrap">
           <div className="demo">
             <figure className="demo__media">
               <video
@@ -169,14 +168,14 @@ export default function ProjectDetail() {
               </ol>
             </div>
           </div>
-        </Reveal>
+        </section>
       )}
 
       {/* Only Bench has these so far, so it is opt-in per project rather than a
           section every case study grows. Two levels of the C4 model: the
           containers, then the components inside the API server. */}
       {diagrams.length > 0 && (
-        <Reveal className="section wrap">
+        <section className="section wrap">
           <h2 className="h2">How it&rsquo;s built</h2>
           <p className="muted" style={{ fontSize: "var(--step--1)", marginTop: "var(--s2)" }}>
             Bench runs as one Go process that holds the API, the web app, the
@@ -212,11 +211,11 @@ export default function ProjectDetail() {
               </figure>
             ))}
           </div>
-        </Reveal>
+        </section>
       )}
 
       {group && (
-      <Reveal className="section wrap">
+      <section className="section wrap">
         <h2 className="h2">Screens</h2>
         <p
           className="muted"
@@ -299,7 +298,7 @@ export default function ProjectDetail() {
             );
           })}
         </div>
-      </Reveal>
+      </section>
       )}
 
       {/* Explicit aria-labels: two flex children produce no whitespace in the

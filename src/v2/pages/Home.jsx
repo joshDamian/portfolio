@@ -5,7 +5,6 @@ import { HOME_LEDGER, impactOf } from "../data/impact";
 import { CATALOG, FEATURED } from "../data/work";
 import { ROLES, RECOGNITION } from "../data/career";
 import Ledger from "../components/Ledger";
-import Reveal from "../components/Reveal";
 import HeroPins from "../components/HeroPins";
 import WorkRow from "../components/WorkRow";
 import { ArrowR } from "../components/ProjectCard";
@@ -47,7 +46,7 @@ export default function Home() {
         <HeroPins />
       </section>
 
-      <Reveal className="section wrap" aria-labelledby="work-title">
+      <section className="section wrap" aria-labelledby="work-title">
         <div className="section-head">
           <h2 className="h2" id="work-title">
             Selected work
@@ -63,9 +62,9 @@ export default function Home() {
             </li>
           ))}
         </ol>
-      </Reveal>
+      </section>
 
-      <Reveal className="section wrap home-split" aria-label="Experience and recognition">
+      <section className="section wrap home-split" aria-label="Experience and recognition">
         <div>
           <div className="section-head">
             <h2 className="h2">Experience</h2>
@@ -110,7 +109,7 @@ export default function Home() {
             ))}
           </ul>
         </div>
-      </Reveal>
+      </section>
 
       <section className="section wrap">
         <div className="closer">

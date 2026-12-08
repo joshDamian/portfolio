@@ -1,0 +1,9 @@
+{
+  "routes": ["/", "/projects", "/projects/azza", "/projects/bench", "/projects/shiga-digital", "/about", "/contact", "/does-not-exist"],
+  "themes": ["light"],
+  "grid": 4,
+  "bodyPx": 14,
+  "wait": 30000,
+  "ignore": ["#root"],
+  "_ignoreReason": "#root: React 17 attaches its delegated event listeners to the root container, so the gate sees a 'clickable div'. The real controls inside are buttons and links."
+}

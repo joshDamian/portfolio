@@ -33,6 +33,7 @@
   --accent-ink: #06202b;      /* on skyblue: 9.65:1 */
   --accent-text: #1d6c96;     /* 5.4:1 */
   --accent-soft: rgba(135, 206, 235, 0.28);
+  --accent-hover: #74c3e4;     /* primary button hover fill */
 
   /* Translucent chrome over content (nav, mobile menu, image tags) */
   --chrome: rgba(242, 248, 251, 0.8);
@@ -44,7 +45,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --step--2: clamp(0.7rem, 0.69rem + 0.05vw, 0.74rem);
-  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.87rem);
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.93rem); /* 14px floor for metadata, see Design.md */
   --step-0: clamp(0.98rem, 0.95rem + 0.15vw, 1.06rem);
   --step-1: clamp(1.12rem, 1.07rem + 0.25vw, 1.28rem);
   --step-2: clamp(1.35rem, 1.25rem + 0.5vw, 1.7rem);
@@ -153,7 +154,7 @@
 .v2-root .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: var(--s2);
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 400;
@@ -172,7 +173,7 @@
 
 .v2-root .navlink {
   position: relative;
-  padding: 0.4rem 0.1rem;
+  padding: var(--s2) 0;
   color: var(--text-2);
   font-size: var(--step--1);
   font-weight: 500;
@@ -204,7 +205,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--r-sm);
   color: var(--text);
-  padding: 0.45rem 0.6rem;
+  padding: var(--s2) var(--s3);
   cursor: pointer;
   font: inherit;
   font-size: var(--step--1);
@@ -303,7 +304,7 @@
   font-family: inherit;
   font-size: var(--step--1);
   font-weight: 500;
-  padding: 0.7rem 1.15rem;
+  padding: var(--s3) var(--s5);
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: transparent;
@@ -324,7 +325,7 @@
   color: var(--accent-ink);
   font-weight: 600;
 }
-.v2-root .btn--accent:hover { background: #74c3e4; color: var(--accent-ink); }
+.v2-root .btn--accent:hover { background: var(--accent-hover); color: var(--accent-ink); }
 
 .v2-root .btn--quiet {
   border-color: transparent;
@@ -407,7 +408,7 @@
   clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
 }
 @keyframes v2-settle {
-  from { opacity: 0; transform: translateY(14px) rotate(calc(var(--r) * 2.5)); }
+  from { transform: translateY(14px) rotate(calc(var(--r) * 2.5)); }
 }
 
 .v2-root .hero-pin--photo {
@@ -487,7 +488,7 @@
 .v2-root .chip {
   font: inherit;
   font-size: var(--step--1);
-  padding: 0.35rem 0.8rem;
+  padding: var(--s2) var(--s3);
   border-radius: 999px;
   border: 1px solid var(--line);
   background: transparent;
@@ -671,7 +672,7 @@
   border-top: 1px solid var(--line);
   font-size: var(--step--1);
 }
-.v2-root .meta__item { display: flex; flex-direction: column; gap: 0.2rem; }
+.v2-root .meta__item { display: flex; flex-direction: column; gap: var(--s1); }
 .v2-root .meta__k {
   font-size: var(--step--2);
   letter-spacing: 0.12em;
@@ -800,7 +801,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s3);
-  padding: 0.65rem 0.9rem;
+  padding: var(--s3) var(--s4);
   border-top: 1px solid var(--line);
   font-size: var(--step--2);
   color: var(--text-3);
@@ -867,7 +868,7 @@
 .v2-root .pager a {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--s1);
   padding: var(--s4);
   border: 1px solid var(--line);
   border-radius: var(--r);
@@ -1057,7 +1058,7 @@
   .v2-root .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--s8); }
 }
 
-.v2-root .contact__email { margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.v2-root .contact__email { margin: 0; display: flex; flex-direction: column; gap: var(--s1); }
 .v2-root .contact__email a { color: var(--accent-text); text-decoration: none; word-break: break-all; }
 .v2-root .contact__email a:hover { text-decoration: underline; }
 
@@ -1089,7 +1090,7 @@
   font: inherit;
   font-size: var(--step-0);
   width: 100%;
-  padding: 0.7rem 0.85rem;
+  padding: var(--s3);
   border-radius: var(--r-sm);
   border: 1px solid var(--line-strong);
   background: var(--bg-raised);

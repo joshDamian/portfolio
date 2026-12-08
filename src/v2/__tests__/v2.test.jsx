@@ -32,16 +32,19 @@ describe("v1 + v2 coexistence", () => {
     );
   });
 
-  it("serves v1 under its version prefix", () => {
+  // v1 loads lazily, so these wait for it.
+  it("serves v1 under its version prefix", async () => {
     renderAt("/v1");
     expect(document.querySelector(".v2-root")).toBeNull();
-    expect(screen.getAllByRole("heading", { level: 1 })[0]).toHaveTextContent(
+    expect((await screen.findAllByRole("heading", { level: 1 }))[0]).toHaveTextContent(
       /Software Developer/
     );
   });
 
-  it("keeps every v1 nav link inside the prefix", () => {
+  it("keeps every v1 nav link inside the prefix", async () => {
     renderAt("/v1/about");
+    const { waitFor } = await import("@testing-library/react");
+    await waitFor(() => expect(document.querySelector("aside")).toBeTruthy());
     const nav = document.querySelector("aside");
     const hrefs = within(nav)
       .getAllByRole("link")
@@ -49,8 +52,9 @@ describe("v1 + v2 coexistence", () => {
     expect(hrefs).toEqual(["/v1", "/v1/about", "/v1/projects", "/v1/contact"]);
   });
 
-  it("prefixes v1's internal case-study links but leaves external ones alone", () => {
+  it("prefixes v1's internal case-study links but leaves external ones alone", async () => {
     renderAt("/v1/projects");
+    await screen.findAllByRole("link", { name: /GlobaChain/i });
     const hrefs = Array.from(document.querySelectorAll("a")).map((a) =>
       a.getAttribute("href")
     );
@@ -125,7 +129,7 @@ describe("v2 home", () => {
     const avatar = screen.getByRole("img", { name: /Photo of Josh/ });
     expect(avatar).toHaveAttribute("width", "640");
     expect(avatar).not.toHaveAttribute("loading");
-    expect(screen.getByText("Nigeria · WAT")).toBeInTheDocument();
+    expect(screen.getByText("Nigeria, WAT")).toBeInTheDocument();
     expect(document.querySelector(".hero-pin__time").textContent).toMatch(/^\d{2}:\d{2}$/);
     expect(document.querySelector(".hero-pin__guess").textContent).toMatch(/^probably /);
   });

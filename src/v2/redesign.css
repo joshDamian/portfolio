@@ -103,14 +103,15 @@
    Without scripts or with reduced motion it is simply there. */
 @media (prefers-reduced-motion: no-preference) {
   .v2-root .hero2 .ledger__row {
-    animation: v2-ledger 0.6s var(--ease) both;
+    animation: v2-ledger 0.5s var(--ease) both;
   }
   .v2-root .hero2 .ledger__row:nth-child(2) { animation-delay: 60ms; }
   .v2-root .hero2 .ledger__row:nth-child(3) { animation-delay: 120ms; }
   .v2-root .hero2 .ledger__row:nth-child(4) { animation-delay: 180ms; }
 }
 @keyframes v2-ledger {
-  from { opacity: 0; transform: translateY(8px); }
+  /* Travel only: no fade, so the text is fully readable from the first frame. */
+  from { transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -391,3 +392,17 @@
 
 /* <picture> only adds a WebP source; it must not change layout. */
 .v2-root picture { display: contents; }
+
+/* Inline links reach the 24px touch-target floor without changing the line. */
+.v2-root .textlink,
+.v2-root .brand,
+.v2-root .footer__links a,
+.v2-root .footer__meta a,
+.v2-root .hero2__who a,
+.v2-root .prose a {
+  display: inline-block;
+  padding-block: 2px;
+}
+.v2-root .hero-pin__k { font-size: var(--step--1); }
+.v2-root .honeypot input { max-width: 100%; }
+.v2-root .hero-pin__k { text-transform: none; letter-spacing: 0; }

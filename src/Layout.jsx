@@ -1,3 +1,7 @@
+import AOS from "aos";
+import "aos/dist/aos.css";
+import "./v1.css";
+import "./App.css";
 import joshDamian from "./images/joshdamian.png";
 import { Outlet, useMatch, useResolvedPath } from "react-router-dom";
 import CustomLink from "./components/CustomLink";
@@ -86,5 +90,7 @@ function Layout() {
     </div>
   );
 }
+
+AOS.init();
 
 export default Layout;

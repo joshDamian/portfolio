@@ -1,15 +1,7 @@
 import * as React from "react";
+import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
-import Layout from "./Layout";
 import ScrollToTop from "./ScrollToTop";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Projects from "./pages/Projects";
-import AOS from "aos";
-import "./App.css";
-import "aos/dist/aos.css";
-import ProjectDetail from "./pages/ProjectDetail";
 // v2 is now the site; v1 is reachable under a version prefix. Both are driven
 // by the constants below. See src/v2/README.md.
 import { V2_BASE } from "./v2/config";
@@ -23,7 +15,15 @@ import V2ProjectDetail from "./v2/pages/ProjectDetail";
 import V2Pinboard from "./v2/pages/Pinboard";
 import V2NotFound from "./v2/pages/NotFound";
 
-AOS.init();
+/* v1 is kept for comparison only, so it loads on demand: its Tailwind
+   utilities, AOS and Poppins never ship to the v2 site. Layout.jsx brings
+   v1's stylesheets and starts AOS. */
+const Layout = lazy(() => import("./Layout"));
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 
 function App() {
   return (
@@ -32,12 +32,19 @@ function App() {
       <ScrollToTop />
       <Routes>
         {/* v1 — kept reachable under /v1. */}
-        <Route path={V1_BASE} element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:id" element={<ProjectDetail />} />
+        <Route
+          path={V1_BASE}
+          element={
+            <Suspense fallback={null}>
+              <Layout />
+            </Suspense>
+          }
+        >
+          <Route index element={<Suspense fallback={null}><Home /></Suspense>} />
+          <Route path="about" element={<Suspense fallback={null}><About /></Suspense>} />
+          <Route path="contact" element={<Suspense fallback={null}><Contact /></Suspense>} />
+          <Route path="projects" element={<Suspense fallback={null}><Projects /></Suspense>} />
+          <Route path="projects/:id" element={<Suspense fallback={null}><ProjectDetail /></Suspense>} />
         </Route>
 
         {/* v2 — the canonical site. V2_BASE is "" today, so this is "/". */}
