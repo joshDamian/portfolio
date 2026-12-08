@@ -256,11 +256,22 @@ describe("v2 case study", () => {
     expect(repo).toHaveAccessibleName(/opens in a new tab/);
   });
 
-  it("gives Azza a case study with its outcome figures and no empty gallery", () => {
+  it("tells Azza's story through its three AI layers, with figures, decisions and receipts", () => {
     renderAt("/projects/azza");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Azza");
-    const figures = Array.from(document.querySelectorAll(".case__outcome .ledger__fig")).map((el) => el.textContent);
-    expect(figures).toEqual(["12,000+", "$20M+", "9+", "~70%"]);
+    const figures = Array.from(document.querySelectorAll(".figrow__fig")).map((el) => el.textContent);
+    expect(figures).toEqual(["12,000+", "$20M+", "9+"]);
+    expect(screen.getByRole("heading", { name: "Three layers, one rule" })).toBeInTheDocument();
+    expect(Array.from(document.querySelectorAll(".arch__name")).map((el) => el.textContent)).toEqual(["Understand", "Act", "Reply"]);
+    expect(document.querySelectorAll(".dcard")).toHaveLength(4);
+    expect(document.querySelector(".dcard .dcard__main")).toHaveTextContent(/Three layers/);
+    expect(document.querySelectorAll(".tline__item").length).toBeGreaterThanOrEqual(5);
+    // Public receipts link out to the original posts.
+    const posts = document.querySelectorAll(".post");
+    expect(posts).toHaveLength(3);
+    expect(within(posts[0]).getByRole("link", { name: /View on X/ })).toHaveAttribute("href", expect.stringContaining("x.com/Afriflux_XYZ"));
+    // The private incentives spec is not quoted anywhere.
+    expect(screen.queryByText(/verify to claim/)).toBeNull();
     expect(document.querySelector(".gallery")).toBeNull();
     expect(screen.getByRole("link", { name: /Visit Azza/ })).toHaveAttribute("href", "https://www.useazza.com");
   });
@@ -274,9 +285,9 @@ describe("v2 case study", () => {
 
   it("labels each piece of evidence by kind, and cites public sources", () => {
     renderAt("/projects/shiga-digital");
-    const meta = document.querySelector(".case__outcome .ledger__meta");
-    expect(meta).toHaveTextContent("Client scale");
-    expect(within(meta).getByRole("link", { name: /Source: Shiga OTC desk/ })).toHaveAttribute("target", "_blank");
+    const receipt = document.querySelector(".receipt");
+    expect(receipt.querySelector(".receipt__kind")).toHaveTextContent("Client scale");
+    expect(within(receipt).getByRole("link", { name: /Shiga OTC desk/ })).toHaveAttribute("target", "_blank");
   });
 
   it("shows Bench's device-control clip, and only on Bench", () => {

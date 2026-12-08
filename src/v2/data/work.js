@@ -54,22 +54,75 @@ const WORK = {
     context: "Co-founded product, UseAzza",
     role: "Co-founder and CTO",
     period: "Dec 2024 – present",
-    summary: "A stablecoin bank that lives in WhatsApp. People buy, save, send and cash out dollar stablecoins in a chat.",
-    impact: ["azza-users", "azza-volume", "azza-chains", "azza-commits"],
+    summary:
+      "A stablecoin bank that lives in WhatsApp. People buy, save, send and cash out dollar stablecoins in a chat, and an AI understands what they mean.",
+    impact: ["azza-users", "azza-volume", "azza-chains"],
+    evidence: ["azza-dec-deposits", "azza-share", "azza-commits"],
     linkLabel: "Visit Azza",
     story: {
       context:
-        "Azza is a stablecoin bank for everyday people. Moving money on-chain and off-chain should be as simple as sending a message, so the bank lives in a chat people already use.",
+        "Azza is a stablecoin bank for everyday people. Moving money should be as simple as sending a message, so the bank lives in a chat people already use, and people talk to it in their own words.",
       problem:
-        "Crypto apps are hard to use, many people do not trust them with their money, and plenty of people never get access to an exchange at all.",
-      // Decisions to come from the commit history; the incentives spec is private.
+        "A chat that moves money needs an AI that understands loose, everyday phrasing, but can never be trusted with the money itself. One wrong address, balance or amount from a model is a real loss.",
+      architecture: {
+        title: "Three layers, one rule",
+        rule: "The model understands and phrases. Code decides and moves money.",
+        layers: [
+          {
+            name: "Understand",
+            what: "A model works out what the person wants and collects the missing details over several messages. Say \u201csend USDC instead\u201d and it keeps everything else you already gave.",
+          },
+          {
+            name: "Act",
+            what: "Plain code, one processor for each of 34 actions, does the money work: balances, payouts, swaps. No model decides anything in this layer.",
+          },
+          {
+            name: "Reply",
+            what: "A model turns the result into a natural WhatsApp message, in the tone of the conversation.",
+          },
+        ],
+      },
+      decisions: [
+        {
+          choice: "Three layers: a model understands, code acts, a model replies.",
+          over: "Our first version: one AI agent that read the whole conversation, picked tools and acted on its own. It was costly, and long conversations overwhelmed it with context.",
+          cost: "More moving parts, and conversation state to carry between messages, which later needed its own expiry rules.",
+        },
+        {
+          choice: "Facts about money come only from the system. The model may phrase a reply, never produce an address, balance or account number.",
+          over: "Letting the fallback model answer whatever the classifier could not place.",
+          cost: "Keyword routes to maintain, and some loose phrasings get \u201cuse this command\u201d instead of an answer.",
+        },
+        {
+          choice: "Small models for narrow tasks, and no model at all where a keyword is enough.",
+          over: "Running every step on the largest model.",
+          cost: "Narrow models misfile fields more easily, so each schema had to describe its fields precisely and the test set had to grow.",
+        },
+        {
+          choice: "Unfinished requests expire: 30 minutes for an intent, 1 hour for remembered details, 10 minutes for a pending confirmation.",
+          over: "Keeping a conversation's context until the user cancels.",
+          cost: "A user who comes back late starts some requests again. Without expiry, a days-old amount or recipient could resurface in a new payment.",
+        },
+      ],
+      timeline: [
+        { when: "Mar 2026", what: "Model providers made swappable, and \u201cno predefined action\u201d became an answer the classifier can give." },
+        { when: "Apr 2026", what: "The three layers replace the single agent. Approved past replies are retrieved as examples, so good answers teach the next ones." },
+        { when: "Apr 2026", what: "About 70% fewer tokens: smaller models for schema-bound steps, a keyword router, and a classifier list cut from 43 choices to 30." },
+        { when: "May 2026", what: "The guard: no model may produce user data. Address requests are routed before any model sees them." },
+        { when: "Jun 2026", what: "The extractor sees the question as well as the answer, so \u201cBitcoin\u201d after \u201cWhich network?\u201d lands in the right field." },
+        { when: "Aug 2026", what: "Expiry for stale requests and sessions, and the old single-agent pipeline deleted after every import was traced." },
+        { when: "Nov 2026", what: "Faster replies: payment details extracted while the classifier runs, hiding about 1.5 seconds, and every model call capped at 10 seconds." },
+      ],
+      posts: ["afriflux-dec", "sophia", "tonyy"],
       built: [
-        "Azza Bot and the API behind it.",
-        "Payouts, savings and on/off-ramp integrations with partners such as Yellow Card, Nomba and Blend.",
+        "The three-layer AI pipeline and its evaluation set.",
+        "Payout routing that scores providers on health, cost and speed, with fallbacks when one fails.",
+        "A web fallback that keeps people transacting when WhatsApp cannot deliver messages.",
         "Treasury reconciliation that matches every payout and deposit against the payment rails' own statements, day by day.",
       ],
     },
   },
+
 
   "shiga-digital": {
     type: "client",

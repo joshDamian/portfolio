@@ -2,15 +2,14 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { v2Routes } from "../config";
 import { CASE_STUDIES, typeLabel } from "../data/work";
-import Ledger from "../components/Ledger";
+import { Architecture, Decisions, FigureReceipts, PostReceipts, Timeline } from "../components/Story";
+import { impactOf } from "../data/impact";
 import Picture from "../components/Picture";
 import NotFound from "./NotFound";
 import usePageMetadata from "../hooks/usePageMetadata";
 import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screensOf, yearOf } from "../lib/format";
 import { cardSize, gallerySize } from "../data/imageSizes";
 import Lightbox from "../components/Lightbox";
-
-const STORY_PARTS = [["context"], ["client"], ["problem"], ["decisions"], ["built"], ["learned"]];
 
 function StoryPart({ title, children }) {
   return (
@@ -105,35 +104,65 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {(project.impact || []).length > 0 && (
-        <section className="section wrap case__outcome" aria-labelledby="evidence-title">
-          <h2 className="h2" id="evidence-title">The evidence</h2>
-          <Ledger ids={project.impact} size="md" label={`${project.title}: evidence`} showKind showSource />
+      {impactOf(project.impact).length > 0 && (
+        <section className="wrap case__figs" aria-label={`${project.title} in numbers`}>
+          <dl className="figrow">
+            {impactOf(project.impact).map((item) => (
+              <div key={item.value + item.short}>
+                <dt className="figrow__fig">{item.value}</dt>
+                <dd>{item.label}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
 
-      {STORY_PARTS.some(([key]) => story[key]) && (
-        <section className="section wrap story2" aria-label="The story">
+      {(story.context || story.client || story.problem) && (
+        <section className="section wrap story2" aria-label="Context">
           {story.context && <StoryPart title="Context">{<p>{story.context}</p>}</StoryPart>}
           {story.client && <StoryPart title="The client">{<p>{story.client}</p>}</StoryPart>}
           {story.problem && <StoryPart title="The problem">{<p>{story.problem}</p>}</StoryPart>}
-          {story.decisions && (
-            <StoryPart title="Decisions">
-              <ul className="decisions">
-                {story.decisions.map((item) => (
-                  <li className="decision" key={item.choice}>
-                    <p className="decision__choice">{item.choice}</p>
-                    {item.why && <p className="decision__why">{item.why}</p>}
-                    {item.tradeoff && (
-                      <p className="decision__cost">
-                        <span className="decision__label">Trade-off:</span> {item.tradeoff}
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </StoryPart>
+        </section>
+      )}
+
+      {story.architecture && (
+        <section className="section wrap" aria-labelledby="arch-title">
+          <div className="inkpanel">
+            <h2 className="inkpanel__title" id="arch-title">{story.architecture.title}</h2>
+            <Architecture data={story.architecture} />
+          </div>
+        </section>
+      )}
+
+      {story.decisions && (
+        <section className="section wrap" aria-labelledby="decisions-title">
+          <h2 className="h2 sec-title" id="decisions-title">Decisions</h2>
+          <Decisions items={story.decisions} />
+        </section>
+      )}
+
+      {story.timeline && (
+        <section className="section wrap" aria-labelledby="timeline-title">
+          <h2 className="h2 sec-title" id="timeline-title">How it matured</h2>
+          <Timeline items={story.timeline} />
+        </section>
+      )}
+
+      {((project.evidence || []).length > 0 || (story.posts || []).length > 0 || (!project.evidence && (project.impact || []).length > 0)) && (
+        <section className="section wrap case__outcome" aria-labelledby="evidence-title">
+          <h2 className="h2 sec-title" id="evidence-title">The evidence</h2>
+          <FigureReceipts ids={project.evidence || project.impact} label={`${project.title}: figures and their sources`} />
+          {story.posts && (
+            <>
+              <h3 className="sub-title">What people say</h3>
+              <PostReceipts ids={story.posts} label={`${project.title}: public posts`} />
+            </>
           )}
+        </section>
+      )}
+
+      {(story.built || story.learned) && (
+        <section className="section wrap story2" aria-label="What I built and learned">
           {story.built && (
             <StoryPart title="What I built">
               <ul className="built">

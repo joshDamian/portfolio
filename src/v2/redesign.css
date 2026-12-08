@@ -453,3 +453,243 @@
 .v2-root .card__kind2 { display: block; margin-top: var(--s1); color: var(--text-3); }
 .v2-root .workrow__kind { margin: var(--s4) 0 0; color: var(--text-3); font-size: var(--step--1); }
 .v2-root .workrow__kind + .workrow__figures { margin-top: var(--s1); }
+
+/* ===========================================================================
+   Round 2, "confident" (locked 2026-12-08): larger figures, darker ink,
+   fewer grey labels, an ink surface for the moments that should land.
+   =========================================================================== */
+
+.v2-root .case__head2 .page-title { font-size: var(--step-5); letter-spacing: -0.03em; }
+.v2-root .case__head2 .case__lead { color: var(--text); font-size: var(--step-2); line-height: 1.4; max-width: 34ch; }
+.v2-root .sec-title { font-size: var(--step-4); margin-bottom: var(--s6); }
+.v2-root .sub-title { margin: var(--s8) 0 var(--s5); font-size: var(--step-2); font-weight: 700; letter-spacing: -0.015em; }
+
+/* Figure row under a case-study header */
+.v2-root .case__figs { margin-top: var(--s7); margin-bottom: var(--s7); }
+.v2-root .figrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin: 0; }
+@media (min-width: 760px) {
+  .v2-root .figrow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
+}
+.v2-root .figrow > div { border-top: 3px solid var(--text); padding-top: var(--s3); }
+.v2-root .figrow__fig {
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.v2-root .figrow dd { margin: var(--s2) 0 0; color: var(--text-2); max-width: 32ch; }
+
+/* The ink panel: the architecture, and anything that should land */
+.v2-root .inkpanel {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: var(--r-lg);
+  padding: var(--s7) var(--s5);
+}
+@media (min-width: 760px) { .v2-root .inkpanel { padding: var(--s8); } }
+.v2-root .inkpanel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-4);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--on-ink);
+}
+.v2-root .arch__rule {
+  margin: var(--s4) 0 0;
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--sky-on-ink);
+  max-width: 34ch;
+}
+.v2-root .arch__layers {
+  list-style: none;
+  margin: var(--s7) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+@media (min-width: 860px) {
+  .v2-root .arch__layers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); }
+}
+.v2-root .arch__layer { border-top: 1px solid var(--on-ink-line); padding-top: var(--s4); }
+.v2-root .arch__n { color: var(--on-ink-2); font-size: var(--step--1); font-weight: 600; }
+.v2-root .arch__name {
+  margin: var(--s1) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-3);
+  line-height: 1.1;
+  color: var(--on-ink);
+}
+.v2-root .arch__layer p { margin: var(--s3) 0 0; color: var(--on-ink-2); }
+
+/* Decision cards: I chose / Over / It cost (3A) */
+.v2-root .dcards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+.v2-root .dcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+@media (min-width: 860px) {
+  .v2-root .dcard { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .v2-root .dcard__col + .dcard__col { border-left: 1px solid var(--line); }
+}
+@media (max-width: 859px) {
+  .v2-root .dcard__col + .dcard__col { border-top: 1px solid var(--line); }
+}
+.v2-root .dcard__col { padding: var(--s5) var(--s5) var(--s6); }
+.v2-root .dcard__chose { background: var(--accent-soft); }
+.v2-root .dcard__k { margin: 0 0 var(--s3); font-size: var(--step--1); font-weight: 700; color: var(--text-2); }
+.v2-root .dcard__chose .dcard__k { color: var(--text); }
+.v2-root .dcard__main {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.v2-root .dcard p { margin: 0; color: var(--text-2); text-wrap: pretty; }
+.v2-root .dcard .dcard__main { color: var(--text); }
+
+/* Timeline */
+.v2-root .tline { list-style: none; margin: 0; padding: 0; }
+.v2-root .tline__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s1);
+  padding-block: var(--s4);
+  border-top: 1px solid var(--line-strong);
+}
+@media (min-width: 760px) {
+  .v2-root .tline__item { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s6); }
+}
+.v2-root .tline__when { font-weight: 700; font-variant-numeric: tabular-nums; }
+.v2-root .tline__item p { margin: 0; color: var(--text-2); max-width: 70ch; }
+
+/* Figure receipts (2A) */
+.v2-root .receipts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--s5) var(--s4);
+}
+.v2-root .receipt {
+  position: relative;
+  background: var(--receipt-paper);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  padding: var(--s5) var(--s5) var(--s4);
+  box-shadow: var(--paper-shadow);
+  display: flex;
+  flex-direction: column;
+}
+/* The torn foot of a till receipt. */
+.v2-root .receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  background: radial-gradient(circle at 6px 0, transparent 5px, var(--receipt-paper) 5.5px) repeat-x;
+  background-size: 12px 8px;
+}
+.v2-root .receipt__kind {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+.v2-root .receipt__fig {
+  margin-top: var(--s2);
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.v2-root .receipt__text { margin: var(--s3) 0 0; color: var(--text-2); flex: 1; }
+.v2-root .receipt__src {
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+.v2-root .receipt__src a { color: var(--accent-text); display: inline-block; padding-block: 2px; }
+
+/* Public receipts (2B) */
+.v2-root .posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--s4);
+}
+.v2-root .post {
+  background: var(--receipt-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: var(--s5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.v2-root .post figure { margin: 0; display: grid; gap: var(--s3); }
+.v2-root .post__who { display: flex; gap: var(--s3); align-items: center; }
+.v2-root .post__av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: none;
+}
+.v2-root .post__who b { display: block; }
+.v2-root .post__role { display: block; color: var(--text-2); font-size: var(--step--1); }
+.v2-root .post__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.25;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.v2-root .post__meta {
+  margin: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  color: var(--text-2);
+  font-size: var(--step--1);
+}
+.v2-root .post__meta a { color: var(--accent-text); font-weight: 600; display: inline-block; padding-block: 2px; }
+.v2-root .post--data { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.v2-root .post--data .post__av { background: var(--sky-on-ink); color: var(--ink); }
+.v2-root .post--data .post__role,
+.v2-root .post--data .post__meta { color: var(--on-ink-2); }
+.v2-root .post--data .post__meta a { color: var(--sky-on-ink); }
+.v2-root .post__fig {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  line-height: 1;
+  color: var(--sky-on-ink);
+}
+.v2-root .post--data .post__quote { font-family: var(--font-ui); font-size: var(--step-0); line-height: 1.5; color: var(--on-ink); }

@@ -37,6 +37,18 @@
   --media-dark: #0a0f14;       /* letterbox behind video */
   --scrim: rgba(226, 240, 247, 0.94); /* lightbox backdrop */
 
+  /* Round 2, "confident": the ink surface for moments that should land,
+     sky figures on it, and gold only for prizes. */
+  --ink: #0c2230;              /* same ink as --text, used as a surface */
+  --on-ink: #e9f5fb;           /* body text on ink: 14.6:1 */
+  --on-ink-2: #a9c4d2;         /* secondary text on ink: 8.6:1 */
+  --on-ink-line: rgba(255, 255, 255, 0.16);
+  --sky-on-ink: #87ceeb;       /* figures on ink: 9.6:1 */
+  --gold: #e7c86a;             /* prize stamps */
+  --gold-ink: #3a2c05;         /* text on gold: 8.9:1 */
+  --receipt-paper: #ffffff;    /* receipts and posts: one step brighter than --bg-raised */
+  --paper-shadow: 0 1px 0 rgba(12, 34, 48, 0.1), 0 10px 24px -18px rgba(12, 34, 48, 0.45);
+
   /* Translucent chrome over content (nav, mobile menu, image tags) */
   --chrome: rgba(242, 248, 251, 0.8);
   --chrome-solid: rgba(242, 248, 251, 0.97);
