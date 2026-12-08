@@ -146,7 +146,7 @@ describe("v2 home", () => {
 
   it("renders a measured intrinsic size on every card image", () => {
     renderAt("/");
-    const cardImages = screen.getAllByRole("article").flatMap((card) => within(card).getAllByRole("img"));
+    const cardImages = Array.from(document.querySelectorAll(".home-work__client-grid .card")).flatMap((card) => within(card).getAllByRole("img"));
     expect(cardImages).toHaveLength(4);
     cardImages.forEach((img) => {
       expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
