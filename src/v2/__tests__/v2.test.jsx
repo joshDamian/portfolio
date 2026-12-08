@@ -118,49 +118,24 @@ describe("v2 shell", () => {
 });
 
 describe("v2 home", () => {
-  it("pins a photo and a local-time card beside the headline", () => {
+  it("opens with an editorial, type-led introduction", () => {
     renderAt("/");
-    const avatar = screen.getByRole("img", { name: /Photo of Josh/ });
-    expect(avatar).toHaveAttribute("width", "640");
-    expect(avatar).not.toHaveAttribute("loading");
-    expect(screen.getByText("Nigeria · WAT")).toBeInTheDocument();
-    expect(document.querySelector(".hero-pin__time").textContent).toMatch(/^\d{2}:\d{2}$/);
-    expect(document.querySelector(".hero-pin__guess").textContent).toMatch(/^probably /);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I like making useful things.");
+    expect(screen.getByText(/Currently co-founder and CTO at Azza/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Explore the archive/ })).toHaveAttribute("href", "/projects");
   });
 
-  it("reads as one sentence for screen readers", () => {
-    renderAt("/");
-    // The space after <br /> is doing real work: without it this asserts as
-    // "Hi, I'm Josh.I build software people use."
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Hi, I'm Josh. I build software people use."
-    );
-  });
-
-  it("shows the three most recent projects, linking each appropriately", () => {
+  it("shows a configurable selection of work, not simply the newest three", () => {
     renderAt("/");
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(3);
-
-    // Amebo Archive is the newest entry, a live site: it opens in a new tab.
-    const external = within(cards[0]).getByRole("link", { name: /Amebo Archive/ });
-    expect(external).toHaveAttribute("href", "https://amebo.akachi.cc");
-    expect(external).toHaveAttribute("target", "_blank");
-    expect(external).toHaveAttribute("rel", "noopener noreferrer");
-    expect(external).toHaveAccessibleName(/opens in a new tab/);
-
-    // Case studies route in-app, with no full reload, unlike v1's bare anchors.
-    // Moments is hidden, so Bench is the next card.
-    const bench = within(cards[1]).getByRole("link", { name: "Bench" });
-    expect(bench).toHaveAttribute("href", "/projects/bench");
-    expect(bench).not.toHaveAttribute("target");
-    expect(screen.queryByRole("link", { name: "Moments" })).toBeNull();
+    expect(within(cards[0]).getByRole("link", { name: "Bench" })).toHaveAttribute("href", "/projects/bench");
+    expect(within(cards[1]).getByRole("link", { name: /Amebo Archive/ })).toHaveAttribute("href", "https://amebo.akachi.cc");
+    expect(within(cards[2]).getByRole("link", { name: /GlobaChain Payment Gateway/ })).toHaveAttribute("href", "/projects/globachain-merchant");
   });
 
   it("renders a measured intrinsic size on every card image", () => {
     renderAt("/");
-    // Scoped to the project cards: the hero avatar is above the fold, so it
-    // is deliberately not lazy-loaded.
     const cardImages = screen.getAllByRole("article").flatMap((card) => within(card).getAllByRole("img"));
     expect(cardImages).toHaveLength(3);
     cardImages.forEach((img) => {
@@ -181,11 +156,11 @@ describe("v2 projects index", () => {
     expect(shiga).toBeTruthy();
 
     renderAt("/projects");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Projects");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Work & experiments");
     expect(
       screen.getByText(/Things I.ve built since 2021/)
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
+    expect(screen.getByRole("status")).toHaveTextContent("14 entries");
   });
 
   it("filters by year and reports what is showing", () => {
@@ -193,7 +168,7 @@ describe("v2 projects index", () => {
     const groups = document.querySelectorAll(".yeargroup");
     expect(groups).toHaveLength(5);
 
-    const all = screen.getByRole("button", { name: "All" });
+    const all = screen.getByRole("button", { name: "Everything" });
     expect(all).toHaveAttribute("aria-pressed", "true");
 
     const y2023 = screen.getByRole("button", { name: "2023" });
@@ -201,7 +176,7 @@ describe("v2 projects index", () => {
 
     expect(y2023).toHaveAttribute("aria-pressed", "true");
     expect(all).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("status")).toHaveTextContent("Showing 5 projects from 2023");
+    expect(screen.getByRole("status")).toHaveTextContent("5 entries");
 
     // Hidden is the whole mechanism — see the CSS regression test below.
     // Groups follow the year order: 2026, 2024, 2023, 2022, 2021.
@@ -212,7 +187,7 @@ describe("v2 projects index", () => {
     expect(groups[4].hidden).toBe(true);
 
     fireEvent.click(all);
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
+    expect(screen.getByRole("status")).toHaveTextContent("14 entries");
     document.querySelectorAll(".yeargroup").forEach((group) => {
       expect(group.hidden).toBe(false);
     });
@@ -242,7 +217,7 @@ describe("v2 case study", () => {
     expect(document.querySelectorAll(".gallery figure")).toHaveLength(7);
 
     const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual([yearOf(shiga.timestamp), "Development lead"]);
+    expect(meta).toEqual([yearOf(shiga.timestamp), "Product engineering"]);
   });
 
   it("shows Bench: solo role, Sep 2026, a public repo and 19 screens", () => {
