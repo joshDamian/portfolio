@@ -62,27 +62,7 @@ const WORK = {
         "Azza is a stablecoin bank for everyday people. Moving money on-chain and off-chain should be as simple as sending a message, so the bank lives in a chat people already use.",
       problem:
         "Crypto apps are hard to use, many people do not trust them with their money, and plenty of people never get access to an exchange at all.",
-      decisions: [
-        {
-          choice: "Users can never earn more from an incentive than Azza earns from their activity.",
-          why: "An incentive programme on a payments product attracts wash trading by default. The rule holds at three layers: a budget check when a campaign is created, rewards tied to the fee actually paid, and a circuit breaker that pauses a campaign when payouts outrun revenue.",
-          tradeoff: "Volume campaigns pay less than they could. Milestone campaigns, such as a first cross-border payment, are favoured because they build habits.",
-        },
-        {
-          choice: "Identity checks happen when a user claims a reward, not when they earn it.",
-          why: "“You have $1.40 waiting, verify to claim” is the strongest prompt to verify a user will ever get, so every campaign also works as a verification funnel.",
-          tradeoff: "Unclaimed points needed an expiry date. Without one, a reward pool never settles.",
-        },
-        {
-          choice: "One global, versioned exchange rate for points, not a rate per campaign.",
-          why: "A point always means the same thing, so a balance like “4,200 points, about $2.10” stays honest and the ledger stays simple.",
-          tradeoff: "A campaign cannot be devalued after launch. We accepted that on purpose.",
-        },
-        {
-          choice: "An append-only ledger with exactly one writer.",
-          why: "Verification logic spread across services cannot be audited. One writer means one place for the rules and for idempotency. Corrections are new compensating entries, never edits.",
-        },
-      ],
+      // Decisions to come from the commit history; the incentives spec is private.
       built: [
         "Azza Bot and the API behind it.",
         "Payouts, savings and on/off-ramp integrations with partners such as Yellow Card, Nomba and Blend.",
