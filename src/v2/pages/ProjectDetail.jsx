@@ -109,7 +109,7 @@ export default function ProjectDetail() {
               <dt className="meta__k">Role</dt>
               {/* Per-project, defaulting to what every earlier case study
                   shipped as. Bench was built solo. */}
-              <dd className="meta__v">{project.role || "Development lead"}</dd>
+              <dd className="meta__v">{project.role || "Product engineering"}</dd>
             </div>
           </dl>
         </div>
