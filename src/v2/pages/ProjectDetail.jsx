@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import projects from "../../data/visibleProjects";
 import { v2Routes } from "../config";
+import { CASE_STUDIES, typeLabel } from "../data/work";
+import Ledger from "../components/Ledger";
+import Picture from "../components/Picture";
+import NotFound from "./NotFound";
+import usePageMetadata from "../hooks/usePageMetadata";
 import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screensOf, yearOf } from "../lib/format";
 import { cardSize, gallerySize } from "../data/imageSizes";
 import Reveal from "../components/Reveal";
@@ -9,7 +13,7 @@ import Lightbox from "../components/Lightbox";
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const project = projects.find((item) => item.id === id);
+  const project = CASE_STUDIES.find((item) => item.id === id);
   const [active, setActive] = useState(null);
   const [tab, setTab] = useState(null);
 
@@ -19,31 +23,14 @@ export default function ProjectDetail() {
     setTab(null);
   }, [id]);
 
-  useEffect(() => {
-    if (!project) return undefined;
-    const previous = document.title;
-    document.title = `${project.name} · Joshua Avoaja`;
-    return () => {
-      document.title = previous;
-    };
-  }, [project]);
+  usePageMetadata({
+    title: project ? project.title : "Project not found",
+    description: project ? project.summary : undefined,
+    path: `/projects/${id}`,
+  });
 
   if (!project) {
-    return (
-      <section className="section wrap">
-        <span className="eyebrow">Not found</span>
-        <h1 className="display" style={{ fontSize: "var(--step-4)" }}>
-          No such project
-        </h1>
-        <p className="lead" style={{ marginTop: "var(--s4)" }}>
-          Nothing here matches {id ? <code>{id}</code> : "that link"}. Try the{" "}
-          <Link to={v2Routes.projects} style={{ color: "var(--accent)" }}>
-            projects index
-          </Link>
-          .
-        </p>
-      </section>
-    );
+    return <NotFound what="project" />;
   }
 
   const cover = asset(project.image);
@@ -57,7 +44,8 @@ export default function ProjectDetail() {
   const groups = groupByViewport(screens, project.viewportLabels);
   const group = groups.find((item) => item.viewport === tab) || groups[0];
 
-  const caseStudies = projects.filter((item) => item.id);
+  const caseStudies = CASE_STUDIES;
+  const story = project.story || {};
   const at = caseStudies.indexOf(project);
   const previous = caseStudies[(at - 1 + caseStudies.length) % caseStudies.length];
   const next = caseStudies[(at + 1) % caseStudies.length];
@@ -67,53 +55,83 @@ export default function ProjectDetail() {
       <section className="wrap" style={{ paddingTop: "var(--s7)" }}>
         <p style={{ margin: "0 0 var(--s4)" }}>
           <Link className="navlink" to={v2Routes.projects}>
-            ← All projects
+            Back to all work
           </Link>
         </p>
 
-        <div className="case__cover">
-          {/* Intrinsic ratio is set by the CSS box, so no width/height here —
-              this one is above the fold and should not be lazy. */}
-          <img src={cover} alt={`${project.name} cover`} fetchpriority="high" decoding="async" />
-        </div>
-
-        <div className="case__head">
-          <span className="eyebrow">{project.timestamp}</span>
-          <h1 className="display" style={{ fontSize: "var(--step-4)" }}>
-            {project.name}
-          </h1>
-          <p className="lead" style={{ marginTop: "var(--s5)" }}>
-            {project.description}
-          </p>
-          {/* A case study usually lives in-app, but Bench's is a public repo.
-              External links say so, like the cards do. */}
+        <div className="case__head2">
+          <h1 className="display page-title">{project.title}</h1>
+          <p className="lead case__lead">{project.summary}</p>
+          <dl className="facts">
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role || "Development lead"}</dd>
+            </div>
+            <div>
+              <dt>Kind of work</dt>
+              <dd>
+                {typeLabel(project.type)}
+                {project.client ? ` for ${project.client}` : ""}
+                {project.context === "Through Blocverse" ? ", through Blocverse" : ""}
+              </dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>{project.period || project.timestamp}</dd>
+            </div>
+          </dl>
           {project.url && project.linkIsExternal && (
-            <p style={{ marginTop: "var(--s4)" }}>
-              <a
-                className="btn"
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View the repository ↗
+            <p className="case__action">
+              <a className="btn btn--accent" href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.linkLabel || (/github\.com/.test(project.url) ? "View the repository" : "Visit the site")}
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </p>
           )}
-          <dl className="meta">
-            <div className="meta__item">
-              <dt className="meta__k">Year</dt>
-              <dd className="meta__v">{yearOf(project.timestamp)}</dd>
-            </div>
-            <div className="meta__item">
-              <dt className="meta__k">Role</dt>
-              {/* Per-project, defaulting to what every earlier case study
-                  shipped as. Bench was built solo. */}
-              <dd className="meta__v">{project.role || "Development lead"}</dd>
-            </div>
-          </dl>
+        </div>
+
+        <div className="case__cover">
+          <Picture src={cover} sizes="(min-width: 1120px) 1040px, 100vw" alt={`${project.title}, cover image`} fetchpriority="high" decoding="async" />
         </div>
       </section>
+
+      {(project.impact || []).length > 0 && (
+        <section className="section wrap case__outcome" aria-labelledby="outcome-title">
+          <h2 className="h2" id="outcome-title">Outcome</h2>
+          <Ledger ids={project.impact} size="md" label={`${project.title} outcomes`} />
+        </section>
+      )}
+
+      {(story.context || story.did || story.decisions) && (
+        <section className="section wrap story" aria-label="The story">
+          {story.context && (
+            <div className="story__part">
+              <h2 className="h3">Context</h2>
+              <p>{story.context}</p>
+            </div>
+          )}
+          {story.did && (
+            <div className="story__part">
+              <h2 className="h3">What I did</h2>
+              <ul>
+                {story.did.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {story.decisions && (
+            <div className="story__part">
+              <h2 className="h3">Decisions</h2>
+              <ul>
+                {story.decisions.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* A clip of the product doing the thing beats any description of it,
           and most case studies will not have one, so it is opt-in per project
@@ -178,8 +196,9 @@ export default function ProjectDetail() {
                   onClick={() => setActive({ src: item.src, caption: item.caption })}
                   aria-label={`View the ${item.caption.toLowerCase()} full size`}
                 >
-                  <img
+                  <Picture
                     src={item.src}
+                    sizes="(min-width: 1120px) 1040px, 100vw"
                     alt={item.alt}
                     width={cardSize(item.src)[0]}
                     height={cardSize(item.src)[1]}
@@ -196,6 +215,7 @@ export default function ProjectDetail() {
         </Reveal>
       )}
 
+      {group && (
       <Reveal className="section wrap">
         <h2 className="h2">Screens</h2>
         <p
@@ -261,8 +281,9 @@ export default function ProjectDetail() {
                 >
                   {/* Measured dimensions reserve the box before decode, so the
                       gallery does not reflow as each screenshot arrives. */}
-                  <img
+                  <Picture
                     src={src}
+                    sizes={span ? "(min-width: 1120px) 1040px, 100vw" : "(min-width: 1120px) 510px, (min-width: 720px) 50vw, 100vw"}
                     alt={caption}
                     width={width}
                     height={height}
@@ -279,25 +300,26 @@ export default function ProjectDetail() {
           })}
         </div>
       </Reveal>
+      )}
 
       {/* Explicit aria-labels: two flex children produce no whitespace in the
           text alternative, so this otherwise reads as "PreviousPlotpeer". */}
       <nav className="pager wrap" aria-label="More case studies">
-        <Link to={v2Routes.caseStudy(previous.id)} aria-label={`Previous case study: ${previous.name}`}>
+        <Link to={v2Routes.caseStudy(previous.id)} aria-label={`Previous case study: ${previous.title}`}>
           <span className="pager__dir" aria-hidden="true">
             ← Previous
           </span>
-          <span className="pager__name">{previous.name}</span>
+          <span className="pager__name">{previous.title}</span>
         </Link>
         <Link
           className="pager__next"
           to={v2Routes.caseStudy(next.id)}
-          aria-label={`Next case study: ${next.name}`}
+          aria-label={`Next case study: ${next.title}`}
         >
           <span className="pager__dir" aria-hidden="true">
             Next →
           </span>
-          <span className="pager__name">{next.name}</span>
+          <span className="pager__name">{next.title}</span>
         </Link>
       </nav>
 

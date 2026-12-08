@@ -3,7 +3,9 @@ import { render, screen, within, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "../../App";
 import projects from "../../data/projects.json";
-import { EXPERIENCE } from "../data/experience";
+import { ROLES, EARLIER, RECOGNITION } from "../data/career";
+import { IMPACT, HOME_LEDGER } from "../data/impact";
+import { CATALOG, CASE_STUDIES, FEATURED } from "../data/work";
 import PINS from "../data/pins";
 import { TYPE_LABEL, pinLabel } from "../components/PinCard";
 import { yearOf, yearsOf, mailtoHref, groupByViewport } from "../lib/format";
@@ -26,7 +28,7 @@ describe("v1 + v2 coexistence", () => {
     renderAt("/");
     expect(document.querySelector(".v2-root")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Hi, I'm Josh. I build software people use."
+      "I build software people use."
     );
   });
 
@@ -85,15 +87,15 @@ describe("v2 shell", () => {
       "aria-current",
       "page"
     );
-    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute(
       "href",
       "/projects"
     );
   });
 
-  it("keeps Projects current on a nested case-study route", () => {
+  it("keeps Work current on a nested case-study route", () => {
     renderAt("/projects/shiga-digital");
-    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute(
       "aria-current",
       "page"
     );
@@ -130,40 +132,37 @@ describe("v2 home", () => {
 
   it("reads as one sentence for screen readers", () => {
     renderAt("/");
-    // The space after <br /> is doing real work: without it this asserts as
-    // "Hi, I'm Josh.I build software people use."
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Hi, I'm Josh. I build software people use."
-    );
+    // The space after <br /> keeps the two lines from running together.
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I build software people use.");
   });
 
-  it("shows the three most recent projects, linking each appropriately", () => {
+  it("leads with the impact ledger, every figure from the impact records", () => {
     renderAt("/");
-    const cards = screen.getAllByRole("article");
-    expect(cards).toHaveLength(3);
+    const ledger = document.querySelector('.hero2 dl[aria-label="Selected outcomes"]');
+    const figures = Array.from(document.querySelectorAll(".hero2 .ledger__fig")).map((el) => el.textContent);
+    expect(figures).toEqual(HOME_LEDGER.map((id) => IMPACT[id].value));
+    expect(figures).toEqual(["12,000+", "$20M+", "70%"]);
+    expect(ledger).toBeTruthy();
+    // One primary action in the hero.
+    expect(screen.getByRole("link", { name: /See the work/ })).toHaveAttribute("href", "/projects");
+  });
 
-    // Amebo Archive is the newest entry, a live site: it opens in a new tab.
-    const external = within(cards[0]).getByRole("link", { name: /Amebo Archive/ });
-    expect(external).toHaveAttribute("href", "https://amebo.akachi.cc");
-    expect(external).toHaveAttribute("target", "_blank");
-    expect(external).toHaveAttribute("rel", "noopener noreferrer");
-    expect(external).toHaveAccessibleName(/opens in a new tab/);
-
-    // Case studies route in-app, with no full reload, unlike v1's bare anchors.
-    // Moments is hidden, so Bench is the next card.
-    const bench = within(cards[1]).getByRole("link", { name: "Bench" });
-    expect(bench).toHaveAttribute("href", "/projects/bench");
-    expect(bench).not.toHaveAttribute("target");
+  it("shows the selected work in its editorial order, linking each case study", () => {
+    renderAt("/");
+    const rows = document.querySelectorAll(".workrow");
+    expect(rows).toHaveLength(FEATURED.length);
+    expect(FEATURED.map((item) => item.id)).toEqual(["azza", "bench", "globachain-merchant", "shiga-digital"]);
+    const azza = within(rows[0]).getByRole("link", { name: "Azza" });
+    expect(azza).toHaveAttribute("href", "/projects/azza");
+    expect(azza).not.toHaveAttribute("target");
     expect(screen.queryByRole("link", { name: "Moments" })).toBeNull();
   });
 
-  it("renders a measured intrinsic size on every card image", () => {
+  it("renders a measured intrinsic size on every work image", () => {
     renderAt("/");
-    // Scoped to the project cards: the hero avatar is above the fold, so it
-    // is deliberately not lazy-loaded.
-    const cardImages = screen.getAllByRole("article").flatMap((card) => within(card).getAllByRole("img"));
-    expect(cardImages).toHaveLength(3);
-    cardImages.forEach((img) => {
+    const images = Array.from(document.querySelectorAll(".workrow img"));
+    expect(images).toHaveLength(FEATURED.length);
+    images.forEach((img) => {
       expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
       expect(Number(img.getAttribute("height"))).toBeGreaterThan(0);
       expect(img).toHaveAttribute("loading", "lazy");
@@ -172,50 +171,31 @@ describe("v2 home", () => {
 });
 
 describe("v2 projects index", () => {
-  it("states the real totals and pins the year grouping", () => {
-    const shiga = projects.find((p) => p.id === "shiga-digital");
+  it("states the real total and classifies every project", () => {
     const visible = projects.filter((p) => !p.hidden);
     expect(visible).toHaveLength(14);
+    expect(CATALOG).toHaveLength(14);
     expect(yearsOf(visible)).toEqual(["2026", "2024", "2023", "2022", "2021"]);
-    expect(visible.filter((p) => yearOf(p.timestamp) === "2023")).toHaveLength(5);
-    expect(shiga).toBeTruthy();
+    CATALOG.forEach((item) => expect(item.type).toMatch(/^(product|client|independent|hackathon|early)$/));
 
     renderAt("/projects");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Projects");
-    expect(
-      screen.getByText(/Things I.ve built since 2021/)
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Work");
+    expect(screen.getByText(/14 projects since 2021/)).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
+    expect(document.querySelectorAll(".cards .card")).toHaveLength(14);
   });
 
-  it("filters by year and reports what is showing", () => {
-    renderAt("/projects");
-    const groups = document.querySelectorAll(".yeargroup");
-    expect(groups).toHaveLength(5);
+  it("filters by kind of work and keeps the filter in the URL", () => {
+    renderAt("/projects?type=client");
+    const client = screen.getByRole("button", { name: /Client work/ });
+    expect(client).toHaveAttribute("aria-pressed", "true");
+    const expected = CATALOG.filter((item) => item.type === "client").length;
+    expect(document.querySelectorAll(".cards .card")).toHaveLength(expected);
+    // Client work carries the Blocverse context and its revenue figure.
+    expect(document.querySelector(".context-note .ledger__fig")).toHaveTextContent("70%");
 
-    const all = screen.getByRole("button", { name: "All" });
-    expect(all).toHaveAttribute("aria-pressed", "true");
-
-    const y2023 = screen.getByRole("button", { name: "2023" });
-    fireEvent.click(y2023);
-
-    expect(y2023).toHaveAttribute("aria-pressed", "true");
-    expect(all).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("status")).toHaveTextContent("Showing 5 projects from 2023");
-
-    // Hidden is the whole mechanism — see the CSS regression test below.
-    // Groups follow the year order: 2026, 2024, 2023, 2022, 2021.
-    expect(groups[2].hidden).toBe(false);
-    expect(groups[0].hidden).toBe(true);
-    expect(groups[1].hidden).toBe(true);
-    expect(groups[3].hidden).toBe(true);
-    expect(groups[4].hidden).toBe(true);
-
-    fireEvent.click(all);
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
-    document.querySelectorAll(".yeargroup").forEach((group) => {
-      expect(group.hidden).toBe(false);
-    });
+    fireEvent.click(screen.getByRole("button", { name: /^All/ }));
+    expect(document.querySelectorAll(".cards .card")).toHaveLength(14);
   });
 
   /* `.yeargroup` sets `display: grid` in author CSS, which outranks the UA
@@ -231,8 +211,6 @@ describe("v2 projects index", () => {
 describe("v2 case study", () => {
   it("skips the cover repeated inside the showcase data", () => {
     const shiga = projects.find((p) => p.id === "shiga-digital");
-    // The data repeats its cover as showcase[0]; only the rest is a gallery.
-    // showcaseOf() joins mediaFolder + item, so the leading slash matters.
     expect(shiga.showcase[0]).toBe("/cover.png");
     expect(shiga.mediaFolder + shiga.showcase[0]).toBe(shiga.image);
     expect(shiga.showcase).toHaveLength(8);
@@ -241,23 +219,20 @@ describe("v2 case study", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Shiga Digital");
     expect(document.querySelectorAll(".gallery figure")).toHaveLength(7);
 
-    const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual([yearOf(shiga.timestamp), "Development lead"]);
+    const facts = Array.from(document.querySelectorAll(".facts dd")).map((el) => el.textContent);
+    expect(facts).toEqual(["Development lead", "Client work for Shiga, through Blocverse", "Jun 2023"]);
   });
 
   it("shows Bench: solo role, Sep 2026, a public repo and 19 screens", () => {
     const bench = projects.find((p) => p.id === "bench");
-    expect(bench).toBeTruthy();
     expect(bench.timestamp).toBe("Sep 2026");
     expect(bench.url).toBe("https://github.com/joshDamian/bench-ai");
 
     renderAt("/projects/bench");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Bench");
-    // Nineteen screens in all, split over two tabs: thirteen Mac, six Android.
     expect(bench.showcase).toHaveLength(19);
     expect(document.querySelectorAll(".gallery figure")).toHaveLength(13);
 
-    // The two C4 diagrams are their own section, not a thirteenth screen.
     expect(screen.getByRole("heading", { name: /How it.s built/ })).toBeInTheDocument();
     const diagrams = document.querySelectorAll(".diagram img");
     expect(diagrams).toHaveLength(2);
@@ -265,16 +240,30 @@ describe("v2 case study", () => {
     expect(diagrams[1]).toHaveAttribute("src", "/project-images/bench/c4-component-v2.png");
     expect(Number(diagrams[1].getAttribute("width"))).toBeGreaterThan(0);
 
-    const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual(["2026", "Solo builder"]);
+    const facts = Array.from(document.querySelectorAll(".facts dd")).map((el) => el.textContent);
+    expect(facts[0]).toBe("Solo builder");
+    expect(screen.getByRole("heading", { name: "What I did" })).toBeInTheDocument();
 
-    // Bench's case study points at its public repo, so the link is external
-    // and says so.
     const repo = screen.getByRole("link", { name: /View the repository/ });
-    expect(repo).toHaveAttribute("href", "https://github.com/joshDamian/bench-ai");
+    expect(repo).toHaveAttribute("href", bench.url);
     expect(repo).toHaveAttribute("target", "_blank");
-    expect(repo).toHaveAttribute("rel", "noopener noreferrer");
     expect(repo).toHaveAccessibleName(/opens in a new tab/);
+  });
+
+  it("gives Azza a case study with its outcome figures and no empty gallery", () => {
+    renderAt("/projects/azza");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Azza");
+    const figures = Array.from(document.querySelectorAll(".case__outcome .ledger__fig")).map((el) => el.textContent);
+    expect(figures).toEqual(["12,000+", "$20M+", "9+"]);
+    expect(document.querySelector(".gallery")).toBeNull();
+    expect(screen.getByRole("link", { name: /Visit Azza/ })).toHaveAttribute("href", "https://www.useazza.com");
+  });
+
+  it("leaves out story sections it has no facts for", () => {
+    renderAt("/projects/globachain-merchant");
+    expect(screen.getByRole("heading", { name: "Context" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Decisions" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Outcome" })).toBeNull();
   });
 
   it("shows Bench's device-control clip, and only on Bench", () => {
@@ -365,10 +354,14 @@ describe("v2 case study", () => {
   it("reports an unknown project rather than crashing", () => {
     renderAt("/projects/nope");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("No such project");
-    expect(screen.getByRole("link", { name: "projects index" })).toHaveAttribute(
-      "href",
-      "/projects"
-    );
+    expect(screen.getByRole("link", { name: "Go to the work" })).toHaveAttribute("href", "/projects");
+  });
+
+  it("gives unknown routes a branded not-found page inside the shell", () => {
+    renderAt("/does-not-exist");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("This page is not here");
+    expect(document.querySelector("header.nav")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Go to the work" })).toHaveAttribute("href", "/projects");
   });
 });
 
@@ -514,22 +507,16 @@ describe("v2 pinboard", () => {
 });
 
 describe("v2 about", () => {
-  it("renders every role from the data", () => {
-    expect(EXPERIENCE).toHaveLength(6);
+  it("renders every role, its impact and the recognition list", () => {
     renderAt("/about");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Me");
-    expect(document.querySelectorAll(".xp__item")).toHaveLength(6);
-    expect(document.querySelectorAll(".xp__mark")).toHaveLength(6);
-
-    expect(screen.getByRole("heading", { name: /Co-Founder & CTO/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Azza" })).toHaveAttribute(
-      "href",
-      "https://www.useazza.com"
-    );
-    expect(screen.getByRole("link", { name: "Blocverse Blog" })).toHaveAttribute(
-      "href",
-      "https://blog.blocverse.com"
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("About");
+    expect(document.querySelectorAll(".career__item")).toHaveLength(ROLES.length + EARLIER.length);
+    expect(screen.getByRole("heading", { name: /Co-founder and CTO, UseAzza/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Product Engineer, Blocverse/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Lead Software Developer/)).toBeNull();
+    const impact = Array.from(document.querySelectorAll(".career__impact strong")).map((el) => el.textContent);
+    expect(impact).toEqual(["12,000+", "$20M+", "70%"]);
+    expect(document.querySelectorAll(".awards__item")).toHaveLength(RECOGNITION.length);
   });
 
   it("copies the email and confirms it", async () => {
@@ -537,9 +524,9 @@ describe("v2 about", () => {
     Object.assign(navigator, { clipboard: { writeText } });
 
     renderAt("/about");
-    fireEvent.click(screen.getByRole("button", { name: /Copy email/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Copy address" }));
 
-    expect(await screen.findByRole("button", { name: /Copied!/ })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledWith(MY_EMAIL);
   });
 });
@@ -563,7 +550,7 @@ describe("v2 contact", () => {
     expect(within(socials).getAllByRole("link").map((a) => a.textContent)).toEqual([
       "LinkedIn ↗",
       "GitHub ↗",
-      "Twitter ↗",
+      "X ↗",
     ]);
   });
 
@@ -662,7 +649,7 @@ describe("scroll on navigation", () => {
       renderAt("/");
       scrollTo.mockClear();
       const nav = document.querySelector(".nav__links");
-      fireEvent.click(within(nav).getByRole("link", { name: "Projects" }));
+      fireEvent.click(within(nav).getByRole("link", { name: "Work" }));
       expect(scrollTo).toHaveBeenCalledWith(0, 0);
     } finally {
       window.scrollTo = original;

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { MY_EMAIL } from "../../constants/strings";
 import { CONTACT_STATUS_NOTE, mailtoHref, submitContact } from "../../utils/contact";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-josh/" },
   { label: "GitHub", href: "https://www.github.com/joshDamian" },
-  { label: "Twitter", href: "https://twitter.com/DevJosh__" },
+  { label: "X", href: "https://x.com/DevJosh__" },
 ];
 
 const FIELDS = [
@@ -17,6 +18,7 @@ const FIELDS = [
 const EMPTY = { name: "", email: "", subject: "", message: "", "bot-field": "" };
 
 export default function Contact() {
+  usePageMetadata({ title: "Contact", description: "Email Joshua Avoaja about a product, a role or an idea.", path: "/contact" });
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState("idle");
 
@@ -40,13 +42,10 @@ export default function Contact() {
 
   return (
     <section className="section wrap">
-      <span className="eyebrow">Contact</span>
-      <h1 className="display" style={{ fontSize: "var(--step-4)" }}>
-        Get in touch
-      </h1>
-      <p className="lead" style={{ marginTop: "var(--s4)" }}>
-        Have a project, an idea or a role in mind? Send me a message, or email
-        me directly.
+      <h1 className="display page-title">Get in touch</h1>
+      <p className="lead page-lead">
+        Have a product, a role or an idea in mind? Send a message, or email me
+        directly.
       </p>
 
       <div className="contact">

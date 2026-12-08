@@ -1,31 +1,19 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { MY_EMAIL } from "../../constants/strings";
 import { copyToClipboard } from "../../utils/clipboard";
-import { EXPERIENCE } from "../data/experience";
-import Icon from "../components/Icon";
-
-function Intro({ intro }) {
-  if (!intro) return null;
-  return (
-    <p className="xp__intro">
-      {intro.before}
-      {intro.link && (
-        <a
-          className="xp__link"
-          href={intro.link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icon name="up-right-from-square" className="xp__link-ico" />
-          {intro.link.label}
-        </a>
-      )}
-      {intro.after}
-    </p>
-  );
-}
+import { v2Routes } from "../config";
+import { ROLES, EARLIER, RECOGNITION } from "../data/career";
+import { impactOf } from "../data/impact";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 export default function About() {
+  usePageMetadata({
+    title: "About",
+    description:
+      "How Joshua Avoaja works, and his career: co-founder and CTO at UseAzza, product engineer at Blocverse.",
+    path: "/about",
+  });
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -34,98 +22,111 @@ export default function About() {
     return () => clearTimeout(timer);
   }, [copied]);
 
-  const handleCopy = async () => {
-    setCopied(await copyToClipboard(MY_EMAIL));
-  };
-
   return (
     <>
       <header className="section section--tight wrap">
-        <span className="eyebrow">About</span>
-        <h1 className="display" style={{ fontSize: "var(--step-4)" }}>
-          Me
-        </h1>
+        <h1 className="display page-title">About</h1>
       </header>
 
-      <section className="wrap" style={{ paddingBottom: "var(--s6)" }}>
+      <section className="wrap about-intro">
         <div className="prose">
           <p>
-            I’m a software developer. I’ve wanted to know how things work for as
-            long as I can remember, and I like building tools that make everyday
-            life a little easier. I design first: I work out how something should
-            feel to use, then build it. I’m still learning all the time.
+            I&rsquo;m a product engineer. I&rsquo;ve wanted to know how things work for as long as I can
+            remember, and I like building tools that make everyday life a little easier. I design first: I
+            work out how something should feel to use, then build it.
           </p>
           <p>
-            I’m interested in systems, in software and outside it. Most things
-            run on rules you can learn, and once you understand them you can
-            change them. Software is how I try to make the way we live and work
-            run a bit better.
+            Most of my work happens before the code: working out how the system fits together and what the
+            person using it needs. With clients, that means turning a business goal into requirements and a
+            technical design, then seeing it through to something people use.
+          </p>
+          <p>
+            I&rsquo;m interested in systems, in software and outside it. Most things run on rules you can
+            learn, and once you understand them you can change them. The lighter side of me is on the{" "}
+            <Link to={v2Routes.pinboard}>pinboard</Link>.
           </p>
         </div>
       </section>
 
-      <section className="section wrap">
-        <h2 className="h2">Career milestones</h2>
-        <ol className="xp">
-          {EXPERIENCE.map((item) => (
-            <li className="xp__item" key={`${item.company}-${item.period}`}>
-              <span className="xp__mark" aria-hidden="true">
-                <Icon name={item.icon || "briefcase"} />
-              </span>
-              <p className="xp__when">{item.period}</p>
-              <h3 className="xp__role">
-                {item.role}, <span className="xp__co">{item.company}</span>
-              </h3>
-              <Intro intro={item.intro} />
-              {item.activities && (
-                <ul className="xp__acts">
-                  {item.activities.map((activity) => (
-                    <li className="xp__act" key={activity.text}>
-                      <span className="xp__ico" aria-hidden="true">
-                        <Icon name={activity.icon} />
-                      </span>
-                      <span>
-                        {activity.text}
-                        {activity.link && (
-                          <>
-                            {" "}
-                            <a
-                              className="xp__link"
-                              href={activity.link.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <Icon name="up-right-from-square" className="xp__link-ico" />
-                              {activity.link.label}
-                            </a>
-                          </>
-                        )}
-                      </span>
-                    </li>
+      <section className="section wrap" aria-labelledby="career-title">
+        <h2 className="h2" id="career-title">
+          Career
+        </h2>
+        <ol className="career">
+          {ROLES.map((role) => (
+            <li className="career__item" key={role.org}>
+              <p className="career__when">{role.period}</p>
+              <div className="career__body">
+                <h3 className="career__role">
+                  {role.role},{" "}
+                  <a href={role.href} target="_blank" rel="noopener noreferrer">
+                    {role.org}
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </h3>
+                <p className="career__summary">{role.summary}</p>
+                {impactOf(role.impact).map((figure) => (
+                  <p className="career__impact" key={figure.value}>
+                    <strong>{figure.value}</strong> {figure.label}
+                  </p>
+                ))}
+                <ul className="career__points">
+                  {role.points.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
-              )}
+              </div>
+            </li>
+          ))}
+          {EARLIER.map((item) => (
+            <li className="career__item career__item--small" key={item.org}>
+              <p className="career__when">{item.period}</p>
+              <div className="career__body">
+                <h3 className="career__role">
+                  {item.role}, {item.org}
+                </h3>
+                <p className="career__summary">{item.text}</p>
+              </div>
             </li>
           ))}
         </ol>
       </section>
 
+      <section className="section wrap" aria-labelledby="recognition-title">
+        <h2 className="h2" id="recognition-title">
+          Recognition
+        </h2>
+        <ul className="awards awards--wide">
+          {RECOGNITION.map((award) => (
+            <li className="awards__item" key={award.event}>
+              <span className="awards__year">{award.year}</span>
+              <span className="awards__main">
+                <strong>{award.result}</strong>, {award.event}
+                <span className="awards__project">
+                  {award.project}
+                  {award.note ? `. ${award.note}` : ""}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="section wrap">
-        <div className="callout">
-          <div>
-            <p className="eyebrow" style={{ marginBottom: "var(--s2)" }}>
-              Contact
-            </p>
-            <p className="callout__email">{MY_EMAIL}</p>
-          </div>
-          <div className="callout__actions">
-            <a className="btn btn--accent" href={`mailto:${MY_EMAIL}`}>
-              <Icon name="envelope" /> Send me an email
+        <div className="closer">
+          <h2 className="h2 closer__title">Work with me</h2>
+          <p className="closer__text closer__email">{MY_EMAIL}</p>
+          <div className="closer__actions">
+            <a className="btn btn--accent" href={`mailto:${MY_EMAIL}?subject=Hello`}>
+              Email me
             </a>
-            <button className="btn" type="button" onClick={handleCopy}>
-              <Icon name={copied ? "check" : "copy"} /> {copied ? "Copied!" : "Copy email"}
+            <button className="btn" type="button" onClick={async () => setCopied(await copyToClipboard(MY_EMAIL))}>
+              {copied ? "Copied" : "Copy address"}
             </button>
           </div>
+          <p className="visually-hidden" role="status">
+            {copied ? "Email address copied" : ""}
+          </p>
         </div>
       </section>
     </>

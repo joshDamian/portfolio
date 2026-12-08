@@ -3,10 +3,11 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { v2Routes } from "./config";
 import { MY_EMAIL } from "../constants/strings";
 import "./v2.css";
+import "./redesign.css";
 
 const NAV = [
   { to: v2Routes.home, label: "Home", end: true },
-  { to: v2Routes.projects, label: "Projects" },
+  { to: v2Routes.projects, label: "Work" },
   { to: v2Routes.pinboard, label: "Pinboard" },
   { to: v2Routes.about, label: "About" },
   { to: v2Routes.contact, label: "Contact" },
@@ -15,7 +16,7 @@ const NAV = [
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-josh/" },
   { label: "GitHub", href: "https://www.github.com/joshDamian" },
-  { label: "Twitter", href: "https://twitter.com/DevJosh__" },
+  { label: "X", href: "https://x.com/DevJosh__" },
 ];
 
 export default function V2Layout() {
@@ -99,7 +100,7 @@ export default function V2Layout() {
             </nav>
           </div>
           <div className="footer__note">
-            <span>Software developer, Nigeria</span>
+            <span>Product engineer in Nigeria. Co-founder and CTO at UseAzza.</span>
             <span className="footer__meta">
               <a href={`mailto:${MY_EMAIL}`}>{MY_EMAIL}</a>
             </span>

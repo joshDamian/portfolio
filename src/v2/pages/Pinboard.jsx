@@ -1,3 +1,4 @@
+import usePageMetadata from "../hooks/usePageMetadata";
 import { useRef, useState } from "react";
 import PINS from "../data/pins";
 import { PinBody, pinLabel } from "../components/PinCard";
@@ -26,6 +27,7 @@ function shuffled(list) {
 }
 
 export default function Pinboard() {
+  usePageMetadata({ title: "Pinboard", description: "Things Joshua Avoaja likes: what he watches, listens to and gets up to.", path: "/pinboard" });
   const [pins, setPins] = useState(PINS);
   const [tidy, setTidy] = useState(false);
   const [seed, setSeed] = useState(0);
@@ -100,7 +102,6 @@ export default function Pinboard() {
   return (
     <>
       <header className="section section--tight wrap">
-        <span className="eyebrow">Pinboard</span>
         <h1 className="display" style={{ fontSize: "var(--step-4)" }}>
           Things I like, <em className="pinboard__em">mostly.</em>
         </h1>

@@ -8,7 +8,10 @@ import { useEffect, useRef, useState } from "react";
    users get the content immediately with no transform at all. */
 export default function Reveal({ as: Tag = "section", className = "", children, ...rest }) {
   const ref = useRef(null);
-  const [shown, setShown] = useState(false);
+  // Visible by default: content must not depend on a script to be seen. Only
+  // an element that starts below the fold is held back, and only once the
+  // script is running.
+  const [state, setState] = useState("static");
 
   useEffect(() => {
     const el = ref.current;
@@ -17,16 +20,15 @@ export default function Reveal({ as: Tag = "section", className = "", children, 
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduced || typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return undefined;
-    }
+    if (reduced || typeof IntersectionObserver === "undefined") return undefined;
+    if (el.getBoundingClientRect().top < window.innerHeight) return undefined;
+    setState("pending");
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setShown(true);
+            setState("in");
             observer.unobserve(entry.target);
           }
         });
@@ -38,7 +40,7 @@ export default function Reveal({ as: Tag = "section", className = "", children, 
   }, []);
 
   return (
-    <Tag ref={ref} className={`reveal${shown ? " is-in" : ""} ${className}`.trim()} {...rest}>
+    <Tag ref={ref} className={`reveal ${className}`.trim()} data-reveal={state} {...rest}>
       {children}
     </Tag>
   );

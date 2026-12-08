@@ -1,73 +1,133 @@
 import { Link } from "react-router-dom";
-import projects from "../../data/visibleProjects";
+import { MY_EMAIL } from "../../constants/strings";
 import { v2Routes } from "../config";
+import { HOME_LEDGER, impactOf } from "../data/impact";
+import { CATALOG, FEATURED } from "../data/work";
+import { ROLES, RECOGNITION } from "../data/career";
+import Ledger from "../components/Ledger";
 import Reveal from "../components/Reveal";
-import ProjectCard, { ArrowR } from "../components/ProjectCard";
 import HeroPins from "../components/HeroPins";
+import WorkRow from "../components/WorkRow";
+import { ArrowR } from "../components/ProjectCard";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 export default function Home() {
-  const recent = projects.slice(0, 3);
+  usePageMetadata({ path: "/" });
 
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero__text">
-          <span className="eyebrow">Software developer</span>
-          {/* The space after <br /> is load-bearing: without it the text
-            alternative reads "Hi, I'm Josh.I build..." — a line break
-            contributes no whitespace. */}
-          <h1 className="display">
-            Hi, I&apos;m Josh.
-            <br /> I build software people{" "}
-            <span className="hero__em">
-              use
-              {/* hand-drawn underline — decoration only */}
-              <svg
-                className="hero__scribble"
-                viewBox="0 0 200 18"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M3 12 C 40 4, 80 4, 118 9 S 176 15, 197 6" />
-              </svg>
-            </span>
+      <section className="hero2 wrap" aria-labelledby="hero-title">
+        <div className="hero2__main">
+          <p className="hero2__who">
+            Joshua Avoaja, product engineer. Co-founder and CTO at{" "}
+            <a href="https://www.useazza.com" target="_blank" rel="noopener noreferrer">
+              UseAzza
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
             .
+          </p>
+          {/* The space after <br /> keeps the text alternative from running
+              the two lines together. */}
+          <h1 className="display hero2__title" id="hero-title">
+            I build software
+            <br /> people use.
           </h1>
-          <p className="lead" style={{ marginTop: "var(--s5)" }}>
-            Most of my work happens before the code: working out how the system
-            fits together and what the person using it needs. Right now
-            that&apos;s Azza, a stablecoin bank for everyday people.
-          </p>
-          <div className="hero__actions">
+
+          <Ledger ids={HOME_LEDGER} label="Selected outcomes" />
+
+          <div className="hero2__actions">
             <Link className="btn btn--accent" to={v2Routes.projects}>
-              View projects <ArrowR />
+              See the work <ArrowR />
             </Link>
-            <Link className="btn" to={v2Routes.about}>
-              More about me
-            </Link>
+            <a className="textlink" href={`mailto:${MY_EMAIL}`}>
+              Email me
+            </a>
           </div>
-          <p className="hero__now">
-            <span className="hero__pulse" aria-hidden="true" />
-            Co-Founder &amp; CTO at UseAzza
-          </p>
         </div>
         <HeroPins />
       </section>
 
-      <Reveal className="section wrap">
+      <Reveal className="section wrap" aria-labelledby="work-title">
         <div className="section-head">
-          <h2 className="h2">Recent work</h2>
-          <Link className="navlink" to={v2Routes.projects}>
-            All projects →
+          <h2 className="h2" id="work-title">
+            Selected work
+          </h2>
+          <Link className="textlink" to={v2Routes.projects}>
+            All {CATALOG.length} projects
           </Link>
         </div>
-        <div className="cards" style={{ marginTop: "var(--s5)" }}>
-          {recent.map((project) => (
-            <ProjectCard key={project.name} project={project} />
+        <ol className="workrows">
+          {FEATURED.map((item) => (
+            <li key={item.slug}>
+              <WorkRow item={item} />
+            </li>
           ))}
+        </ol>
+      </Reveal>
+
+      <Reveal className="section wrap home-split" aria-label="Experience and recognition">
+        <div>
+          <div className="section-head">
+            <h2 className="h2">Experience</h2>
+            <Link className="textlink" to={v2Routes.about}>
+              Full career
+            </Link>
+          </div>
+          <ol className="xp2">
+            {ROLES.map((role) => (
+              <li className="xp2__item" key={role.org}>
+                <p className="xp2__when">{role.period}</p>
+                <h3 className="xp2__role">
+                  {role.role}, {role.org}
+                </h3>
+                <p className="xp2__summary">{role.summary}</p>
+                <ul className="xp2__figures">
+                  {impactOf(role.impact).map((figure) => (
+                    <li key={figure.value}>
+                      <strong>{figure.value}</strong> {figure.short}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div>
+          <h2 className="h2">Recognition</h2>
+          <ul className="awards">
+            {RECOGNITION.map((award) => (
+              <li className="awards__item" key={award.event}>
+                <span className="awards__year">{award.year}</span>
+                <span className="awards__main">
+                  <strong>{award.result}</strong>, {award.event}
+                  <span className="awards__project">
+                    {award.project}
+                    {award.note ? `. ${award.note}` : ""}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Reveal>
+
+      <section className="section wrap">
+        <div className="closer">
+          <h2 className="h2 closer__title">Have something worth building?</h2>
+          <p className="closer__text">
+            I take products from a rough idea to something people use. Tell me what you are working on.
+          </p>
+          <div className="closer__actions">
+            <a className="btn" href={`mailto:${MY_EMAIL}?subject=Hello`}>
+              Email me
+            </a>
+            <Link className="textlink" to={v2Routes.contact}>
+              Use the contact form
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -1148,16 +1148,17 @@
 
 /* ---------- Scroll reveals --------------------------------------------- */
 
-.v2-root .reveal { opacity: 0; transform: translateY(10px); }
-.v2-root .reveal.is-in {
+/* Hidden only while the script says it is pending, so the page is complete
+   without scripts. */
+.v2-root .reveal[data-reveal="pending"] { opacity: 0; transform: translateY(10px); }
+.v2-root .reveal[data-reveal="in"] {
   opacity: 1;
   transform: none;
   transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v2-root .reveal,
-  .v2-root .reveal.is-in { opacity: 1; transform: none; transition: none; }
+  .v2-root .reveal[data-reveal] { opacity: 1; transform: none; transition: none; }
   .v2-root .card:hover,
   .v2-root .btn:active { transform: none; }
   .v2-root .card:hover .card__media img { transform: none; }
