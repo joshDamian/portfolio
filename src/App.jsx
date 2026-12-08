@@ -21,6 +21,7 @@ import V2Contact from "./v2/pages/Contact";
 import V2Projects from "./v2/pages/Projects";
 import V2ProjectDetail from "./v2/pages/ProjectDetail";
 import V2Pinboard from "./v2/pages/Pinboard";
+import V2NotFound from "./v2/pages/NotFound";
 
 AOS.init();
 
@@ -47,6 +48,7 @@ function App() {
           <Route path="projects" element={<V2Projects />} />
           <Route path="projects/:id" element={<V2ProjectDetail />} />
           <Route path="pinboard" element={<V2Pinboard />} />
+          <Route path="*" element={<V2NotFound />} />
         </Route>
       </Routes>
     </div>
