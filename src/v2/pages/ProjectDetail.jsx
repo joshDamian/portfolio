@@ -99,6 +99,13 @@ export default function ProjectDetail() {
         </Reveal>
       )}
 
+      {CASE_STUDIES[project.id]?.evidence && (
+        <Reveal className="wrap case-evidence">
+          <span className="eyebrow">{CASE_STUDIES[project.id].evidence.eyebrow}</span>
+          <div><h2 className="h2">{CASE_STUDIES[project.id].evidence.title}</h2><p>{CASE_STUDIES[project.id].evidence.body}</p></div>
+        </Reveal>
+      )}
+
       {/* A clip of the product doing the thing beats any description of it,
           and most case studies will not have one, so it is opt-in per project
           like the diagrams below. */}
