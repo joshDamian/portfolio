@@ -26,7 +26,7 @@ describe("v1 + v2 coexistence", () => {
     renderAt("/");
     expect(document.querySelector(".v2-root")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Hi, I'm Josh. I build software people use."
+      "I like making useful things."
     );
   });
 
@@ -125,9 +125,19 @@ describe("v2 home", () => {
     expect(screen.getByRole("link", { name: /Explore the archive/ })).toHaveAttribute("href", "/projects");
   });
 
+  it("shows contextualised impact metrics before selected work", () => {
+    renderAt("/");
+    const proof = document.querySelector(".editorial-proof");
+    expect(proof).toBeTruthy();
+    expect(within(proof).getByText("12,000+")).toBeInTheDocument();
+    expect(within(proof).getByText("$20M+")).toBeInTheDocument();
+    expect(within(proof).getByText("70%")).toBeInTheDocument();
+    expect(proof.compareDocumentPosition(document.querySelector(".editorial-featured")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("shows a configurable selection of work, not simply the newest three", () => {
     renderAt("/");
-    const cards = screen.getAllByRole("article");
+    const cards = document.querySelectorAll(".editorial-featured .card");
     expect(cards).toHaveLength(3);
     expect(within(cards[0]).getByRole("link", { name: "Bench" })).toHaveAttribute("href", "/projects/bench");
     expect(within(cards[1]).getByRole("link", { name: /Amebo Archive/ })).toHaveAttribute("href", "https://amebo.akachi.cc");
