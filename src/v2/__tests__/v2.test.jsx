@@ -142,18 +142,19 @@ describe("v2 home", () => {
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(3);
 
-    // Bench is the newest entry, and a case study: it routes in-app — no full
-    // reload, unlike v1's bare anchors.
-    const internal = within(cards[0]).getByRole("link", { name: "Bench" });
-    expect(internal).toHaveAttribute("href", "/projects/bench");
-    expect(internal).not.toHaveAttribute("target");
-
-    // External live sites open in a new tab and say so.
-    const external = within(cards[1]).getByRole("link", { name: /UseAzza/ });
-    expect(external).toHaveAttribute("href", "https://www.useazza.com");
+    // Amebo Archive is the newest entry, a live site: it opens in a new tab.
+    const external = within(cards[0]).getByRole("link", { name: /Amebo Archive/ });
+    expect(external).toHaveAttribute("href", "https://amebo.akachi.cc");
     expect(external).toHaveAttribute("target", "_blank");
     expect(external).toHaveAttribute("rel", "noopener noreferrer");
     expect(external).toHaveAccessibleName(/opens in a new tab/);
+
+    // Case studies route in-app, with no full reload, unlike v1's bare anchors.
+    // Moments is hidden, so Bench is the next card.
+    const bench = within(cards[1]).getByRole("link", { name: "Bench" });
+    expect(bench).toHaveAttribute("href", "/projects/bench");
+    expect(bench).not.toHaveAttribute("target");
+    expect(screen.queryByRole("link", { name: "Moments" })).toBeNull();
   });
 
   it("renders a measured intrinsic size on every card image", () => {
@@ -173,9 +174,10 @@ describe("v2 home", () => {
 describe("v2 projects index", () => {
   it("states the real totals and pins the year grouping", () => {
     const shiga = projects.find((p) => p.id === "shiga-digital");
-    expect(projects).toHaveLength(13);
-    expect(yearsOf(projects)).toEqual(["2026", "2024", "2023", "2022", "2021"]);
-    expect(projects.filter((p) => yearOf(p.timestamp) === "2023")).toHaveLength(5);
+    const visible = projects.filter((p) => !p.hidden);
+    expect(visible).toHaveLength(14);
+    expect(yearsOf(visible)).toEqual(["2026", "2024", "2023", "2022", "2021"]);
+    expect(visible.filter((p) => yearOf(p.timestamp) === "2023")).toHaveLength(5);
     expect(shiga).toBeTruthy();
 
     renderAt("/projects");
@@ -183,7 +185,7 @@ describe("v2 projects index", () => {
     expect(
       screen.getByText(/Things I.ve built since 2021/)
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 13 projects");
+    expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
   });
 
   it("filters by year and reports what is showing", () => {
@@ -210,7 +212,7 @@ describe("v2 projects index", () => {
     expect(groups[4].hidden).toBe(true);
 
     fireEvent.click(all);
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 13 projects");
+    expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
     document.querySelectorAll(".yeargroup").forEach((group) => {
       expect(group.hidden).toBe(false);
     });
@@ -315,8 +317,17 @@ describe("v2 case study", () => {
   });
 
   it("shows no tabs when every screen shares one viewport", () => {
-    renderAt("/projects/shiga-digital");
+    renderAt("/projects/globachain-merchant");
     expect(screen.queryByRole("tablist")).toBeNull();
+  });
+
+  it("keeps Moments in the data but hides it from every page", () => {
+    const moments = projects.find((p) => p.id === "moments");
+    expect(moments.hidden).toBe(true);
+
+    renderAt("/projects/moments");
+    expect(screen.queryByRole("heading", { level: 1, name: "Moments" })).toBeNull();
+    expect(document.querySelector(".gallery")).toBeNull();
   });
 
   it("wires prev/next across the case studies, wrapping", () => {

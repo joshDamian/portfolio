@@ -28,6 +28,8 @@ export const CARD_SIZES = {
   "/project-images/tixhive.png": [4300, 2432],
   "/project-images/avc-blue.png": [2660, 1428],
   "/project-images/solsmurfs.png": [2433, 1505],
+  "/project-images/moments/cover.png": [3200, 1800],
+  "/project-images/amebo-archive/cover.png": [3840, 2400],
 };
 
 export const GALLERY_SIZES = {
@@ -90,6 +92,18 @@ export const GALLERY_SIZES = {
   "/project-images/plotpeer/showcase/marketplace_property_buy.png": [1512, 1277],
   "/project-images/plotpeer/showcase/wallet_funding.png": [4102, 1964],
   "/project-images/plotpeer/showcase/property_management.png": [1512, 1274],
+  "/project-images/moments/gallery/the_day_so_far.png": [1080, 2400],
+  "/project-images/moments/gallery/journal.png": [1080, 2400],
+  "/project-images/moments/gallery/memories.png": [1080, 2400],
+  "/project-images/moments/gallery/memory.png": [1080, 2400],
+  "/project-images/moments/gallery/photo_postcard.png": [1080, 2400],
+  "/project-images/moments/gallery/film_frame.png": [1080, 2400],
+  "/project-images/moments/gallery/plan_steps.png": [1080, 2400],
+  "/project-images/moments/gallery/plans.png": [1080, 2400],
+  "/project-images/moments/gallery/plan_for_a_day.png": [1080, 2400],
+  "/project-images/moments/gallery/add_a_memory.png": [1080, 2400],
+  "/project-images/moments/gallery/nudges.png": [1080, 2400],
+  "/project-images/moments/gallery/on_this_phone.png": [1080, 2400],
 };
 
 /* 16:10 is the dominant ratio in this set, so it is the safest fallback. */

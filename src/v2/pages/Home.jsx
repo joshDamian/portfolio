@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import projects from "../../data/projects.json";
+import projects from "../../data/visibleProjects";
 import { v2Routes } from "../config";
 import Reveal from "../components/Reveal";
 import ProjectCard, { ArrowR } from "../components/ProjectCard";

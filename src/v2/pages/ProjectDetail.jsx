@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import projects from "../../data/projects.json";
+import projects from "../../data/visibleProjects";
 import { v2Routes } from "../config";
 import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screensOf, yearOf } from "../lib/format";
 import { cardSize, gallerySize } from "../data/imageSizes";

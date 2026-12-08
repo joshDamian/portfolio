@@ -1,5 +1,5 @@
 import { useState } from "react";
-import projects from "../../data/projects.json";
+import projects from "../../data/visibleProjects";
 import { yearOf, yearsOf } from "../lib/format";
 import ProjectCard from "../components/ProjectCard";
 

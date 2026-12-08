@@ -1,5 +1,38 @@
 [
   {
+    "name": "Amebo Archive",
+    "description": "A record of Naija internet culture: every slang, meme and gist, with receipts. Each entry explains a word, phrase or ritual people use online, where it came from, and shows real posts that use it. A daily script finds trends and a person checks each draft before it goes up. Built with Astro and Pagefind search, served from Cloudflare.",
+    "url": "https://amebo.akachi.cc",
+    "image": "/project-images/amebo-archive/cover.png",
+    "linkIsExternal": true,
+    "timestamp": "Nov 2026"
+  },
+  {
+    "name": "Moments",
+    "description": "An Android app for the moments you plan around. You build a timeline that leads up to a pinned time — tennis at 5:30pm — get nudged at each step, and keep photos, videos and notes on the steps as they happen. Every day becomes a gallery you can flip back through, and any memory can go out as a postcard. Kotlin and Jetpack Compose, everything on the phone.",
+    "image": "/project-images/moments/cover.png",
+    "linkIsExternal": false,
+    "timestamp": "Oct 2026",
+    "id": "moments",
+    "role": "Solo builder",
+    "mediaFolder": "/project-images/moments",
+    "showcase": [
+      "/gallery/the_day_so_far.png",
+      "/gallery/journal.png",
+      "/gallery/memories.png",
+      "/gallery/memory.png",
+      "/gallery/photo_postcard.png",
+      "/gallery/film_frame.png",
+      "/gallery/plan_steps.png",
+      "/gallery/plans.png",
+      "/gallery/plan_for_a_day.png",
+      "/gallery/add_a_memory.png",
+      "/gallery/nudges.png",
+      "/gallery/on_this_phone.png"
+    ],
+    "hidden": true
+  },
+  {
     "name": "Bench",
     "description": "Bench is a workbench for Claude Code that runs on a server you control. I built it because my work with AI kept getting locked to one provider and one laptop: a usage limit or an outage stopped everything, and when I left the laptop the work stayed there. Sessions keep their tasks, branches and context across providers, and the same work opens from a Mac, phone or tablet. Bench can also use and control apps on your phone. The server is in Go; the Mac and Android apps are native, and the web client uses Preact and htm.",
     "url": "https://github.com/joshDamian/bench-ai",
