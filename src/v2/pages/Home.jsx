@@ -81,7 +81,6 @@ export default function Home() {
             <span className="eyebrow">{FEATURED_PRODUCT.context}</span>
             <h3>{FEATURED_PRODUCT.name}</h3>
             <p>{FEATURED_PRODUCT.description}</p>
-            <small className="home-work__feature-evidence">{FEATURED_PRODUCT.evidence}</small>
             <a className="navlink" href={FEATURED_PRODUCT.href} target="_blank" rel="noopener noreferrer">Visit Azza <ArrowR /></a>
           </div>
         </article>
