@@ -200,7 +200,7 @@ const WORK = {
     role: "Solo builder",
     summary:
       "A workbench for Claude Code on a server I control. Sessions keep their work across providers and usage limits, and open from a Mac, a phone or a tablet.",
-    impact: ["bench-tokens", "bench-resumes", "bench-providers", "bench-merged"],
+    impact: ["bench-tokens", "bench-resumes", "bench-providers"],
     claim: "tokens of AI work ran through it in 8 weeks, across 206 sessions on 11 projects.",
     story: {
       problem:

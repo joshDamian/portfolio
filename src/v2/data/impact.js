@@ -184,14 +184,7 @@ export const IMPACT = {
     owner: "Bench",
     note: "Bench database: sessions whose model usage spans more than one provider family.",
   },
-  "bench-merged": {
-    value: "44",
-    label: "tasks merged after their checks passed, out of 56 opened.",
-    short: "tasks merged",
-    kind: "usage",
-    owner: "Bench",
-    note: "Bench database, tasks table.",
-  },
+
   "amebo-entries": {
     value: "92",
     label: "entries and 1,151 captured posts in the first two weeks, 74 entries checked by a person.",
