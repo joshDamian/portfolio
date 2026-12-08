@@ -120,8 +120,8 @@ describe("v2 shell", () => {
 describe("v2 home", () => {
   it("opens with an editorial, type-led introduction", () => {
     renderAt("/");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I build products from the first question to the finished thing.");
-    expect(screen.getByText(/I work across product discovery, engineering and delivery/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I like making useful things.");
+    expect(document.querySelector(".home-editorial__lead")).toBeNull();
     expect(screen.getByRole("link", { name: /Explore selected work/ })).toHaveAttribute("href", "/projects");
   });
 
