@@ -3,60 +3,71 @@ import projects from "../../data/visibleProjects";
 import { v2Routes } from "../config";
 import Reveal from "../components/Reveal";
 import ProjectCard, { ArrowR } from "../components/ProjectCard";
-import HeroPins from "../components/HeroPins";
+
+const FEATURED = ["bench", "amebo-archive", "globachain-merchant"];
+const featured = FEATURED.map((id) => projects.find((project) => project.id === id || project.name.toLowerCase().replaceAll(" ", "-") === id)).filter(Boolean);
 
 export default function Home() {
-  const recent = projects.slice(0, 3);
-
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero__text">
-          <span className="eyebrow">Product engineer</span>
-          <h1 className="display">
-            Hi, I&apos;m Josh.
-            <br /> I turn complicated ideas into software people{" "}
-            <span className="hero__em">
-              use
-              <svg className="hero__scribble" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path d="M3 12 C 40 4, 80 4, 118 9 S 176 15, 197 6" />
-              </svg>
-            </span>
-            .
-          </h1>
-          <p className="lead" style={{ marginTop: "var(--s5)" }}>
-            I work across product discovery, technical design and software
-            delivery — getting close to the problem, shaping the right thing
-            to build, then seeing it through. These days, I&apos;m building
-            Azza, a WhatsApp-first stablecoin payments product.
-          </p>
-          <div className="hero__actions">
-            <Link className="btn btn--accent" to={v2Routes.projects}>
-              View projects <ArrowR />
-            </Link>
-            <Link className="btn" to={v2Routes.about}>
-              More about me
-            </Link>
-          </div>
-          <p className="hero__now">
-            <span className="hero__pulse" aria-hidden="true" />
-            Co-Founder &amp; CTO at UseAzza
-          </p>
+      <section className="editorial-hero wrap">
+        <div className="editorial-hero__topline">
+          <span className="eyebrow">Independent product engineer · Lagos, Nigeria</span>
+          <span className="editorial-hero__index">PERSONAL INDEX / 2026—</span>
         </div>
-        <HeroPins />
+        <h1 className="editorial-hero__title">
+          I like making<br />
+          <em>useful things</em><span className="editorial-hero__period">.</span>
+        </h1>
+        <div className="editorial-hero__foot">
+          <p className="editorial-hero__intro">
+            I work where product thinking and engineering meet: getting close to a problem,
+            figuring out what should exist, and building the thing end to end.
+            Currently co-founder and CTO at <a href="https://www.useazza.com" target="_blank" rel="noreferrer">Azza ↗</a>,
+            making stablecoin payments work over WhatsApp.
+          </p>
+          <div className="editorial-hero__aside">
+            <span className="editorial-hero__rule" />
+            <span className="editorial-hero__aside-label">A collection of work, notes<br />and things worth keeping.</span>
+            <Link to={v2Routes.projects}>Explore the archive <ArrowR /></Link>
+          </div>
+        </div>
       </section>
 
-      <Reveal className="section wrap">
+      <Reveal className="section wrap editorial-featured">
         <div className="section-head">
-          <h2 className="h2">Recent work</h2>
-          <Link className="navlink" to={v2Routes.projects}>
-            All projects →
-          </Link>
+          <div>
+            <span className="eyebrow">A few things</span>
+            <h2 className="h2">Work in the open</h2>
+          </div>
+          <Link className="navlink" to={v2Routes.projects}>The full archive →</Link>
         </div>
-        <div className="cards" style={{ marginTop: "var(--s5)" }}>
-          {recent.map((project) => (
-            <ProjectCard key={project.name} project={project} />
+        <div className="editorial-featured__grid">
+          {featured.map((project, index) => (
+            <div className={index === 0 ? "editorial-featured__lead" : "editorial-featured__support"} key={project.name}>
+              <ProjectCard project={project} />
+            </div>
           ))}
+        </div>
+      </Reveal>
+
+      <Reveal className="section wrap editorial-note">
+        <span className="eyebrow">A little context</span>
+        <div className="editorial-note__body">
+          <h2 className="h2">From the first conversation to the thing people use.</h2>
+          <div>
+            <p>I’ve worked inside an agency, alongside clients, and as a founder building a product from the ground up. The common thread is taking an unclear problem and staying with it until there’s something real on the other side.</p>
+            <Link className="navlink" to={v2Routes.about}>A bit more about how I work →</Link>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal className="section wrap editorial-end">
+        <span className="eyebrow">Elsewhere on this site</span>
+        <div className="editorial-end__links">
+          <Link to={v2Routes.pinboard}><span>01</span><strong>Pinboard</strong><small>Things I keep coming back to</small><ArrowR /></Link>
+          <Link to={v2Routes.about}><span>02</span><strong>About</strong><small>The person behind the work</small><ArrowR /></Link>
+          <Link to={v2Routes.contact}><span>03</span><strong>Contact</strong><small>Start a conversation</small><ArrowR /></Link>
         </div>
       </Reveal>
     </>
