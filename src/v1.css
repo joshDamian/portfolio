@@ -14,3 +14,8 @@ body {
     @apply grid grid-cols-1 gap-3 mt-5;
   }
 }
+
+/* v1 sat on black; v2 sets its own ground. */
+body {
+  background-color: black;
+}

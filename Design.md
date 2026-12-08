@@ -14,3 +14,7 @@ The tokens are the `.v2-root` custom properties at the top of `src/v2/v2.css` (C
 - `overused-font`: Geist is part of the existing identity that Josh signed off on, and the brief keeps the identity. It is paired with Instrument Serif, which carries the character.
 - `hero-metric`: Josh's stated goal is a metric-led portfolio. The ledger is a list, not a tile row. Each figure carries its owner, scope and source, with no accent on one of them.
 - `glass`: only the sticky nav bar is blurred, over scrolling content. This was already the case.
+
+## Known gate findings
+- The pinboard artwork (paper, film, ticket and book pins) uses literal colours and off-grid spacing. The pinboard is unchanged in this pass; tokenising its art is a separate job.
+- Tailwind's preflight reset (`*, ::before`, `button`, `::placeholder`) writes literal colours. v1 and v2 both rely on it for box-sizing and resets.

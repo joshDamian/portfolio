@@ -49,7 +49,7 @@ export default function ProjectCard({ project }) {
           {typeLabel(project.type)}
           {project.client ? `, ${project.client}` : ""}
         </p>
-        <h3 className="card__title">{title}</h3>
+        <h2 className="card__title">{title}</h2>
         {figure ? (
           <p className="card__figure">
             <span className="card__fig">{figure.value}</span> {figure.short}
