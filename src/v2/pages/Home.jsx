@@ -16,7 +16,7 @@ export default function Home() {
           <span className="editorial-hero__index">PERSONAL INDEX / 2026—</span>
         </div>
         <h1 className="editorial-hero__title">
-          I like making<br />
+          I like making<br />{" "}
           <em>useful things</em><span className="editorial-hero__period">.</span>
         </h1>
         <div className="editorial-hero__foot">
