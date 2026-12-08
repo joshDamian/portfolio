@@ -200,8 +200,8 @@ const WORK = {
     role: "Solo builder",
     summary:
       "A workbench for Claude Code on a server I control. Sessions keep their work across providers and usage limits, and open from a Mac, a phone or a tablet.",
-    impact: ["bench-resumes", "bench-providers", "bench-sessions", "bench-merged"],
-    claim: "stalled AI sessions resumed by themselves, without me touching them.",
+    impact: ["bench-tokens", "bench-resumes", "bench-providers", "bench-merged"],
+    claim: "tokens of AI work ran through it in 8 weeks, across 206 sessions on 11 projects.",
     story: {
       problem:
         "My work with AI kept getting locked to one provider and one laptop. A usage limit or an outage stopped everything, and when I left the laptop the work stayed there.",

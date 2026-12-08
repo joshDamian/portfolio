@@ -151,6 +151,15 @@ export const IMPACT = {
   },
 
   /* Usage: Josh's own tools, measured from their records. */
+  "bench-tokens": {
+    value: "6.8B",
+    label: "tokens of AI work ran through Bench in 8 weeks, across 206 sessions on 11 projects. The count includes cache reads.",
+    short: "AI tokens in 8 weeks",
+    kind: "usage",
+    owner: "Bench",
+    note: "Bench database, 12 Oct to 8 Dec 2026: 6,736,068,534 input tokens (cache reads and writes included, per server-go/bench/runtime.go line 1103) plus 27,340,281 output tokens. Worth $2,379 at API prices.",
+    source: { label: "Bench's own database, Dec 2026" },
+  },
   "bench-sessions": {
     value: "205",
     label: "working sessions across 11 projects in 8 weeks, on 45 of the 57 days.",
