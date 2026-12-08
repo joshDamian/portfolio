@@ -1,12 +1,20 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import projects from "../../data/visibleProjects";
 import { yearOf, yearsOf } from "../lib/format";
 import ProjectCard from "../components/ProjectCard";
 import { WORK_TYPES, projectType } from "../data/workTypes";
 
 export default function Projects() {
-  const [type, setType] = useState("all");
-  const [year, setYear] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const type = searchParams.get("type") || "all";
+  const year = searchParams.get("year") || "all";
+  const updateFilter = (key, value) => {
+    const next = new URLSearchParams(searchParams);
+    if (!value || value === "all") next.delete(key);
+    else next.set(key, value);
+    setSearchParams(next, { replace: true });
+  };
   const years = yearsOf(projects);
   const filtered = useMemo(() => projects.filter((project) => {
     return (type === "all" || (type === "other" ? projectType(project) === "other" : projectType(project) === type))
@@ -25,10 +33,10 @@ export default function Projects() {
         </p>
         <div className="archive-controls">
           <div className="chiprow" role="group" aria-label="Filter by kind">
-            {WORK_TYPES.map((item) => <button key={item.id} className="chip" type="button" aria-pressed={type === item.id} onClick={() => setType(item.id)}>{item.label}</button>)}
+            {WORK_TYPES.map((item) => <button key={item.id} className="chip" type="button" aria-pressed={type === item.id} onClick={() => updateFilter("type", item.id)}>{item.label}</button>)}
           </div>
           <label className="archive-year">Year
-            <select value={year} onChange={(event) => setYear(event.target.value)}>
+            <select value={year} onChange={(event) => updateFilter("year", event.target.value)}>
               <option value="all">All years</option>
               {years.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
