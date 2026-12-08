@@ -25,6 +25,14 @@ export const POSTS = {
     reach: "39,000 views",
     href: "https://x.com/sophiadew/status/1988724433679237126",
   },
+  caleb: {
+    author: "@calebtwting",
+    role: "Azza user",
+    date: "2 Dec 2026",
+    quote: "switch to @useazza, do all trx on WhatsApp, fast too, I promise",
+    reach: "590 views",
+    href: "https://x.com/calebtwting/status/2128051909898711467",
+  },
   tonyy: {
     author: "Tonyy",
     role: "Azza user since 2025",

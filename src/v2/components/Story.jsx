@@ -47,7 +47,7 @@ export function PostReceipts({ ids, label }) {
           <figure>
             <figcaption className="post__who">
               <span className="post__av" aria-hidden="true">
-                {post.author.charAt(0)}
+                {post.author.replace(/^@/, "").charAt(0).toUpperCase()}
               </span>
               <span>
                 <b>{post.author}</b>

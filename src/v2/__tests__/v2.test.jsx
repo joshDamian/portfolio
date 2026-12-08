@@ -297,7 +297,9 @@ describe("v2 case study", () => {
     // Public receipts link out to the original posts.
     const posts = document.querySelectorAll(".post");
     expect(posts).toHaveLength(3);
-    expect(within(posts[0]).getByRole("link", { name: /View on X/ })).toHaveAttribute("href", expect.stringContaining("x.com/Afriflux_XYZ"));
+    expect(within(posts[0]).getByRole("link", { name: /View on X/ })).toHaveAttribute("href", expect.stringContaining("x.com/sophiadew"));
+    // Afriflux's figure lives in the evidence receipts, not repeated as a quote.
+    expect(document.querySelectorAll(".post--data")).toHaveLength(0);
     // The private incentives spec is not quoted anywhere.
     expect(screen.queryByText(/verify to claim/)).toBeNull();
     expect(document.querySelector(".gallery")).toBeNull();
