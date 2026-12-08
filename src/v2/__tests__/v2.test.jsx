@@ -158,7 +158,7 @@ describe("v2 projects index", () => {
     renderAt("/projects");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Work & experiments");
     expect(
-      screen.getByText(/Things I.ve built since 2021/)
+      screen.getByText(/Products, client engagements and independent projects/)
     ).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("14 entries");
   });
