@@ -137,11 +137,13 @@ describe("v2 home", () => {
 
   it("shows a configurable selection of work, not simply the newest three", () => {
     renderAt("/");
-    const cards = document.querySelectorAll(".editorial-featured .card");
-    expect(cards).toHaveLength(3);
-    expect(within(cards[0]).getByRole("link", { name: "Bench" })).toHaveAttribute("href", "/projects/bench");
-    expect(within(cards[1]).getByRole("link", { name: /Amebo Archive/ })).toHaveAttribute("href", "https://amebo.akachi.cc");
-    expect(within(cards[2]).getByRole("link", { name: /GlobaChain Payment Gateway/ })).toHaveAttribute("href", "/projects/globachain-merchant");
+    const cards = document.querySelectorAll(".home-work__client-grid .card");
+    expect(cards).toHaveLength(4);
+    expect(within(cards[0]).getByRole("link", { name: /African Valuables Collective/ })).toHaveAttribute("href", "https://africanvaluables.com");
+    expect(within(cards[1]).getByRole("link", { name: /Mintero/ })).toHaveAttribute("href", "https://mintero.io/");
+    expect(within(cards[2]).getByRole("link", { name: /Shiga Digital/ })).toHaveAttribute("href", "/projects/shiga-digital");
+    expect(within(cards[3]).getByRole("link", { name: /GlobaChain Payment Gateway/ })).toHaveAttribute("href", "/projects/globachain-merchant");
+    expect(screen.getByRole("heading", { name: "Azza" })).toBeInTheDocument();
   });
 
   it("renders a measured intrinsic size on every card image", () => {
@@ -209,8 +211,8 @@ describe("v2 case study", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Shiga Digital");
     expect(document.querySelectorAll(".gallery figure")).toHaveLength(7);
 
-    const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual([yearOf(shiga.timestamp), "Product engineering"]);
+    expect(document.querySelector(".case-facts")).toHaveTextContent("Jun 2023");
+    expect(document.querySelector(".case-story")).toHaveTextContent("Frontend, wallet integration and backend.");
   });
 
   it("shows Bench: solo role, Sep 2026, a public repo and 19 screens", () => {
@@ -233,8 +235,8 @@ describe("v2 case study", () => {
     expect(diagrams[1]).toHaveAttribute("src", "/project-images/bench/c4-component-v2.png");
     expect(Number(diagrams[1].getAttribute("width"))).toBeGreaterThan(0);
 
-    const meta = Array.from(document.querySelectorAll(".meta__v")).map((el) => el.textContent);
-    expect(meta).toEqual(["2026", "Solo builder"]);
+    expect(document.querySelector(".case-facts")).toHaveTextContent("Solo builder");
+    expect(document.querySelector(".case-story")).toHaveTextContent("One server, several native and web clients.");
 
     // Bench's case study points at its public repo, so the link is external
     // and says so.
