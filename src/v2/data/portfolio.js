@@ -14,7 +14,6 @@ export const FEATURED_PRODUCT = {
   image: "/project-images/useazza-framed.png",
   imageAlt: "Azza product interface",
   href: "https://www.useazza.com",
-  evidence: "12k+ users · 9+ blockchains · $20M+ gross on-chain activity",
   evidenceStatus: "Owner-provided figures; definitions and reporting date require final confirmation before public display.",
 };
 
