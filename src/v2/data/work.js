@@ -238,31 +238,60 @@ const WORK = {
     type: "independent",
     context: "Independent project",
     role: "Solo builder",
-    summary: "A record of Naija internet culture: every slang, meme and gist, with receipts.",
-    impact: ["amebo-entries"],
-    claim: "entries in two weeks, each checked by a person before it is marked verified.",
+    summary:
+      "A record of Naija internet culture: every slang, meme and gist, with receipts. An engine finds what people are talking about, reads the conversation, and files it where it belongs.",
+    impact: ["amebo-entries", "amebo-receipts", "amebo-hunts"],
+    evidence: ["amebo-new-themes", "amebo-audit"],
+    claim: "entries in two weeks, each built from real posts and checked before it is marked verified.",
     linkLabel: "Visit Amebo Archive",
     story: {
       context:
-        "Each entry explains a word, phrase or ritual people use online, where it came from, and shows real posts that use it.",
+        "Each entry explains a word, phrase or ritual people use online, where it came from, and the real posts that show it. Single posts are receipts, not entries. An entry is the conversation they add up to.",
+      problem:
+        "A trend script could say what was loud, but a trend is not an entry. Turning one into a sourced, well-filed entry took my judgement: where to look, how people were reacting, and which existing theme it belonged to. Without my nudges, the process found nothing. The point was to make it run without me.",
       decisions: [
         {
-          choice: "A script finds trends every day, but a person checks every draft before it goes up.",
-          why: "An archive is only worth reading if it is right. Unchecked entries carry a “facts not checked” banner until a person has verified them.",
-          tradeoff: "Publishing is slower than the script could manage. 74 of 92 entries are checked so far.",
+          choice: "A hunt engine: a scout lists every conversation under a trend and ranks them, then a deep hunt reads one topic in depth.",
+          over: "Treating the trend script's output as the archive. It says what is loud, not what people are saying about it.",
+          cost: "Searches are slow and capped: 80 a day, 25 seconds apart, through one X account.",
         },
         {
-          choice: "Every receipt keeps a SHA-256 hash of the original capture.",
-          why: "A receipt has to prove the post existed as shown. The original is stored privately; the public copy is the one on the page.",
+          choice: "Depth over breadth: each topic gets its own 14 searches, and the rest wait in a queue ranked by signal strength.",
+          over: "One search budget shared by every topic at once. In the first runs that left most themes with 3 to 8 lines.",
+          cost: "Weaker topics wait, sometimes for days, until a run reaches them.",
         },
         {
-          choice: "The build checks every entry and receipt against a schema, and fails on a bad field.",
-          why: "Nothing broken gets published, even on a day of many drafts.",
+          choice: "My own nudges, written down as the hunt's method: read quotes and replies, look back for earlier episodes, treat a theme as a zone of conversation, and include everything a receipt backs.",
+          over: "Leaving what counts as interesting to a model's own judgement.",
+          cost: "A written method to keep current, and a check in code on every quote, count, date and link before anything is filed.",
+        },
+        {
+          choice: "A librarian that places every new conversation with the whole archive in view. It joins an existing theme by default, and starts a new one only with a written reason why the two closest do not fit.",
+          over: "Letting each hunt name its own theme. All 21 hunts so far had started a new one; none joined an existing theme.",
+          cost: "An extra step in every run, at $0.06 to $0.09 a placement.",
+        },
+        {
+          choice: "The librarian proposes; nothing a reader sees changes without my yes. Each proposal waits on a Library page with its evidence.",
+          over: "Letting it reorganise the archive by itself.",
+          cost: "Changes wait for my review. The chain applies the approved ones at its next run.",
         },
       ],
-      built: ["The site in Astro, search with Pagefind, hosting on Cloudflare.", "The daily trend script and the receipt-capture tools."],
+      timeline: [
+        { when: "23 Nov 2026", what: "The archive starts. Receipts are captured with scripts, and a trend script drafts entries for review." },
+        { when: "2 Dec 2026", what: "The trend script is recast as a raw signal. I work one trend, Chowdeck's raise, by hand to define the process end to end." },
+        { when: "3 Dec 2026", what: "The hunt engine: scout, deep hunt, the written method, and checks in code. Its first entries replace the hand-made ones." },
+        { when: "4 Dec 2026", what: "The chain runs by itself every 15 minutes and stops with a reason when it must. The review board is rebuilt to follow every run, step by step." },
+        { when: "7 Dec 2026", what: "Themes regrouped, such as Presidential elections, and the librarian added. Its first topic audit proposed 18 fixes, and Politics got its own page." },
+      ],
+      built: [
+        "The site in Astro, with Pagefind search, on Cloudflare.",
+        "The hunt engine and the chain that runs it every 15 minutes.",
+        "The review board that monitors the chain, and the Library page for the librarian's proposals.",
+        "Receipt capture that keeps each original private, with a hash, and publishes a safe copy.",
+      ],
     },
   },
+
 
   plotpeer: {
     type: "client",

@@ -197,11 +197,46 @@ export const IMPACT = {
 
   "amebo-entries": {
     value: "92",
-    label: "entries and 1,151 captured posts in the first two weeks, 74 entries checked by a person.",
+    label: "entries in the first two weeks, 74 of them checked by a person.",
     short: "entries in two weeks",
     kind: "usage",
     owner: "Amebo Archive",
     note: "amebo-archive repo, 2026-11-23 to 2026-12-07.",
+  },
+  "amebo-receipts": {
+    value: "1,151",
+    label: "real posts captured as receipts, each with a hash of the original.",
+    short: "receipts captured",
+    kind: "usage",
+    owner: "Amebo Archive",
+    note: "receipts/meta in the amebo-archive repo, 2026-12-08.",
+  },
+  "amebo-new-themes": {
+    value: "21 of 21",
+    label: "hunts had started a theme of their own before the librarian; none had joined an existing one.",
+    short: "hunts that started their own theme",
+    kind: "finding",
+    owner: "Amebo Archive",
+    note: "Librarian, part 1 commit, 2026-12-07.",
+    source: { label: "Amebo Archive git history" },
+  },
+  "amebo-audit": {
+    value: "18",
+    label: "wrong or weak topics found by the librarian's first audit, each proposed as a fix that waits for my yes.",
+    short: "topic fixes proposed",
+    kind: "finding",
+    owner: "Amebo Archive",
+    note: "Topics commit, 2026-12-07: the first audit proposed 18 fixes.",
+    source: { label: "Amebo Archive git history" },
+  },
+  "amebo-hunts": {
+    value: "16",
+    label: "hunts the chain ran on its own in its first four days, 4 to 7 December 2026, each sent to me for review.",
+    short: "hunts the chain ran by itself",
+    kind: "usage",
+    owner: "Amebo Archive",
+    note: "\"Hunt chain:\" commits in the amebo-archive repo, 2026-12-04 to 2026-12-07.",
+    source: { label: "Amebo Archive git history" },
   },
 
   /* Findings: what an experiment measured. */
