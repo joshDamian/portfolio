@@ -9,7 +9,7 @@ export default function Projects() {
   const [year, setYear] = useState("all");
   const years = yearsOf(projects);
   const filtered = useMemo(() => projects.filter((project) => {
-    return (type === "all" || (type === "other" ? projectType(project) === "other" : typeOf(project) === type))
+    return (type === "all" || (type === "other" ? projectType(project) === "other" : projectType(project) === type))
       && (year === "all" || yearOf(project.timestamp) === year);
   }), [type, year]);
   const groups = years.map((value) => ({ year: value, items: filtered.filter((project) => yearOf(project.timestamp) === value) }));
