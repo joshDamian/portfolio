@@ -163,34 +163,17 @@ describe("v2 projects index", () => {
     expect(screen.getByRole("status")).toHaveTextContent("14 entries");
   });
 
-  it("filters by year and reports what is showing", () => {
+  it("filters by year and reports the remaining entries", () => {
     renderAt("/projects");
-    const groups = document.querySelectorAll(".yeargroup");
-    expect(groups).toHaveLength(5);
-
-    const all = screen.getByRole("button", { name: "Everything" });
-    expect(all).toHaveAttribute("aria-pressed", "true");
-
-    const y2023 = screen.getByRole("button", { name: "2023" });
-    fireEvent.click(y2023);
-
-    expect(y2023).toHaveAttribute("aria-pressed", "true");
-    expect(all).toHaveAttribute("aria-pressed", "false");
+    const yearSelect = screen.getByLabelText("Year");
+    fireEvent.change(yearSelect, { target: { value: "2023" } });
     expect(screen.getByRole("status")).toHaveTextContent("5 entries");
-
-    // Hidden is the whole mechanism — see the CSS regression test below.
-    // Groups follow the year order: 2026, 2024, 2023, 2022, 2021.
-    expect(groups[2].hidden).toBe(false);
-    expect(groups[0].hidden).toBe(true);
-    expect(groups[1].hidden).toBe(true);
-    expect(groups[3].hidden).toBe(true);
-    expect(groups[4].hidden).toBe(true);
-
-    fireEvent.click(all);
+    const groups = document.querySelectorAll(".yeargroup");
+    expect(groups).toHaveLength(1);
+    expect(groups[0]).toHaveTextContent("2023");
+    fireEvent.change(yearSelect, { target: { value: "all" } });
     expect(screen.getByRole("status")).toHaveTextContent("14 entries");
-    document.querySelectorAll(".yeargroup").forEach((group) => {
-      expect(group.hidden).toBe(false);
-    });
+    expect(document.querySelectorAll(".yeargroup")).toHaveLength(5);
   });
 
   /* `.yeargroup` sets `display: grid` in author CSS, which outranks the UA
