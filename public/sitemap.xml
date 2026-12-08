@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://akachi.cc/</loc></url>
   <url><loc>https://akachi.cc/projects</loc></url>
+  <url><loc>https://akachi.cc/projects/bench</loc></url>
+  <url><loc>https://akachi.cc/projects/globachain-merchant</loc></url>
+  <url><loc>https://akachi.cc/projects/shiga-digital</loc></url>
+  <url><loc>https://akachi.cc/projects/plotpeer</loc></url>
   <url><loc>https://akachi.cc/about</loc></url>
   <url><loc>https://akachi.cc/pinboard</loc></url>
   <url><loc>https://akachi.cc/contact</loc></url>
