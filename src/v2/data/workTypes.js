@@ -1,5 +1,5 @@
-// Ownership labels are intentionally conservative. Add a project here only
-// when its relationship is known; unknown entries remain in "Other projects".
+// Work ownership is classified separately from the employer timeline.
+// Blocverse client engagements stay projects, not separate jobs.
 export const WORK_TYPES = [
   { id: "all", label: "Everything" },
   { id: "product", label: "Products" },
@@ -12,6 +12,17 @@ const TYPE_BY_ID = {
   bench: "independent",
   "amebo-archive": "independent",
   useazza: "product",
+  "globachain-merchant": "client",
+  "globachain-on/off-ramp-widget": "client",
+  taas: "client",
+  "shiga-digital": "client",
+  plotpeer: "client",
+  mintero: "client",
+  "duo-wallet": "client",
+  uwazi: "client",
+  tixhive: "client",
+  "african-valuables-collective": "client",
+  solsmurfs: "client",
 };
 
 export function projectType(project) {
