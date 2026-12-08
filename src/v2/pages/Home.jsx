@@ -23,7 +23,7 @@ export default function Home() {
       <section className="hero3 wrap" aria-labelledby="hero-title">
         <div className="hero3__main">
           <p className="hero3__who">
-            Joshua Avoaja. Product engineer, co-founder and CTO of{" "}
+            Product engineer. Co-founder and CTO of{" "}
             <a href="https://www.useazza.com" target="_blank" rel="noopener noreferrer">
               UseAzza
               <span className="visually-hidden"> (opens in a new tab)</span>
