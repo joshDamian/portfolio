@@ -8,6 +8,7 @@ import Reveal from "../components/Reveal";
 import Lightbox from "../components/Lightbox";
 import { CASE_STUDIES } from "../data/caseStudies";
 import { projectTypeLabel } from "../data/workTypes";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 export default function ProjectDetail() {
   const { id } = useParams();
@@ -21,14 +22,11 @@ export default function ProjectDetail() {
     setTab(null);
   }, [id]);
 
-  useEffect(() => {
-    if (!project) return undefined;
-    const previous = document.title;
-    document.title = `${project.name} · Joshua Avoaja`;
-    return () => {
-      document.title = previous;
-    };
-  }, [project]);
+  usePageMetadata({
+    title: project ? `${project.name} — Joshua Avoaja` : "Project not found — Joshua Avoaja",
+    description: project?.description || "Explore work and projects by Joshua Avoaja.",
+    path: `/projects/${id || ""}`,
+  });
 
   if (!project) {
     return (
