@@ -16,19 +16,15 @@ const clientWork = featured.filter((project) => projectTypeLabel(project) === "C
 const independentAndProducts = featured.filter((project) => projectTypeLabel(project) !== "Client work");
 
 export default function Home() {
-  usePageMetadata({ title: "Joshua Avoaja — Product Engineer", description: "Product engineer and technical founder. I work across product discovery, engineering and delivery.", path: "/" });
+  usePageMetadata({ title: "Joshua Avoaja — Product Engineer", description: "I like making useful things. Selected products, client work and independent projects by Joshua Avoaja.", path: "/" });
   return (
     <>
       <section className="home-editorial wrap">
         <div className="home-editorial__copy">
           <span className="eyebrow">Product engineer · Technical founder</span>
           <h1 className="display home-editorial__title">
-            I build products<br />from the first question<br /><em>to the finished thing.</em>
+            I like making<br /><em>useful things.</em>
           </h1>
-          <p className="lead home-editorial__lead">
-            I work across product discovery, engineering and delivery — turning complex ideas
-            and business needs into useful software.
-          </p>
           <div className="hero__actions">
             <Link className="btn btn--accent" to={v2Routes.projects}>Explore selected work <ArrowR /></Link>
             <Link className="btn" to={v2Routes.about}>A little about me</Link>
