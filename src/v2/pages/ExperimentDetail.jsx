@@ -55,7 +55,7 @@ export default function ExperimentDetail() {
 
       {entry.image && (
         <section className="wrap section--tight">
-          <div className="case__cover">
+          <div className="case__cover case__cover--natural">
             <Picture src={entry.image} sizes="(min-width: 1120px) 1040px, 100vw" alt={entry.imageAlt || ""} decoding="async" />
           </div>
         </section>

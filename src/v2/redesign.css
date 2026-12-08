@@ -969,3 +969,8 @@
 .v2-root .xhead { padding-top: var(--s7); padding-bottom: var(--s5); }
 .v2-root .xhead__back { margin: 0 0 var(--s4); }
 .v2-root .xhead__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5); margin: var(--s6) 0 0; }
+
+/* Evidence images (a trades table, a dashboard) show whole, never cropped. */
+.v2-root .case__cover--natural { aspect-ratio: auto; }
+.v2-root .case__cover--natural img { height: auto; }
+.v2-root .case__cover--natural::after { display: none; }

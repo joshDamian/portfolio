@@ -17,8 +17,8 @@ export const EXPERIMENTS = [
     year: "2026",
     status: "running",
     stamp: "Running",
-    image: "/project-images/tinker/ledger.png",
-    imageAlt: "Tinker's live ledger, showing wallet value and profit and loss against deposits",
+    image: "/project-images/tinker/trades.png",
+    imageAlt: "Tinker's closed perpetuals trades on Hyperliquid, 6 to 8 December 2026: market, entry, exit, size, leverage, profit or loss, and why each trade ended",
     summary: "An AI agent trades a small, real account on Hyperliquid and reports every result in public, losses included.",
     facts: [
       ["Method", "Real money on Hyperliquid. Limits enforced in code, test rules registered before the data, and every number logged with how it was measured."],
