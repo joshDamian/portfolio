@@ -3,6 +3,7 @@ import { MY_EMAIL } from "../../constants/strings";
 import { copyToClipboard } from "../../utils/clipboard";
 import { EXPERIENCE } from "../data/experience";
 import Icon from "../components/Icon";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 function Intro({ intro }) {
   if (!intro) return null;
@@ -21,6 +22,7 @@ function Intro({ intro }) {
 }
 
 export default function About() {
+  usePageMetadata({ title: "About — Joshua Avoaja", description: "How I approach product discovery, technical design and end-to-end software delivery.", path: "/about" });
   usePageMetadata({ title: "About — Joshua Avoaja", description: "How I approach product discovery, technical design and end-to-end software delivery.", path: "/about" });
   const [copied, setCopied] = useState(false);
 
