@@ -1827,3 +1827,7 @@ html:has(.v2-root dialog[open]) {
 .v2-root .case-evidence .h2 { margin-bottom: var(--s3); }
 .v2-root .case-evidence p { color: var(--text-2); }
 @media (max-width: 760px) { .v2-root .case-evidence { grid-template-columns: 1fr; gap: var(--s3); } }
+
+.v2-root .not-found { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: var(--s8); padding-bottom: var(--s8); }
+.v2-root .not-found h1 { max-width: 13ch; margin: var(--s4) 0; font-size: clamp(3.5rem,8vw,6rem); }
+.v2-root .not-found .lead { max-width: 55ch; }
