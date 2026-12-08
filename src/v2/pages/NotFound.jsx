@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { v2Routes } from "../config";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 export default function NotFound() {
+  usePageMetadata({ title: "Page not found — Joshua Avoaja", description: "This page could not be found. Browse the portfolio archive or return home.", path: window.location.pathname });
   return (
     <section className="wrap not-found">
       <span className="eyebrow">404 · Page not found</span>
