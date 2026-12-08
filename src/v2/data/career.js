@@ -27,7 +27,7 @@ export const ROLES = [
     href: "https://blocverse.com",
     period: "Jul 2021 – 2025",
     summary: "A software agency that builds Web3 products for clients.",
-    impact: ["blocverse-revenue"],
+    impact: ["blocverse-led-revenue", "blocverse-revenue"],
     points: [
       "Took client projects from first requirements to a shipped product: GlobaChain, Shiga, Mintero and African Valuables Collective.",
       "Turned each client's business goals into product requirements and a technical design.",

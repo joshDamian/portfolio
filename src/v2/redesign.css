@@ -963,7 +963,7 @@
 /* Work page agency note */
 .v2-root .context-note2 { margin-bottom: var(--s7); }
 .v2-root .context-note2 > p { margin: 0 0 var(--s4); color: var(--text); font-weight: 600; }
-.v2-root .context-note2 .receipts { max-width: 24rem; }
+.v2-root .context-note2 .receipts { max-width: 50rem; }
 
 /* Experiment page head */
 .v2-root .xhead { padding-top: var(--s7); padding-bottom: var(--s5); }

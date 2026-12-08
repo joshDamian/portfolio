@@ -96,6 +96,16 @@ export const IMPACT = {
     note: "Reported by Josh.",
   },
 
+  "blocverse-led-revenue": {
+    value: "~$140K",
+    label: "in client revenue from the projects I led, 2021 to 2025: about 70% of Blocverse's ~$200K over the period.",
+    short: "from projects I led, 2021–2025",
+    kind: "outcome",
+    owner: "Blocverse",
+    note: "Josh's estimate, 2026-12-08: Blocverse revenue about $200K for 2021 to 2025; 70% of it from projects he led. Blocverse is fine with it being public.",
+    source: { label: "Estimate by Josh, Dec 2026" },
+  },
+
   /* Client scale: the size of the business behind the work, at the time. */
   "shiga-fx": {
     value: "$50M+",

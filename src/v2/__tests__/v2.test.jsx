@@ -198,7 +198,8 @@ describe("v2 projects index", () => {
     expect(client).toHaveAttribute("aria-pressed", "true");
     const expected = CATALOG.filter((item) => item.type === "client").length;
     expect(document.querySelectorAll(".scards .scard")).toHaveLength(expected);
-    expect(document.querySelector(".context-note2 .receipt__fig")).toHaveTextContent("70%");
+    const agency = Array.from(document.querySelectorAll(".context-note2 .receipt__fig")).map((el) => el.textContent);
+    expect(agency).toEqual(["~$140K", "70%"]);
 
     fireEvent.click(screen.getByRole("button", { name: /^All/ }));
     expect(document.querySelectorAll(".scards .scard")).toHaveLength(13);
@@ -566,7 +567,7 @@ describe("v2 about", () => {
     expect(screen.getByRole("heading", { name: /Product Engineer, Blocverse/ })).toBeInTheDocument();
     expect(screen.queryByText(/Lead Software Developer/)).toBeNull();
     const impact = Array.from(document.querySelectorAll(".career__impact strong")).map((el) => el.textContent);
-    expect(impact).toEqual(["12,000+", "$20M+", "70%"]);
+    expect(impact).toEqual(["12,000+", "$20M+", "~$140K", "70%"]);
     expect(document.querySelectorAll(".awards__item")).toHaveLength(RECOGNITION.length);
   });
 

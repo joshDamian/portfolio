@@ -60,9 +60,9 @@ export default function Projects() {
         {active === "client" && (
           <div className="context-note2">
             <p>
-              Client projects I led through Blocverse, a software agency. Across them, one figure for the agency:
+              Client projects I led through Blocverse, a software agency. What they brought the agency:
             </p>
-            <FigureReceipts ids={["blocverse-revenue"]} label="Blocverse outcome" />
+            <FigureReceipts ids={["blocverse-led-revenue", "blocverse-revenue"]} label="Blocverse outcome" />
           </div>
         )}
         {shown.length > 0 ? (
