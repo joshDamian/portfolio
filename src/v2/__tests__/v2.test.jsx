@@ -238,7 +238,7 @@ describe("v2 case study", () => {
 
     // Bench's case study points at its public repo, so the link is external
     // and says so.
-    const repo = screen.getByRole("link", { name: /View the repository/ });
+    const repo = screen.getByRole("link", { name: /Visit project \/ repository/ });
     expect(repo).toHaveAttribute("href", "https://github.com/joshDamian/bench-ai");
     expect(repo).toHaveAttribute("target", "_blank");
     expect(repo).toHaveAttribute("rel", "noopener noreferrer");
