@@ -1,60 +1,185 @@
 /* ---------------------------------------------------------------------------
    Impact records: every number the portfolio shows lives here, once.
 
-   A record is published only if Josh supplied it. Each one says what it
-   counts, whose it is and where it comes from, so a figure never appears as a
-   bare boast and the same claim cannot drift between pages.
+   A record is published only if Josh supplied it, it was measured from his
+   own records (Bench's database, git history, the Tinker log), or a cited
+   public source states it. See docs/content-model.md.
 
      value    the figure as displayed ("12,000+")
      label    the rest of the sentence that says what the figure counts
+     short    a few words for cards and rows
+     kind     outcome | client | usage | finding | recognition
      owner    the product, company or project the figure belongs to
      note     where the figure comes from; kept for the record, not shown
-     href     optional public link where a visitor can see the owner
+     source   optional { label, href } shown as a public citation
 --------------------------------------------------------------------------- */
 
+export const KINDS = {
+  outcome: "Outcome",
+  client: "Client scale",
+  usage: "Usage",
+  finding: "Finding",
+  recognition: "Recognition",
+};
+
 export const IMPACT = {
+  /* Azza */
   "azza-users": {
     value: "12,000+",
     label: "people use Azza, the WhatsApp stablecoin wallet I co-founded and lead engineering for.",
     short: "Azza users",
+    kind: "outcome",
     owner: "Azza",
-    note: "Azza user records",
-    href: "https://www.useazza.com",
+    note: "Josh's achievement board.",
   },
   "azza-volume": {
     value: "$20M+",
     label: "in gross on-chain activity through Azza, across 9+ blockchains.",
     short: "gross on-chain activity",
+    kind: "outcome",
     owner: "Azza",
-    note: "On-chain data (Dune). Gross activity, not user-attributable volume (Afriflux is a separate measure).",
+    note: "Dune. Gross activity, not user-attributable volume (Afriflux is a separate measure).",
   },
   "azza-chains": {
     value: "9+",
     label: "blockchains supported by Azza Bot.",
     short: "blockchains",
+    kind: "outcome",
     owner: "Azza",
-    note: "Azza",
+    note: "Josh's achievement board.",
   },
+  "azza-commits": {
+    value: "~70%",
+    label: "of the 3,519 commits in the Azza bot repository are mine.",
+    short: "of Azza's commits",
+    kind: "outcome",
+    owner: "Azza",
+    note: "git shortlog of Azza-whatsapp-bot, 2026-12-08: 2,052 of 3,519 commits under Josh's two author names.",
+  },
+
+  /* Blocverse */
   "blocverse-revenue": {
     value: "70%",
     label: "of Blocverse's annual revenue came from the client projects I led.",
     short: "of agency revenue",
+    kind: "outcome",
     owner: "Blocverse",
-    note: "Blocverse revenue, as reported by Josh",
+    note: "Reported by Josh.",
   },
-  "uwazi-prize": {
-    value: "$20,000",
-    label: "prize for winning Hack the Mara 2022 with Uwazi.",
-    short: "Hack the Mara prize",
-    owner: "Uwazi",
-    note: "Hack the Mara 2022",
+
+  /* Client scale: the size of the business behind the work, at the time. */
+  "shiga-fx": {
+    value: "$50M+",
+    label: "a month went through Shiga's FX and OTC desk when I built its platform.",
+    short: "monthly FX volume at Shiga",
+    kind: "client",
+    owner: "Shiga",
+    note: "Supplied by Josh, as at the time of the build.",
+    source: { label: "Shiga OTC desk", href: "https://docs.shiga.io/Product/Otcdesk/Otcoverview" },
+  },
+  "globachain-volume": {
+    value: "$40M",
+    label: "in all-time volume across GlobaChain's OTC, swaps and merchant services, by its own count.",
+    short: "GlobaChain volume, self-reported",
+    kind: "client",
+    owner: "GlobaChain",
+    note: "GlobaChain's Stellar Community Fund submission: $40M over 10 months. Self-reported and undated. Confirm with Josh.",
+    source: { label: "Stellar Community Fund", href: "https://communityfund.stellar.org/submissions/recuYdA4IXkFUtuLI" },
+  },
+  "mintero-eko": {
+    value: "Eko Atlantic",
+    label: "was the asset in the proof of concept: tokenizing a Seso Global development at Eko Atlantic City, with the Nigerian Exchange (NGX).",
+    short: "tokenization proof of concept, with NGX",
+    kind: "client",
+    owner: "Mintero",
+    note: "Supplied by Josh. No public source found.",
+  },
+  "avc-leriq": {
+    value: "LeriQ",
+    label: "the Grammy-winning producer, founded African Valuables Collective, with Luno, Bundle and Cent as partners.",
+    short: "Grammy-winning founder",
+    kind: "client",
+    owner: "African Valuables Collective",
+    note: "Music In Africa and BellaNaija launch coverage, 2022.",
+    source: { label: "Music In Africa", href: "https://musicinafrica.net/magazine/nigerian-producer-launch-nft-platform-african-creatives/" },
   },
   "avc-sales": {
     value: "$20K+",
     label: "in NFT sales on the African Valuables Collective platform.",
     short: "NFT sales",
+    kind: "outcome",
     owner: "African Valuables Collective",
-    note: "Josh's CV",
+    note: "From an earlier CV summary. Confirm with Josh.",
+  },
+
+  /* Usage: Josh's own tools, measured from their records. */
+  "bench-sessions": {
+    value: "205",
+    label: "working sessions across 11 projects in 8 weeks, on 45 of the 57 days.",
+    short: "sessions in 8 weeks",
+    kind: "usage",
+    owner: "Bench",
+    note: "Bench database, 2026-10-12 to 2026-12-07.",
+  },
+  "bench-resumes": {
+    value: "35",
+    label: "times a session hit a usage limit and Bench resumed it by itself when the limit reset.",
+    short: "automatic resumes",
+    kind: "usage",
+    owner: "Bench",
+    note: "Bench database: 'Bench is resuming this session' notices, to 2026-12-07.",
+  },
+  "bench-providers": {
+    value: "30",
+    label: "sessions carried on across two model providers, Anthropic and DeepSeek, without losing their context.",
+    short: "sessions across providers",
+    kind: "usage",
+    owner: "Bench",
+    note: "Bench database: sessions whose model usage spans more than one provider family.",
+  },
+  "bench-merged": {
+    value: "44",
+    label: "tasks merged after their checks passed, out of 56 opened.",
+    short: "tasks merged",
+    kind: "usage",
+    owner: "Bench",
+    note: "Bench database, tasks table.",
+  },
+  "amebo-entries": {
+    value: "92",
+    label: "entries and 1,151 captured posts in the first two weeks, 74 entries checked by a person.",
+    short: "entries in two weeks",
+    kind: "usage",
+    owner: "Amebo Archive",
+    note: "amebo-archive repo, 2026-11-23 to 2026-12-07.",
+  },
+
+  /* Findings: what an experiment measured. */
+  "tinker-budget": {
+    value: "$14.80",
+    label: "was the whole starting budget, with limits enforced in code: 1x leverage, 3 trades a day, a 20% daily loss cap.",
+    short: "starting budget",
+    kind: "finding",
+    owner: "Tinker",
+    note: "research/trading/README.md.",
+  },
+  "tinker-edge": {
+    value: "−0.081%",
+    label: "per trade over 394 backtested trades: the momentum strategy had no edge, so I halted it.",
+    short: "per trade, no edge",
+    kind: "finding",
+    owner: "Tinker",
+    note: "research/trading/kb/log.md, 2026-11-20.",
+  },
+
+  /* Recognition */
+  "uwazi-prize": {
+    value: "$20,000",
+    label: "prize for winning Hack the Mara 2022 with Uwazi.",
+    short: "Hack the Mara prize",
+    kind: "recognition",
+    owner: "Uwazi",
+    note: "Josh's achievement board.",
   },
 };
 
@@ -62,3 +187,4 @@ export const IMPACT = {
 export const HOME_LEDGER = ["azza-users", "azza-volume", "blocverse-revenue"];
 
 export const impactOf = (ids = []) => ids.map((id) => IMPACT[id]).filter(Boolean);
+export const kindLabel = (kind) => KINDS[kind] || "";

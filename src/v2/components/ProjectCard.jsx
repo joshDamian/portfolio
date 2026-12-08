@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { asset } from "../lib/format";
 import { cardSize } from "../data/imageSizes";
-import { impactOf } from "../data/impact";
+import { impactOf, kindLabel } from "../data/impact";
 import { typeLabel } from "../data/work";
 import Picture from "./Picture";
 
@@ -53,6 +53,7 @@ export default function ProjectCard({ project }) {
         {figure ? (
           <p className="card__figure">
             <span className="card__fig">{figure.value}</span> {figure.short}
+            <span className="card__kind2">{kindLabel(figure.kind)}</span>
           </p>
         ) : null}
         <p className="card__desc">{outcome}</p>

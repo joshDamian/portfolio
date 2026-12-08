@@ -155,7 +155,7 @@ describe("v2 home", () => {
     renderAt("/");
     const rows = document.querySelectorAll(".workrow");
     expect(rows).toHaveLength(FEATURED.length);
-    expect(FEATURED.map((item) => item.id)).toEqual(["azza", "bench", "globachain-merchant", "shiga-digital"]);
+    expect(FEATURED.map((item) => item.id)).toEqual(["azza", "shiga-digital", "bench", "tinker"]);
     const azza = within(rows[0]).getByRole("link", { name: "Azza" });
     expect(azza).toHaveAttribute("href", "/projects/azza");
     expect(azza).not.toHaveAttribute("target");
@@ -178,15 +178,16 @@ describe("v2 projects index", () => {
   it("states the real total and classifies every project", () => {
     const visible = projects.filter((p) => !p.hidden);
     expect(visible).toHaveLength(14);
-    expect(CATALOG).toHaveLength(14);
+    // 14 from projects.json, plus Tinker, which v1 never listed.
+    expect(CATALOG).toHaveLength(15);
     expect(yearsOf(visible)).toEqual(["2026", "2024", "2023", "2022", "2021"]);
-    CATALOG.forEach((item) => expect(item.type).toMatch(/^(product|client|independent|hackathon|early)$/));
+    CATALOG.forEach((item) => expect(item.type).toMatch(/^(product|client|independent|experiment|hackathon|early)$/));
 
     renderAt("/projects");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Work");
-    expect(screen.getByText(/14 projects since 2021/)).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 14 projects");
-    expect(document.querySelectorAll(".cards .card")).toHaveLength(14);
+    expect(screen.getByText(/15 projects since 2021/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Showing all 15 projects");
+    expect(document.querySelectorAll(".cards .card")).toHaveLength(15);
   });
 
   it("filters by kind of work and keeps the filter in the URL", () => {
@@ -199,7 +200,7 @@ describe("v2 projects index", () => {
     expect(document.querySelector(".context-note .ledger__fig")).toHaveTextContent("70%");
 
     fireEvent.click(screen.getByRole("button", { name: /^All/ }));
-    expect(document.querySelectorAll(".cards .card")).toHaveLength(14);
+    expect(document.querySelectorAll(".cards .card")).toHaveLength(15);
   });
 
   /* `.yeargroup` sets `display: grid` in author CSS, which outranks the UA
@@ -246,7 +247,8 @@ describe("v2 case study", () => {
 
     const facts = Array.from(document.querySelectorAll(".facts dd")).map((el) => el.textContent);
     expect(facts[0]).toBe("Solo builder");
-    expect(screen.getByRole("heading", { name: "What I did" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Decisions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What I learned" })).toBeInTheDocument();
 
     const repo = screen.getByRole("link", { name: /View the repository/ });
     expect(repo).toHaveAttribute("href", bench.url);
@@ -258,16 +260,23 @@ describe("v2 case study", () => {
     renderAt("/projects/azza");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Azza");
     const figures = Array.from(document.querySelectorAll(".case__outcome .ledger__fig")).map((el) => el.textContent);
-    expect(figures).toEqual(["12,000+", "$20M+", "9+"]);
+    expect(figures).toEqual(["12,000+", "$20M+", "9+", "~70%"]);
     expect(document.querySelector(".gallery")).toBeNull();
     expect(screen.getByRole("link", { name: /Visit Azza/ })).toHaveAttribute("href", "https://www.useazza.com");
   });
 
   it("leaves out story sections it has no facts for", () => {
     renderAt("/projects/globachain-merchant");
-    expect(screen.getByRole("heading", { name: "Context" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "The client" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Decisions" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "Outcome" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "What I learned" })).toBeNull();
+  });
+
+  it("labels each piece of evidence by kind, and cites public sources", () => {
+    renderAt("/projects/shiga-digital");
+    const meta = document.querySelector(".case__outcome .ledger__meta");
+    expect(meta).toHaveTextContent("Client scale");
+    expect(within(meta).getByRole("link", { name: /Source: Shiga OTC desk/ })).toHaveAttribute("target", "_blank");
   });
 
   it("shows Bench's device-control clip, and only on Bench", () => {

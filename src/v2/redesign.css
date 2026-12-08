@@ -406,3 +406,50 @@
 .v2-root .hero-pin__k { font-size: var(--step--1); }
 .v2-root .honeypot input { max-width: 100%; }
 .v2-root .hero-pin__k { text-transform: none; letter-spacing: 0; }
+
+/* ---------- Evidence kinds and sources -------------------------------- */
+
+.v2-root .ledger__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin-top: var(--s2);
+  color: var(--text-3);
+  font-size: var(--step--1);
+}
+.v2-root .ledger__meta a { color: var(--accent-text); display: inline-block; padding-block: 2px; }
+
+/* ---------- Case-study story: a heading column and a reading column ---- */
+
+.v2-root .story2 { display: grid; gap: 0; }
+.v2-root .story2__part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  padding-block: var(--s6);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 860px) {
+  .v2-root .story2__part { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--s7); }
+}
+.v2-root .story2__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-2);
+  line-height: 1.15;
+  color: var(--text);
+}
+.v2-root .story2__body { max-width: 66ch; color: var(--text-2); }
+.v2-root .story2__body p { margin: 0; text-wrap: pretty; }
+.v2-root .built { margin: 0; padding-left: var(--s5); list-style: disc; display: grid; gap: var(--s2); }
+.v2-root .built li::marker { color: var(--text-3); }
+.v2-root .decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
+.v2-root .decision__choice { color: var(--text); font-weight: 600; font-size: var(--step-1); line-height: 1.4; }
+.v2-root .decision__why { margin-top: var(--s2) !important; }
+.v2-root .decision__cost { margin-top: var(--s3) !important; }
+.v2-root .decision__label { color: var(--text); font-weight: 600; }
+.v2-root .learned { font-size: var(--step-1); line-height: 1.55; color: var(--text) !important; }
+.v2-root .card__kind2 { display: block; margin-top: var(--s1); color: var(--text-3); }
+.v2-root .workrow__kind { margin: var(--s4) 0 0; color: var(--text-3); font-size: var(--step--1); }
+.v2-root .workrow__kind + .workrow__figures { margin-top: var(--s1); }

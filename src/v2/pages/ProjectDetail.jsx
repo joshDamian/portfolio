@@ -10,6 +10,17 @@ import { asset, captionFor, gallerySpan, groupByViewport, isPhoneGallery, screen
 import { cardSize, gallerySize } from "../data/imageSizes";
 import Lightbox from "../components/Lightbox";
 
+const STORY_PARTS = [["context"], ["client"], ["problem"], ["decisions"], ["built"], ["learned"]];
+
+function StoryPart({ title, children }) {
+  return (
+    <div className="story2__part">
+      <h2 className="story2__title">{title}</h2>
+      <div className="story2__body">{children}</div>
+    </div>
+  );
+}
+
 export default function ProjectDetail() {
   const { id } = useParams();
   const project = CASE_STUDIES.find((item) => item.id === id);
@@ -95,39 +106,47 @@ export default function ProjectDetail() {
       </section>
 
       {(project.impact || []).length > 0 && (
-        <section className="section wrap case__outcome" aria-labelledby="outcome-title">
-          <h2 className="h2" id="outcome-title">Outcome</h2>
-          <Ledger ids={project.impact} size="md" label={`${project.title} outcomes`} />
+        <section className="section wrap case__outcome" aria-labelledby="evidence-title">
+          <h2 className="h2" id="evidence-title">The evidence</h2>
+          <Ledger ids={project.impact} size="md" label={`${project.title}: evidence`} showKind showSource />
         </section>
       )}
 
-      {(story.context || story.did || story.decisions) && (
-        <section className="section wrap story" aria-label="The story">
-          {story.context && (
-            <div className="story__part">
-              <h2 className="h3">Context</h2>
-              <p>{story.context}</p>
-            </div>
-          )}
-          {story.did && (
-            <div className="story__part">
-              <h2 className="h3">What I did</h2>
-              <ul>
-                {story.did.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+      {STORY_PARTS.some(([key]) => story[key]) && (
+        <section className="section wrap story2" aria-label="The story">
+          {story.context && <StoryPart title="Context">{<p>{story.context}</p>}</StoryPart>}
+          {story.client && <StoryPart title="The client">{<p>{story.client}</p>}</StoryPart>}
+          {story.problem && <StoryPart title="The problem">{<p>{story.problem}</p>}</StoryPart>}
           {story.decisions && (
-            <div className="story__part">
-              <h2 className="h3">Decisions</h2>
-              <ul>
-                {story.decisions.map((line) => (
+            <StoryPart title="Decisions">
+              <ul className="decisions">
+                {story.decisions.map((item) => (
+                  <li className="decision" key={item.choice}>
+                    <p className="decision__choice">{item.choice}</p>
+                    {item.why && <p className="decision__why">{item.why}</p>}
+                    {item.tradeoff && (
+                      <p className="decision__cost">
+                        <span className="decision__label">Trade-off:</span> {item.tradeoff}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </StoryPart>
+          )}
+          {story.built && (
+            <StoryPart title="What I built">
+              <ul className="built">
+                {story.built.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-            </div>
+            </StoryPart>
+          )}
+          {story.learned && (
+            <StoryPart title="What I learned">
+              <p className="learned">{story.learned}</p>
+            </StoryPart>
           )}
         </section>
       )}

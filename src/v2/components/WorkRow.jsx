@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { asset } from "../lib/format";
 import { cardSize } from "../data/imageSizes";
-import { impactOf } from "../data/impact";
+import { impactOf, kindLabel } from "../data/impact";
 import Picture from "./Picture";
 
 /* A selected-work row: the picture, then what it is, what changed and Josh's
@@ -9,7 +9,8 @@ import Picture from "./Picture";
 export default function WorkRow({ item }) {
   const src = asset(item.image);
   const [width, height] = cardSize(src);
-  const figures = impactOf(item.impact);
+  const figures = impactOf(item.impact).slice(0, 3);
+  const kinds = [...new Set(figures.map((figure) => kindLabel(figure.kind)))];
   const internal = Boolean(item.id);
 
   return (
@@ -35,6 +36,8 @@ export default function WorkRow({ item }) {
           )}
         </h3>
         {figures.length > 0 ? (
+          <>
+          <p className="workrow__kind">{kinds.join(" and ")}</p>
           <ul className="workrow__figures">
             {figures.map((figure) => (
               <li key={figure.value}>
@@ -42,6 +45,7 @@ export default function WorkRow({ item }) {
               </li>
             ))}
           </ul>
+          </>
         ) : (
           item.outcome && <p className="workrow__outcome">{item.outcome}</p>
         )}

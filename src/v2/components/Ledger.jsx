@@ -1,9 +1,11 @@
-import { impactOf } from "../data/impact";
+import { impactOf, kindLabel } from "../data/impact";
 
 /* The impact ledger: figures set large on one left edge, each followed by the
    sentence that says what it counts. A list, not a tile row, so every number
-   carries its meaning. Renders nothing when there are no records. */
-export default function Ledger({ ids, size = "lg", label = "Impact", showOwner = false }) {
+   carries its meaning. With showKind each row says what kind of evidence it
+   is; with showSource it cites its public source. Renders nothing without
+   records. */
+export default function Ledger({ ids, size = "lg", label = "Impact", showKind = false, showSource = false }) {
   const items = impactOf(ids);
   if (items.length === 0) return null;
   return (
@@ -13,7 +15,17 @@ export default function Ledger({ ids, size = "lg", label = "Impact", showOwner =
           <dt className="ledger__fig">{item.value}</dt>
           <dd className="ledger__text">
             {item.label}
-            {showOwner && <span className="ledger__owner">{item.owner}</span>}
+            {(showKind || (showSource && item.source)) && (
+              <span className="ledger__meta">
+                {showKind && <span>{kindLabel(item.kind)}</span>}
+                {showSource && item.source && (
+                  <a href={item.source.href} target="_blank" rel="noopener noreferrer">
+                    Source: {item.source.label}
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </span>
+            )}
           </dd>
         </div>
       ))}
