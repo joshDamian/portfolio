@@ -14,10 +14,23 @@ Research behind this (December 2026):
 - 3 to 5 deep case studies beat a long catalogue. Each one names the role, the problem, the decision and the result, and ideally what you would change (product.engineer, salari.dev, PM-portfolio guides).
 - A specific number with its context beats a vague claim. "Shipped to 2M users" beats "Built with React".
 
+## Direction, round 2 (Josh's note, 2026-12-08)
+
+When anyone can build anything quickly, what is worth showing is the thinking: the problem, the approach chosen over the alternatives, the trade-offs accepted, and evidence of what it changed. Every project answers "what did this change, and how do we know?".
+
+- **Four kinds of evidence, labelled as such.**
+  - Outcome: what the work changed (Azza users, the Blocverse revenue share).
+  - Client scale: the size of the business that commissioned the work, at the time (Shiga's FX volume). It says what was at stake, not what Josh's code produced.
+  - Usage: how much Josh relies on a tool he built for himself (Bench sessions and automatic resumes).
+  - Finding: what an experiment measured, including a "no" (Tinker's momentum strategy had no edge).
+- **The key evidence sits on the card.** Every project card and work row shows its headline figure or fact, with its kind, before the description.
+- **Experiments are first-class.** They show the learning process. Each one states the question, the method, what was measured and what Josh learned. A negative result is reported as plainly as a positive one.
+- **Case studies show the thinking.** The order is: context, scale of the client, the problem, approach and decisions (each decision with its alternative and the trade-off), what I built, outcome and evidence (each figure with its source), and what I learned. A part with no real content is left out; it is never filled with generic text.
+
 ## Content rules (they apply to every view)
 
-- A number appears only if Josh supplied it. Each metric is a record in `src/v2/data/impact.js` with value, label, owner, scope and source, and it is stored once and reused.
-- Work types: Product (co-founded), Client work through Blocverse, Independent, Hackathon, and Early Web3 work (projects whose client or owner status is not yet confirmed). The labels live in `src/v2/data/work.js`.
+- A number appears only if Josh supplied it, it was measured from his own records (Bench's database, git history, the Tinker log), or a cited public source states it. Each metric is a record in `src/v2/data/impact.js` with value, label, kind, owner and source, and it is stored once and reused.
+- Work types: Product (co-founded), Client work through Blocverse, Independent, Experiment, Hackathon, and Early Web3 work (projects whose client or owner status is not yet confirmed). The labels live in `src/v2/data/work.js`.
 - Blocverse is the agency context for client work. The portfolio-facing role is Product Engineer, 2021–2025. UseAzza is a separate company.
 - No eyebrows, no mono costume, no accent word. Mono is kept for figures and dates only.
 
