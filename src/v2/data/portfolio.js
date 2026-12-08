@@ -4,6 +4,7 @@ export const FEATURED_PROJECT_IDS = [
   "mintero",
   "shiga-digital",
   "globachain-merchant",
+  "bench",
 ];
 
 export const FEATURED_PRODUCT = {
