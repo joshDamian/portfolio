@@ -120,16 +120,15 @@ describe("v2 shell", () => {
 describe("v2 home", () => {
   it("opens with an editorial, type-led introduction", () => {
     renderAt("/");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I like making useful things.");
-    expect(screen.getByText(/Currently co-founder and CTO at Azza/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Explore the archive/ })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I build products from the first question to the finished thing.");
+    expect(screen.getByText(/I work across product discovery, engineering and delivery/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Explore selected work/ })).toHaveAttribute("href", "/projects");
   });
 
   it("shows contextualised impact metrics before selected work", () => {
     renderAt("/");
     const proof = document.querySelector(".home-proof");
     expect(proof).toBeTruthy();
-    expect(within(proof).getByText("70%")).toBeInTheDocument();
     expect(within(proof).getByText("70%")).toBeInTheDocument();
     expect(proof.compareDocumentPosition(document.querySelector(".home-work")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -148,7 +147,7 @@ describe("v2 home", () => {
   it("renders a measured intrinsic size on every card image", () => {
     renderAt("/");
     const cardImages = screen.getAllByRole("article").flatMap((card) => within(card).getAllByRole("img"));
-    expect(cardImages).toHaveLength(3);
+    expect(cardImages).toHaveLength(4);
     cardImages.forEach((img) => {
       expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
       expect(Number(img.getAttribute("height"))).toBeGreaterThan(0);
