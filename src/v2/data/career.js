@@ -59,6 +59,7 @@ export const EARLIER = [
 ];
 
 export const RECOGNITION = [
+  { year: "2025", event: "Tatum MCP Hackathon", result: "Prize winner", project: "Wallet Mind Map Analyzer", id: "wallet-mind-map" },
   { year: "2024", event: "Neo X Grind Hackathon", result: "2nd place, $2,000", project: "Onchain Buddy", note: "Built solo" },
   { year: "2023", event: "Lisk SDK Hackathon", result: "1st place, $6,500", project: "Pollify" },
   { year: "2022", event: "Hack the Mara", result: "Winner, $20,000", project: "Uwazi" },

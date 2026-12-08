@@ -108,7 +108,7 @@ export default function About() {
               <span className="awards__main">
                 <strong>{award.result}</strong>, {award.event}
                 <span className="awards__project">
-                  <Link to={v2Routes.experiment(award.project.toLowerCase().replace(/\s+/g, "-"))}>{award.project}</Link>
+                  <Link to={v2Routes.experiment(award.id || award.project.toLowerCase().replace(/\s+/g, "-"))}>{award.project}</Link>
                   {award.note ? `. ${award.note}` : ""}
                 </span>
               </span>

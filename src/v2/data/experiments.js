@@ -62,6 +62,25 @@ export const EXPERIMENTS = [
     },
   },
   {
+    id: "wallet-mind-map",
+    title: "Wallet Mind Map Analyzer",
+    question: "Can a wallet's history be read as a map instead of a list of transactions?",
+    when: "Sep 2025",
+    year: "2025",
+    status: "won",
+    // Place and amount to confirm with Josh; until then the stamp says only that it won a prize.
+    stamp: "Prize winner",
+    event: "Tatum MCP Hackathon 2025",
+    summary:
+      "Ask in plain words, such as \u201cShow token activity for wallet 0x\u2026\u201d, and get an interactive mind map of the wallet's tokens. Click a token to follow its transactions in order.",
+    facts: [
+      ["Event", "Tatum MCP Hackathon, September 2025, a weekend build on Tatum's MCP server."],
+      ["Built", "A mind map of a wallet's tokens, each node sized by its activity, and a timeline of any token's transactions."],
+      ["How", "Blockchain data comes through Tatum's MCP server and is checked against a schema before use. Claude reads the transactions and describes the patterns."],
+    ],
+    links: [{ label: "View the repository", href: "https://github.com/joshDamian/wallet-mindmap-analyzer" }],
+  },
+  {
     id: "onchain-buddy",
     title: "Onchain Buddy",
     question: "Can anyone check a wallet or a transaction by asking in WhatsApp?",

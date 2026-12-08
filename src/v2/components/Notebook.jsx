@@ -12,7 +12,7 @@ export function Stamp({ entry }) {
 export function NotebookEntry({ entry, headingLevel = 2, linkTitle = false, showLearned = true }) {
   const Heading = `h${headingLevel}`;
   const factsLength = (entry.facts || []).reduce((sum, [, text]) => sum + text.length, 0);
-  const stacked = factsLength < 220;
+  const stacked = factsLength < 220 || !entry.result;
   return (
     <article className="nb">
       <div className="nb__side">
