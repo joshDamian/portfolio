@@ -4,6 +4,7 @@ import { v2Routes } from "../config";
 import Reveal from "../components/Reveal";
 import ProjectCard, { ArrowR } from "../components/ProjectCard";
 import HeroPins from "../components/HeroPins";
+import usePageMetadata from "../hooks/usePageMetadata";
 import { FEATURED_PROJECT_IDS, FEATURED_PRODUCT, HOME_METRICS } from "../data/portfolio";
 import { projectTypeLabel } from "../data/workTypes";
 import { EXPERIENCE } from "../data/experience";
@@ -15,6 +16,7 @@ const clientWork = featured.filter((project) => projectTypeLabel(project) === "C
 const independentAndProducts = featured.filter((project) => projectTypeLabel(project) !== "Client work");
 
 export default function Home() {
+  usePageMetadata({ title: "Joshua Avoaja — Product Engineer", description: "Product engineer and technical founder. I work across product discovery, engineering and delivery.", path: "/" });
   return (
     <>
       <section className="home-editorial wrap">
