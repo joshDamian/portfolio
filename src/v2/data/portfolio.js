@@ -1,35 +1,34 @@
-// Homepage selection lives here rather than in the page component.
-// Reorder or replace IDs to change the featured work without changing layout.
+// Homepage curation is data, not page layout. Reorder IDs to change the selection.
 export const FEATURED_PROJECT_IDS = [
-  "bench",
-  "amebo-archive",
+  "african-valuables-collective",
+  "mintero",
+  "shiga-digital",
   "globachain-merchant",
 ];
 
-// Metric content is kept separate from presentation so figures, definitions,
-// attribution and evidence can be updated without rewriting the homepage.
+export const FEATURED_PRODUCT = {
+  name: "Azza",
+  context: "Co-founded product · UseAzza",
+  description: "A WhatsApp-first stablecoin payments product for everyday payments across Africa.",
+  image: "/project-images/useazza-framed.png",
+  imageAlt: "Azza product interface",
+  href: "https://www.useazza.com",
+  evidence: "12k+ users · 9+ blockchains · $20M+ gross on-chain activity",
+  evidenceStatus: "Owner-provided figures; definitions and reporting date require final confirmation before public display.",
+};
+
+// Keep metric definitions, attribution and verification state alongside values.
+// Azza figures are intentionally withheld from the proof strip until the
+// gross-activity/user definitions, reporting date and source are reconciled.
 export const HOME_METRICS = [
   {
-    value: "12,000+",
-    label: "users",
-    context: "Azza · reported December 2026",
-    detail: "People using the WhatsApp-first payments product.",
-    href: "https://useazza.com",
-    sourceLabel: "Azza",
-  },
-  {
-    value: "$20M+",
-    label: "on-chain volume",
-    context: "Azza · across 9+ blockchains",
-    detail: "Cumulative on-chain transaction volume processed by Azza.",
-    href: "https://useazza.com",
-    sourceLabel: "Azza",
-  },
-  {
+    id: "blocverse-revenue-contribution",
     value: "70%",
-    label: "of annual revenue",
+    label: "of annual agency revenue",
     context: "Blocverse · 2021–2025",
-    detail: "Share of agency annual revenue represented by projects I led.",
-    sourceLabel: "Owner-reported",
+    detail: "Revenue represented by projects I led.",
+    attribution: "Owner-reported",
+    sourceUrl: null,
+    verificationStatus: "owner-reported",
   },
 ];
