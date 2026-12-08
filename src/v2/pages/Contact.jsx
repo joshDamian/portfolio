@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MY_EMAIL } from "../../constants/strings";
 import { CONTACT_STATUS_NOTE, mailtoHref, submitContact } from "../../utils/contact";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-josh/" },
@@ -17,6 +18,7 @@ const FIELDS = [
 const EMPTY = { name: "", email: "", subject: "", message: "", "bot-field": "" };
 
 export default function Contact() {
+  usePageMetadata({ title: "Contact — Joshua Avoaja", description: "Get in touch about a project, an idea or an opportunity.", path: "/contact" });
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState("idle");
 
