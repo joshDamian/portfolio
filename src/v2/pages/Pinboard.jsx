@@ -26,6 +26,7 @@ function shuffled(list) {
 }
 
 export default function Pinboard() {
+  usePageMetadata({ title: "Pinboard — Joshua Avoaja", description: "A personal collection of things worth keeping.", path: "/pinboard" });
   const [pins, setPins] = useState(PINS);
   const [tidy, setTidy] = useState(false);
   const [seed, setSeed] = useState(0);
