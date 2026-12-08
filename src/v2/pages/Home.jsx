@@ -4,14 +4,13 @@ import { v2Routes } from "../config";
 import Reveal from "../components/Reveal";
 import ProjectCard, { ArrowR } from "../components/ProjectCard";
 import HeroPins from "../components/HeroPins";
-import { FEATURED_PROJECT_IDS, HOME_METRICS } from "../data/portfolio";
+import { FEATURED_PROJECT_IDS, FEATURED_PRODUCT, HOME_METRICS } from "../data/portfolio";
 import { projectTypeLabel } from "../data/workTypes";
 import { EXPERIENCE } from "../data/experience";
 
 const featured = FEATURED_PROJECT_IDS
   .map((id) => projects.find((project) => project.id === id || project.name.toLowerCase().replaceAll(" ", "-") === id))
   .filter(Boolean);
-const azza = projects.find((project) => project.name === "Azza" || project.id === "useazza");
 const clientWork = featured.filter((project) => projectTypeLabel(project) === "Client work");
 const independentAndProducts = featured.filter((project) => projectTypeLabel(project) !== "Client work");
 
@@ -71,6 +70,19 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        <article className="home-work__feature">
+          <a className="home-work__feature-media" href={FEATURED_PRODUCT.href} target="_blank" rel="noopener noreferrer" aria-label="Visit Azza">
+            <img src={FEATURED_PRODUCT.image} alt={FEATURED_PRODUCT.imageAlt} loading="lazy" decoding="async" />
+          </a>
+          <div className="home-work__feature-copy">
+            <span className="eyebrow">{FEATURED_PRODUCT.context}</span>
+            <h3>{FEATURED_PRODUCT.name}</h3>
+            <p>{FEATURED_PRODUCT.description}</p>
+            <small className="home-work__feature-evidence">{FEATURED_PRODUCT.evidence}</small>
+            <a className="navlink" href={FEATURED_PRODUCT.href} target="_blank" rel="noopener noreferrer">Visit Azza <ArrowR /></a>
+          </div>
+        </article>
 
         {independentAndProducts.map((project) => (
           <article className="home-work__feature" key={project.name}>
