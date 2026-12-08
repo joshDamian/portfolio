@@ -48,16 +48,26 @@ export const IMPACT = {
     owner: "Azza",
     note: "Josh's achievement board.",
   },
-  "azza-commits": {
-    value: "2,052",
-    label: "of the 3,519 commits in the Azza bot repository are mine, about 70%.",
-    short: "of Azza's 3,519 commits",
+
+
+  "azza-deposits": {
+    value: "$6.5M",
+    label: "in customer deposits into Azza, measured on-chain and attributed to users, at about $80 a deposit. A separate measure from gross on-chain activity.",
+    short: "customer deposits, all time",
     kind: "outcome",
     owner: "Azza",
-    note: "git shortlog of Azza-whatsapp-bot, 2026-12-08: 2,052 of 3,519 commits under Josh's two author names.",
-    source: { label: "Azza git history, Dec 2026" },
+    note: "Afriflux venue page, data through 7 Dec 2026: $6.50M lifetime retail volume, average deposit $80.00.",
+    source: { label: "Afriflux, Dec 2026", href: "https://www.afriflux.xyz/venues/azza" },
   },
-
+  "azza-ignition": {
+    value: "1 of 6",
+    label: "finalists at Superteam's Ignition demo day, at Token2049 Singapore in October 2025.",
+    short: "Ignition demo day finalists",
+    kind: "recognition",
+    owner: "Azza",
+    note: "Blockworks coverage of the Ignition demo day (also: $5.7M volume over 8 months, about 7,000 users, no marketing spend, as reported then). Blockworks blocks automated reading; wording checked via search results only.",
+    source: { label: "Blockworks", href: "https://blockworks.co/news/token2049-singapore-dev-projects" },
+  },
   "azza-dec-deposits": {
     value: "$1.58M",
     label: "in cNGN was deposited into Azza wallets in the first three days of December 2026, 2.1 times Azza's best full month.",

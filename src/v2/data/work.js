@@ -42,7 +42,7 @@ const WORK = {
       "A stablecoin bank that lives in WhatsApp. People buy, save, send and cash out dollar stablecoins in a chat, and an AI understands what they mean.",
     impact: ["azza-users", "azza-volume", "azza-chains"],
     claim: "people bank in stablecoins without leaving WhatsApp.",
-    evidence: ["azza-dec-deposits", "azza-share", "azza-commits"],
+    evidence: ["azza-deposits", "azza-dec-deposits", "azza-share", "azza-ignition"],
     linkLabel: "Visit Azza",
     story: {
       context:
