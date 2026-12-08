@@ -144,7 +144,7 @@ describe("v2 home", () => {
     renderAt("/");
     const figures = Array.from(document.querySelectorAll(".hero3__fig")).map((el) => el.textContent);
     expect(figures).toEqual(HOME_LEDGER.map((id) => IMPACT[id].value));
-    expect(figures).toEqual(["12,000+", "$20M+", "70%"]);
+    expect(figures).toEqual(["12,000+", "$20M+", "~$140K"]);
     expect(screen.getByRole("link", { name: /See the work/ })).toHaveAttribute("href", "/projects");
   });
 
@@ -199,7 +199,7 @@ describe("v2 projects index", () => {
     const expected = CATALOG.filter((item) => item.type === "client").length;
     expect(document.querySelectorAll(".scards .scard")).toHaveLength(expected);
     const agency = Array.from(document.querySelectorAll(".context-note2 .receipt__fig")).map((el) => el.textContent);
-    expect(agency).toEqual(["~$140K", "70%"]);
+    expect(agency).toEqual(["~$140K"]);
 
     fireEvent.click(screen.getByRole("button", { name: /^All/ }));
     expect(document.querySelectorAll(".scards .scard")).toHaveLength(13);
@@ -567,7 +567,7 @@ describe("v2 about", () => {
     expect(screen.getByRole("heading", { name: /Product Engineer, Blocverse/ })).toBeInTheDocument();
     expect(screen.queryByText(/Lead Software Developer/)).toBeNull();
     const impact = Array.from(document.querySelectorAll(".career__impact strong")).map((el) => el.textContent);
-    expect(impact).toEqual(["12,000+", "$20M+", "~$140K", "70%"]);
+    expect(impact).toEqual(["12,000+", "$20M+", "~$140K"]);
     expect(document.querySelectorAll(".awards__item")).toHaveLength(RECOGNITION.length);
   });
 
