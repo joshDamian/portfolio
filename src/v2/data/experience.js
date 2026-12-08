@@ -1,4 +1,4 @@
-/* Career history. Keep project-specific detail in the project index/case studies. */
+/* Career history. Keep project-specific detail in the project index and case studies. */
 export const EXPERIENCE = [
   {
     role: "Co-Founder & CTO",
@@ -33,27 +33,11 @@ export const EXPERIENCE = [
     company: "Antler",
     period: "Oct 2022 – Dec 2022",
     icon: "lightbulb",
-    intro: {
-      before: "Three months of design thinking, meeting people and hearing other points of view. The best three months of my 2022.",
-    },
+    intro: { before: "Three months of design thinking, meeting people and hearing other points of view. The best three months of my 2022." },
     activities: [
       { icon: "users-gear", text: "Took part in design-thinking sessions with other founders." },
       { icon: "user-check", text: "Learned to start from the user's problem." },
       { icon: "handshake", text: "Met industry experts and investors." },
-    ],
-  },
-  {
-    role: "Fullstack Developer / Co-founder",
-    company: "Ecorun",
-    period: "Jul 2020 – Mar 2021",
-    icon: "rocket",
-    intro: {
-      before: "A social-commerce startup. I built a store-management system for people selling on social media. It got some users, but we shut it down. It was the first thing I built that people used.",
-    },
-    activities: [
-      { icon: "brain", text: "Tried a wide range of technology, from bare metal to frameworks." },
-      { icon: "user-cog", text: "Got my first experience of building a company." },
-      { icon: "laptop-code", text: "Got hooked on web development." },
     ],
   },
   {
