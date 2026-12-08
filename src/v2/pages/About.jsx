@@ -25,7 +25,7 @@ export default function About() {
   return (
     <>
       <header className="section section--tight wrap">
-        <h1 className="display page-title">About</h1>
+        <h1 className="page-title2">About</h1>
       </header>
 
       <section className="wrap about-intro">
@@ -49,7 +49,7 @@ export default function About() {
       </section>
 
       <section className="section wrap" aria-labelledby="career-title">
-        <h2 className="h2" id="career-title">
+        <h2 className="bold-title" id="career-title">
           Career
         </h2>
         <ol className="career">
@@ -93,9 +93,14 @@ export default function About() {
       </section>
 
       <section className="section wrap" aria-labelledby="recognition-title">
-        <h2 className="h2" id="recognition-title">
-          Recognition
-        </h2>
+        <div className="section-head">
+          <h2 className="bold-title" id="recognition-title">
+            Recognition
+          </h2>
+          <Link className="textlink textlink--strong" to={v2Routes.experiments}>
+            The experiments journal
+          </Link>
+        </div>
         <ul className="awards awards--wide">
           {RECOGNITION.map((award) => (
             <li className="awards__item" key={award.event}>
@@ -103,7 +108,7 @@ export default function About() {
               <span className="awards__main">
                 <strong>{award.result}</strong>, {award.event}
                 <span className="awards__project">
-                  {award.project}
+                  <Link to={v2Routes.experiment(award.project.toLowerCase().replace(/\s+/g, "-"))}>{award.project}</Link>
                   {award.note ? `. ${award.note}` : ""}
                 </span>
               </span>
@@ -113,14 +118,14 @@ export default function About() {
       </section>
 
       <section className="section wrap">
-        <div className="closer">
+        <div className="closer closer--ink">
           <h2 className="h2 closer__title">Work with me</h2>
           <p className="closer__text closer__email">{MY_EMAIL}</p>
           <div className="closer__actions">
-            <a className="btn btn--accent" href={`mailto:${MY_EMAIL}?subject=Hello`}>
+            <a className="btn btn--sky" href={`mailto:${MY_EMAIL}?subject=Hello`}>
               Email me
             </a>
-            <button className="btn" type="button" onClick={async () => setCopied(await copyToClipboard(MY_EMAIL))}>
+            <button className="btn btn--on-ink" type="button" onClick={async () => setCopied(await copyToClipboard(MY_EMAIL))}>
               {copied ? "Copied" : "Copy address"}
             </button>
           </div>

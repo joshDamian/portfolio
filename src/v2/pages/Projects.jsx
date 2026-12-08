@@ -1,13 +1,14 @@
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { v2Routes } from "../config";
 import { CATALOG, WORK_TYPES } from "../data/work";
-import ProjectCard from "../components/ProjectCard";
-import Ledger from "../components/Ledger";
+import { FigureReceipts } from "../components/Story";
+import StatementCard from "../components/StatementCard";
 import usePageMetadata from "../hooks/usePageMetadata";
 
 export default function Projects() {
   usePageMetadata({
     title: "Work",
-    description: "Products, client work and independent projects by Joshua Avoaja, since 2021.",
+    description: "Products, client work and independent projects by Joshua Avoaja, since 2021, each with its evidence.",
     path: "/projects",
   });
   const [params, setParams] = useSearchParams();
@@ -22,16 +23,16 @@ export default function Projects() {
     else next.set("type", id);
     setParams(next);
   };
-
   const count = (id) => CATALOG.filter((item) => item.type === id).length;
 
   return (
     <>
       <header className="section section--tight wrap">
-        <h1 className="display page-title">Work</h1>
-        <p className="lead page-lead">
-          {CATALOG.length} projects since {first}: a product I co-founded, client work delivered through
-          Blocverse, and things I built on my own.
+        <h1 className="page-title2">Work</h1>
+        <p className="page-lead2">
+          {CATALOG.length} projects since {first}: a product I co-founded, client work delivered through Blocverse,
+          and things I built for myself. Hackathon builds and research live in the{" "}
+          <Link to={v2Routes.experiments}>experiments journal</Link>.
         </p>
 
         <div className="chiprow" role="group" aria-label="Filter by kind of work">
@@ -57,17 +58,17 @@ export default function Projects() {
 
       <div className="wrap">
         {active === "client" && (
-          <div className="context-note">
+          <div className="context-note2">
             <p>
-              Client projects I led through Blocverse, a software agency. Across them:
+              Client projects I led through Blocverse, a software agency. Across them, one figure for the agency:
             </p>
-            <Ledger ids={["blocverse-revenue"]} size="sm" label="Blocverse outcome" />
+            <FigureReceipts ids={["blocverse-revenue"]} label="Blocverse outcome" />
           </div>
         )}
         {shown.length > 0 ? (
-          <div className="cards">
+          <div className="scards">
             {shown.map((item) => (
-              <ProjectCard key={item.slug} project={item} />
+              <StatementCard key={item.slug} item={item} tone={item.type === "product" ? "ink" : "paper"} headingLevel={2} />
             ))}
           </div>
         ) : (

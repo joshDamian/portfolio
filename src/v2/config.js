@@ -21,6 +21,8 @@ export const v2Routes = {
   home: V2_BASE || "/",
   projects: `${V2_BASE}/projects`,
   pinboard: `${V2_BASE}/pinboard`,
+  experiments: `${V2_BASE}/experiments`,
+  experiment: (id) => `${V2_BASE}/experiments/${id}`,
   about: `${V2_BASE}/about`,
   contact: `${V2_BASE}/contact`,
   caseStudy: (id) => `${V2_BASE}/projects/${id}`,

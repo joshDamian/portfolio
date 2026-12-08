@@ -8,6 +8,7 @@ import "./redesign.css";
 const NAV = [
   { to: v2Routes.home, label: "Home", end: true },
   { to: v2Routes.projects, label: "Work" },
+  { to: v2Routes.experiments, label: "Experiments" },
   { to: v2Routes.pinboard, label: "Pinboard" },
   { to: v2Routes.about, label: "About" },
   { to: v2Routes.contact, label: "Contact" },

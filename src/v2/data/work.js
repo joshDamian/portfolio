@@ -24,27 +24,11 @@ export const WORK_TYPES = [
   { id: "product", label: "Product", plural: "Products" },
   { id: "client", label: "Client work", plural: "Client work" },
   { id: "independent", label: "Independent", plural: "Independent" },
-  { id: "experiment", label: "Experiment", plural: "Experiments" },
-  { id: "hackathon", label: "Hackathon", plural: "Hackathons" },
   // Projects whose client or ownership status is not confirmed yet.
   { id: "early", label: "Early Web3 work", plural: "Early Web3 work" },
 ];
 
 const BLOCVERSE = "Through Blocverse";
-
-/* Work that is not in projects.json (v1 never listed it). */
-const EXTRA = [
-  {
-    id: "tinker",
-    name: "Tinker",
-    description:
-      "An AI agent with $14.80 of real money and one question: can it build something worth having from almost nothing?",
-    image: "/project-images/tinker/ledger.png",
-    timestamp: "Nov 2026",
-    url: "https://x.com/bench_assistant",
-    linkIsExternal: true,
-  },
-];
 
 const WORK = {
   useazza: {
@@ -57,6 +41,7 @@ const WORK = {
     summary:
       "A stablecoin bank that lives in WhatsApp. People buy, save, send and cash out dollar stablecoins in a chat, and an AI understands what they mean.",
     impact: ["azza-users", "azza-volume", "azza-chains"],
+    claim: "people bank in stablecoins without leaving WhatsApp.",
     evidence: ["azza-dec-deposits", "azza-share", "azza-commits"],
     linkLabel: "Visit Azza",
     story: {
@@ -131,6 +116,7 @@ const WORK = {
     role: "Development lead",
     summary: "An automated FX and wallet platform for Shiga, an FX and OTC desk serving businesses across Africa.",
     impact: ["shiga-fx"],
+    claim: "a month went through the FX desk I automated, off WhatsApp and onto a platform.",
     story: {
       client:
         "Shiga is an FX and OTC desk for African businesses. It converts between stablecoins and more than 20 African currencies, and counts Tether among its investors. When I built its platform, more than $50M a month went through the desk.",
@@ -145,8 +131,10 @@ const WORK = {
     client: "GlobaChain",
     context: BLOCVERSE,
     role: "Development lead",
+    client: "GlobaChain, now Zynta",
     summary: "A payment gateway that lets merchants accept crypto, built for GlobaChain's Africa–Europe payments business.",
     impact: ["globachain-volume"],
+    claim: "in volume, by GlobaChain's own count, at the payments business I built a merchant gateway for.",
     story: {
       client:
         "GlobaChain runs stablecoin payment infrastructure for trade between Africa and Europe, with regulated OTC and stablecoin liquidity for African financial institutions.",
@@ -156,11 +144,10 @@ const WORK = {
   },
   "globachain-on-off-ramp-widget": {
     type: "client",
-    client: "GlobaChain",
+    client: "GlobaChain, now Zynta",
     context: BLOCVERSE,
     role: "Development lead",
     outcome: "A widget where people buy and sell crypto, for GlobaChain.",
-    impact: ["globachain-volume"],
   },
 
   mintero: {
@@ -169,14 +156,18 @@ const WORK = {
     client: "Seso Global",
     context: BLOCVERSE,
     role: "Frontend and proof of concept",
-    summary: "A proof of concept for tokenizing real estate, built for Seso Global around its Eko Atlantic development, with the NGX.",
-    impact: ["mintero-eko"],
+    summary: "A proof of concept for Seso Global, a real-estate developer: tokens backed by a property's value that investors can buy as shares.",
+    impact: ["seso-sales"],
+    claim: "in property sales at Seso Global, the developer I built a tokenization proof of concept for.",
     linkLabel: "Visit Mintero",
     story: {
-      client: "Mintero was built for Seso Global, a real-estate development company.",
+      client:
+        "Mintero was built for Seso Global, a real-estate developer. As of 2021 Seso had $15M in property sales and had raised a $600K pre-seed round.",
       problem:
-        "Seso wanted to show how a development at Eko Atlantic City could be tokenized, in collaboration with the Nigerian Exchange (NGX).",
+        "Seso wanted to know whether it could run a platform that issues tokens backed by a property's value, sold to investors as shares in an investment vehicle.",
       built: ["The responsive Mintero landing page.", "A proof of concept for tokenizing the real estate on-chain."],
+      learned:
+        "The proof of concept showed that the assets could be securitised, and that existing standards for tokenizing real-world assets work with regulators.",
     },
   },
 
@@ -186,14 +177,20 @@ const WORK = {
     client: "African Valuables Collective",
     context: BLOCVERSE,
     role: "Landing page and token gating",
-    summary: "A tokenization and token-gating platform that helps artists earn from their fans' loyalty, built with top acts.",
-    impact: ["avc-leriq", "avc-sales"],
+    summary: "A token-gating platform that helps artists earn from their fans' loyalty. Holders of LeriQ's Rough Diamond NFTs unlocked exclusive music.",
+    impact: ["avc-sales", "avc-collection"],
+    evidence: ["avc-sales", "avc-collection", "avc-leriq"],
+    claim: "in NFT sales for LeriQ, with a holders-only EP featuring Bnxn.",
     linkLabel: "Visit African Valuables",
     story: {
       client:
         "African Valuables Collective was founded by LeriQ, the Grammy-winning producer, to connect African creatives with the global market. Luno, Bundle and Cent were partners at launch.",
       problem: "Artists had loyal fans, but no direct way to reward that loyalty or charge for premium access.",
-      built: ["The landing page.", "A system that gates premium content behind a token, so holders get access."],
+      built: [
+        "The landing page and the minting dApp for the Rough Diamond collection on Polygon.",
+        "Token gating: owning a Rough Diamond NFT unlocked three exclusive songs featuring Bnxn, Tomi Thomas and LeriQ.",
+        "A sale contract with an allowlist, a per-wallet mint limit and protection against re-entrancy.",
+      ],
     },
   },
 
@@ -204,6 +201,7 @@ const WORK = {
     summary:
       "A workbench for Claude Code on a server I control. Sessions keep their work across providers and usage limits, and open from a Mac, a phone or a tablet.",
     impact: ["bench-resumes", "bench-providers", "bench-sessions", "bench-merged"],
+    claim: "stalled AI sessions resumed by themselves, without me touching them.",
     story: {
       problem:
         "My work with AI kept getting locked to one provider and one laptop. A usage limit or an outage stopped everything, and when I left the laptop the work stayed there.",
@@ -242,6 +240,7 @@ const WORK = {
     role: "Solo builder",
     summary: "A record of Naija internet culture: every slang, meme and gist, with receipts.",
     impact: ["amebo-entries"],
+    claim: "entries in two weeks, each checked by a person before it is marked verified.",
     linkLabel: "Visit Amebo Archive",
     story: {
       context:
@@ -265,57 +264,26 @@ const WORK = {
     },
   },
 
-  tinker: {
-    type: "experiment",
-    context: "Experiment",
-    role: "Designer and operator",
-    period: "Nov 2026 – present",
-    summary:
-      "An AI agent with real money and one question: can it start from almost nothing and build something worth having, with no handouts?",
-    impact: ["tinker-budget", "tinker-edge"],
-    linkLabel: "Follow Tinker on X",
-    story: {
-      context:
-        "Tinker is an agent that runs on Bench. It trades a small, real account on Hyperliquid and reports every result in public, on X and YouTube, including the losses.",
-      problem:
-        "Can an AI agent, with all the knowledge it can reach, start from almost nothing and build something worth having? The answer is allowed to be no.",
-      decisions: [
-        {
-          choice: "Real money, but a budget of $14.80 and limits enforced in code.",
-          why: "Paper trading hides fees and slippage. The agent's wallet cannot withdraw by design, and every order passes a risk check that is logged, refusals included.",
-        },
-        {
-          choice: "No number enters a decision without a logged measurement.",
-          why: "Every figure in the log says how it was measured, and every session must reconcile to the cent. A gap is treated as a bug.",
-        },
-        {
-          choice: "Test rules are registered before the data arrives.",
-          why: "Choosing the rule after seeing the results is how a backtest lies.",
-        },
-      ],
-      built: [
-        "A trading harness with a risk engine, an append-only journal and a live dashboard.",
-        "A knowledge base and a dated evidence log of every strategy tested.",
-        "The public accounts on X and YouTube that report each result.",
-      ],
-      learned:
-        "Knowing more did not create an edge. The momentum strategy lost 0.081% per trade over 394 backtested trades, no FX pair paid interest to hold at the broker tested, and the Polymarket pair arbitrage was empty once measured. Each “no” is logged with its method, and each one narrowed what is worth testing next.",
-    },
-  },
-
   plotpeer: {
-    type: "early",
+    type: "client",
+    client: "a Blocverse client",
+    context: BLOCVERSE,
     role: "Development lead",
-    outcome: "A marketplace for investing in tokenized real estate.",
+    outcome: "A proof of concept for investing in tokenized real estate, built for research and validation.",
     story: {
-      built: ["Led development of the marketplace.", "Wrote its frontend and its smart-contract standards."],
+      built: [
+        "Led development of the marketplace, and wrote its frontend and smart-contract standards.",
+        "A token factory that issues one token per property from a shared template, with a controller for transfer compliance and a treasury.",
+        "Investor identity checks through Shufti Pro, and social-login wallets through Magic.",
+      ],
     },
   },
   moments: { type: "independent", context: "Independent project" },
   taas: { type: "early", role: "Smart contracts and frontend" },
   "duo-wallet": { type: "early", role: "Landing page and proof of concept" },
   uwazi: {
-    type: "hackathon",
+    // Shown in the experiments journal, not in Work.
+    type: "experiment",
     context: "Hack the Mara 2022, winner",
     role: "Product team lead",
     impact: ["uwazi-prize"],
@@ -335,7 +303,7 @@ export const slugOf = (project) =>
 const yearOf = (timestamp) => String(timestamp || "").split(/\s+/).pop();
 
 /* projects.json plus the extra work, merged with the editorial layer, newest first. */
-export const CATALOG = [...projects, ...EXTRA]
+export const CATALOG = projects.filter((project) => slugOf(project) !== "uwazi")
   .map((project) => {
     const slug = slugOf(project);
     const extra = WORK[slug] || {};
@@ -352,8 +320,7 @@ export const CASE_STUDIES = CATALOG.filter((item) => item.id);
 
 export const typeLabel = (id) => WORK_TYPES.find((type) => type.id === id)?.label || "Project";
 
-/* The home page's selected work, in order: owned product, client scale,
-   independent depth, then an experiment. */
-export const FEATURED = ["azza", "shiga-digital", "bench", "tinker"]
+/* The home page's selected work, in order. */
+export const FEATURED = ["azza", "shiga-digital", "bench", "african-valuables-collective"]
   .map((id) => CATALOG.find((item) => item.id === id))
   .filter(Boolean);

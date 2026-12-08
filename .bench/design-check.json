@@ -2,12 +2,13 @@
   "routes": [
     "/",
     "/projects",
+    "/projects?type=client",
     "/projects/azza",
-    "/projects/bench",
     "/projects/shiga-digital",
-    "/projects/tinker",
-    "/projects/mintero",
-    "/projects/amebo-archive",
+    "/projects/bench",
+    "/experiments",
+    "/experiments/tinker",
+    "/experiments/uwazi",
     "/about",
     "/contact",
     "/does-not-exist"

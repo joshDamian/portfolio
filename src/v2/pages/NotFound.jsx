@@ -8,7 +8,7 @@ export default function NotFound({ what = "page" }) {
   return (
     <section className="section wrap notfound">
       <h1 className="display page-title">
-        {what === "project" ? "No such project" : "This page is not here"}
+        {what === "project" ? "No such project" : what === "experiment" ? "No such experiment" : "This page is not here"}
       </h1>
       <p className="lead page-lead">
         The link may be old, or mistyped. The work is all in one place.

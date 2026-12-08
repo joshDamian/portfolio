@@ -115,13 +115,13 @@ export const IMPACT = {
     note: "GlobaChain's Stellar Community Fund submission: $40M over 10 months. Self-reported and undated. Confirm with Josh.",
     source: { label: "Stellar Community Fund", href: "https://communityfund.stellar.org/submissions/recuYdA4IXkFUtuLI" },
   },
-  "mintero-eko": {
-    value: "Eko Atlantic",
-    label: "was the asset in the proof of concept: tokenizing a Seso Global development at Eko Atlantic City, with the Nigerian Exchange (NGX).",
-    short: "tokenization proof of concept, with NGX",
+  "seso-sales": {
+    value: "$15M",
+    label: "in property sales at Seso Global as of 2021, the real-estate developer behind Mintero.",
+    short: "property sales at Seso",
     kind: "client",
     owner: "Mintero",
-    note: "Supplied by Josh. No public source found.",
+    note: "Supplied by Josh, as of 2021. Name Seso only.",
   },
   "avc-leriq": {
     value: "LeriQ",
@@ -133,12 +133,21 @@ export const IMPACT = {
     source: { label: "Music In Africa", href: "https://musicinafrica.net/magazine/nigerian-producer-launch-nft-platform-african-creatives/" },
   },
   "avc-sales": {
-    value: "$20K+",
-    label: "in NFT sales on the African Valuables Collective platform.",
-    short: "NFT sales",
+    value: "~$100K",
+    label: "in NFT sales in 2022, including a token-gated, holders-only EP with LeriQ and Bnxn.",
+    short: "NFT sales in 2022",
     kind: "outcome",
     owner: "African Valuables Collective",
-    note: "From an earlier CV summary. Confirm with Josh.",
+    note: "Supplied by Josh: about $100K in 2022.",
+  },
+  "avc-collection": {
+    value: "3,333",
+    label: "NFTs in the Rough Diamond genesis collection, in 13 variations. The pre-sale sold out.",
+    short: "NFTs in the genesis collection",
+    kind: "outcome",
+    owner: "African Valuables Collective",
+    note: "avc-dapp collection copy; pre-sale 12 Aug 2022 marked sold out.",
+    source: { label: "African Valuables dApp", href: "https://github.com/Blocverse01/avc-dapp" },
   },
 
   /* Usage: Josh's own tools, measured from their records. */

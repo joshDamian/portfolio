@@ -86,12 +86,17 @@ export function Decisions({ items }) {
             <h3 className="dcard__k">{item.over ? "Over" : "Why"}</h3>
             <p>{item.over || item.why}</p>
           </div>
-          {(item.cost || item.tradeoff) && (
+          {(item.cost || item.tradeoff) ? (
             <div className="dcard__col">
               <h3 className="dcard__k">It cost</h3>
               <p>{item.cost || item.tradeoff}</p>
             </div>
-          )}
+          ) : item.over && item.why ? (
+            <div className="dcard__col">
+              <h3 className="dcard__k">Why</h3>
+              <p>{item.why}</p>
+            </div>
+          ) : null}
         </li>
       ))}
     </ol>

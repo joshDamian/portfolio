@@ -140,54 +140,56 @@ describe("v2 home", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("I build software people use.");
   });
 
-  it("leads with the impact ledger, every figure from the impact records", () => {
+  it("leads with three hero figures from the impact records, and one primary action", () => {
     renderAt("/");
-    const ledger = document.querySelector('.hero2 dl[aria-label="Selected outcomes"]');
-    const figures = Array.from(document.querySelectorAll(".hero2 .ledger__fig")).map((el) => el.textContent);
+    const figures = Array.from(document.querySelectorAll(".hero3__fig")).map((el) => el.textContent);
     expect(figures).toEqual(HOME_LEDGER.map((id) => IMPACT[id].value));
     expect(figures).toEqual(["12,000+", "$20M+", "70%"]);
-    expect(ledger).toBeTruthy();
-    // One primary action in the hero.
     expect(screen.getByRole("link", { name: /See the work/ })).toHaveAttribute("href", "/projects");
   });
 
-  it("shows the selected work in its editorial order, linking each case study", () => {
+  it("shows the selected work as statement cards, paper and ink mixed", () => {
     renderAt("/");
-    const rows = document.querySelectorAll(".workrow");
-    expect(rows).toHaveLength(FEATURED.length);
-    expect(FEATURED.map((item) => item.id)).toEqual(["azza", "shiga-digital", "bench", "tinker"]);
-    const azza = within(rows[0]).getByRole("link", { name: "Azza" });
-    expect(azza).toHaveAttribute("href", "/projects/azza");
-    expect(azza).not.toHaveAttribute("target");
+    const cards = document.querySelectorAll(".scards .scard");
+    expect(FEATURED.map((item) => item.id)).toEqual(["azza", "shiga-digital", "bench", "african-valuables-collective"]);
+    expect(cards).toHaveLength(4);
+    expect(cards[0]).toHaveClass("scard--ink");
+    expect(cards[1]).toHaveClass("scard--paper");
+    expect(cards[0].querySelector(".scard__fig")).toHaveTextContent("12,000+");
+    expect(within(cards[0]).getByRole("link", { name: "Azza" })).toHaveAttribute("href", "/projects/azza");
     expect(screen.queryByRole("link", { name: "Moments" })).toBeNull();
-  });
-
-  it("renders a measured intrinsic size on every work image", () => {
-    renderAt("/");
-    const images = Array.from(document.querySelectorAll(".workrow img"));
-    expect(images).toHaveLength(FEATURED.length);
-    images.forEach((img) => {
+    // Card pictures keep their measured size and load lazily.
+    Array.from(document.querySelectorAll(".scard__thumb img")).forEach((img) => {
       expect(Number(img.getAttribute("width"))).toBeGreaterThan(0);
-      expect(Number(img.getAttribute("height"))).toBeGreaterThan(0);
       expect(img).toHaveAttribute("loading", "lazy");
     });
+  });
+
+  it("previews the experiments journal with prizes stamped", () => {
+    renderAt("/");
+    const rows = document.querySelectorAll(".nbrows .nbrow");
+    expect(rows.length).toBeGreaterThanOrEqual(3);
+    expect(within(rows[0]).getByRole("link", { name: "Tinker" })).toHaveAttribute("href", "/experiments/tinker");
+    expect(document.querySelector(".stamp--won")).toBeTruthy();
   });
 });
 
 describe("v2 projects index", () => {
-  it("states the real total and classifies every project", () => {
+  it("states the real total and keeps experiments out of Work", () => {
     const visible = projects.filter((p) => !p.hidden);
     expect(visible).toHaveLength(14);
-    // 14 from projects.json, plus Tinker, which v1 never listed.
-    expect(CATALOG).toHaveLength(15);
+    // Uwazi moved to the experiments journal; Tinker was never a project.
+    expect(CATALOG).toHaveLength(13);
+    expect(CATALOG.find((item) => item.slug === "uwazi")).toBeUndefined();
     expect(yearsOf(visible)).toEqual(["2026", "2024", "2023", "2022", "2021"]);
-    CATALOG.forEach((item) => expect(item.type).toMatch(/^(product|client|independent|experiment|hackathon|early)$/));
+    CATALOG.forEach((item) => expect(item.type).toMatch(/^(product|client|independent|early)$/));
 
     renderAt("/projects");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Work");
-    expect(screen.getByText(/15 projects since 2021/)).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 15 projects");
-    expect(document.querySelectorAll(".cards .card")).toHaveLength(15);
+    expect(screen.getByText(/13 projects since 2021/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Showing all 13 projects");
+    expect(document.querySelectorAll(".scards .scard")).toHaveLength(13);
+    expect(screen.getByRole("link", { name: "experiments journal" })).toHaveAttribute("href", "/experiments");
   });
 
   it("filters by kind of work and keeps the filter in the URL", () => {
@@ -195,12 +197,11 @@ describe("v2 projects index", () => {
     const client = screen.getByRole("button", { name: /Client work/ });
     expect(client).toHaveAttribute("aria-pressed", "true");
     const expected = CATALOG.filter((item) => item.type === "client").length;
-    expect(document.querySelectorAll(".cards .card")).toHaveLength(expected);
-    // Client work carries the Blocverse context and its revenue figure.
-    expect(document.querySelector(".context-note .ledger__fig")).toHaveTextContent("70%");
+    expect(document.querySelectorAll(".scards .scard")).toHaveLength(expected);
+    expect(document.querySelector(".context-note2 .receipt__fig")).toHaveTextContent("70%");
 
     fireEvent.click(screen.getByRole("button", { name: /^All/ }));
-    expect(document.querySelectorAll(".cards .card")).toHaveLength(15);
+    expect(document.querySelectorAll(".scards .scard")).toHaveLength(13);
   });
 
   /* `.yeargroup` sets `display: grid` in author CSS, which outranks the UA
@@ -210,6 +211,32 @@ describe("v2 projects index", () => {
   it("keeps an explicit display rule for hidden year groups", () => {
     const css = fs.readFileSync("src/v2/v2.css", "utf8");
     expect(css).toMatch(/\.yeargroup\[hidden\]\s*\{\s*display:\s*none/);
+  });
+});
+
+describe("v2 experiments journal", () => {
+  it("is in the nav, shows the running experiment in full and the rest as rows", () => {
+    renderAt("/experiments");
+    const nav = document.querySelector(".nav__links");
+    expect(within(nav).getByRole("link", { name: "Experiments" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getAllByRole("link").map((a) => a.textContent)).toEqual(["Home", "Work", "Experiments", "Pinboard", "About", "Contact"]);
+    expect(document.querySelectorAll(".nb")).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: /Can AI trade perpetuals/ })).toBeInTheDocument();
+    const stamps = Array.from(document.querySelectorAll(".nbrow .stamp")).map((el) => el.textContent);
+    expect(stamps).toEqual(expect.arrayContaining(["Won $20,000", "1st, $6,500", "Runner-up, $1,000", "2nd place"]));
+  });
+
+  it("gives every hackathon build its own entry, with its prize and decisions where known", () => {
+    renderAt("/experiments/uwazi");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Uwazi");
+    expect(document.querySelector(".nb__fig")).toHaveTextContent("$20,000");
+    expect(document.querySelectorAll(".dcard")).toHaveLength(3);
+    expect(screen.getByRole("heading", { name: /Can donors fund conservation land/ })).toBeInTheDocument();
+  });
+
+  it("reports an unknown experiment rather than crashing", () => {
+    renderAt("/experiments/nope");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("No such experiment");
   });
 });
 

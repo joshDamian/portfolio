@@ -14,6 +14,8 @@ import V2Projects from "./v2/pages/Projects";
 import V2ProjectDetail from "./v2/pages/ProjectDetail";
 import V2Pinboard from "./v2/pages/Pinboard";
 import V2NotFound from "./v2/pages/NotFound";
+import V2Experiments from "./v2/pages/Experiments";
+import V2ExperimentDetail from "./v2/pages/ExperimentDetail";
 
 /* v1 is kept for comparison only, so it loads on demand: its Tailwind
    utilities, AOS and Poppins never ship to the v2 site. Layout.jsx brings
@@ -55,6 +57,8 @@ function App() {
           <Route path="projects" element={<V2Projects />} />
           <Route path="projects/:id" element={<V2ProjectDetail />} />
           <Route path="pinboard" element={<V2Pinboard />} />
+          <Route path="experiments" element={<V2Experiments />} />
+          <Route path="experiments/:id" element={<V2ExperimentDetail />} />
           <Route path="*" element={<V2NotFound />} />
         </Route>
       </Routes>
