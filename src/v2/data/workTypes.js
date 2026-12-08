@@ -1,20 +1,19 @@
-// Work ownership is classified separately from the employer timeline.
-// Blocverse client engagements stay projects, not separate jobs.
+// Work context is distinct from employer history. Classification is centralised
+// here so the archive and homepage use the same labels.
 export const WORK_TYPES = [
-  { id: "all", label: "Everything" },
+  { id: "all", label: "All" },
   { id: "product", label: "Products" },
   { id: "client", label: "Client work" },
   { id: "independent", label: "Independent" },
-  { id: "other", label: "Other projects" },
+  { id: "experiment", label: "Experiments" },
+  { id: "other", label: "Other" },
 ];
 
 const TYPE_BY_ID = {
   bench: "independent",
+  moments: "independent",
   "amebo-archive": "independent",
-  useazza: "product",
   "globachain-merchant": "client",
-  "globachain-on/off-ramp-widget": "client",
-  taas: "client",
   "shiga-digital": "client",
   plotpeer: "client",
   mintero: "client",
@@ -32,5 +31,5 @@ export function projectType(project) {
 
 export function projectTypeLabel(project) {
   const type = projectType(project);
-  return WORK_TYPES.find((item) => item.id === type)?.label || "Other projects";
+  return WORK_TYPES.find((item) => item.id === type)?.label || "Other";
 }
