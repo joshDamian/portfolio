@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import PINS from "../data/pins";
 import { PinBody, pinLabel } from "../components/PinCard";
 import PinDetail from "../components/PinDetail";
+import usePageMetadata from "../hooks/usePageMetadata";
 
 /* Stable pseudo-random in [0, 1) from a string, so each pin's tilt, jitter and
    fastener are the same on every visit — a mess, but always the same mess. */
@@ -26,6 +27,8 @@ function shuffled(list) {
 }
 
 export default function Pinboard() {
+  usePageMetadata({ title: "Pinboard — Joshua Avoaja", description: "A personal collection of things worth keeping.", path: "/pinboard" });
+  usePageMetadata({ title: "Pinboard — Joshua Avoaja", description: "A personal collection of things worth keeping.", path: "/pinboard" });
   const [pins, setPins] = useState(PINS);
   const [tidy, setTidy] = useState(false);
   const [seed, setSeed] = useState(0);

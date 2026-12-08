@@ -99,7 +99,7 @@ export default function V2Layout() {
             </nav>
           </div>
           <div className="footer__note">
-            <span>Software developer, Nigeria</span>
+            <span>Product engineer, Nigeria</span>
             <span className="footer__meta">
               <a href={`mailto:${MY_EMAIL}`}>{MY_EMAIL}</a>
             </span>
