@@ -75,7 +75,7 @@ export default function ProjectDetail() {
           <dl className="case-facts">
             <div><dt>Role</dt><dd>{project.role || "See contribution below"}</dd></div>
             <div><dt>Period</dt><dd>{project.timestamp}</dd></div>
-            {project.linkIsExternal && project.url && <div><dt>External link</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer">Visit project / repository ↗</a></dd></div>}
+            {project.linkIsExternal && project.url && <div><dt>External link</dt><dd><a href={project.url} target="_blank" rel="noopener noreferrer">Visit project / repository ↗<span className="visually-hidden"> (opens in a new tab)</span></a></dd></div>}
           </dl>
         </div>
         <figure className="case-cover">
