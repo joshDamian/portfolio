@@ -1820,3 +1820,10 @@ html:has(.v2-root dialog[open]) {
   .v2-root .case-cover img { max-height: 320px; }
   .v2-root .case-story__section { grid-template-columns: 1fr; gap: var(--s3); }
 }
+
+.v2-root .home-work__feature-evidence { display: block; margin-top: var(--s2); color: var(--accent-text); font-size: var(--step--2); font-weight: 600; }
+.v2-root .case-evidence { display: grid; grid-template-columns: minmax(140px,.55fr) minmax(0,1.45fr); gap: var(--s6); padding-top: var(--s5); padding-bottom: var(--s5); border-top: 1px solid var(--line); }
+.v2-root .case-evidence > div { max-width: 68ch; }
+.v2-root .case-evidence .h2 { margin-bottom: var(--s3); }
+.v2-root .case-evidence p { color: var(--text-2); }
+@media (max-width: 760px) { .v2-root .case-evidence { grid-template-columns: 1fr; gap: var(--s3); } }
