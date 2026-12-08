@@ -21,6 +21,7 @@ function Intro({ intro }) {
 }
 
 export default function About() {
+  usePageMetadata({ title: "About — Joshua Avoaja", description: "How I approach product discovery, technical design and end-to-end software delivery.", path: "/about" });
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
