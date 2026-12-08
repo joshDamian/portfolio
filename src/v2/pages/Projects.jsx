@@ -2,35 +2,14 @@ import { useMemo, useState } from "react";
 import projects from "../../data/visibleProjects";
 import { yearOf, yearsOf } from "../lib/format";
 import ProjectCard from "../components/ProjectCard";
-
-const WORK_TYPES = [
-  { id: "all", label: "Everything" },
-  { id: "product", label: "Products" },
-  { id: "client", label: "Client work" },
-  { id: "independent", label: "Independent" },
-  { id: "other", label: "Other projects" },
-];
-
-// Ownership is only assigned where the current project record supports it.
-// Unclassified entries stay visible rather than being silently mislabelled.
-const TYPE_BY_ID = {
-  bench: "independent",
-  "amebo-archive": "independent",
-  "useazza": "product",
-};
-
-function typeOf(project) {
-  const id = project.id || project.name.toLowerCase().replaceAll(" ", "-");
-  return TYPE_BY_ID[id] || "other";
-}
+import { WORK_TYPES, projectType } from "../data/workTypes";
 
 export default function Projects() {
   const [type, setType] = useState("all");
   const [year, setYear] = useState("all");
   const years = yearsOf(projects);
   const filtered = useMemo(() => projects.filter((project) => {
-    const id = project.id || project.name.toLowerCase().replaceAll(" ", "-");
-    return (type === "all" || (type === "other" ? typeOf(project) === "other" : typeOf(project) === type))
+    return (type === "all" || (type === "other" ? projectType(project) === "other" : typeOf(project) === type))
       && (year === "all" || yearOf(project.timestamp) === year);
   }), [type, year]);
   const groups = years.map((value) => ({ year: value, items: filtered.filter((project) => yearOf(project.timestamp) === value) }));
