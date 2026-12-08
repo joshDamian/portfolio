@@ -223,7 +223,7 @@ describe("v2 experiments journal", () => {
     expect(document.querySelectorAll(".nb")).toHaveLength(1);
     expect(screen.getByRole("heading", { name: /Can AI trade perpetuals/ })).toBeInTheDocument();
     const stamps = Array.from(document.querySelectorAll(".nbrow .stamp")).map((el) => el.textContent);
-    expect(stamps).toEqual(expect.arrayContaining(["Won $20,000", "1st, $6,500", "Runner-up, $1,000", "2nd place"]));
+    expect(stamps).toEqual(expect.arrayContaining(["Won $20,000", "1st, $6,500", "Runner-up, $1,000", "2nd, $2,000"]));
   });
 
   it("gives every hackathon build its own entry, with its prize and decisions where known", () => {

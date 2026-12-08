@@ -53,13 +53,13 @@ export default function ExperimentDetail() {
         <NotebookEntry entry={entry} headingLevel={2} />
       </section>
 
-      {entry.image && (
-        <section className="wrap section--tight">
+      {(entry.images || (entry.image ? [{ src: entry.image, alt: entry.imageAlt || "" }] : [])).map((image) => (
+        <section className="wrap section--tight" key={image.src}>
           <div className="case__cover case__cover--natural">
-            <Picture src={entry.image} sizes="(min-width: 1120px) 1040px, 100vw" alt={entry.imageAlt || ""} decoding="async" />
+            <Picture src={image.src} sizes="(min-width: 1120px) 1040px, 100vw" alt={image.alt} decoding="async" />
           </div>
         </section>
-      )}
+      ))}
 
       {story.problem && (
         <section className="section wrap story2" aria-label="The problem">

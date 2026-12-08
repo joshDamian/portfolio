@@ -17,15 +17,23 @@ export const EXPERIMENTS = [
     year: "2026",
     status: "running",
     stamp: "Running",
-    image: "/project-images/tinker/trades.png",
-    imageAlt: "Tinker's closed perpetuals trades on Hyperliquid, 6 to 8 December 2026: market, entry, exit, size, leverage, profit or loss, and why each trade ended",
+    images: [
+      {
+        src: "/project-images/tinker/pnl.png",
+        alt: "Tinker's profit and loss over time, with deposits taken out, 25 November to 8 December 2026: it rises to about plus 3.80 dollars, falls to about minus 4, and ends near minus 2.50",
+      },
+      {
+        src: "/project-images/tinker/trades.png",
+        alt: "Tinker's closed perpetuals trades on Hyperliquid, 6 to 8 December 2026: market, entry, exit, size, leverage, profit or loss, and why each trade ended",
+      },
+    ],
     summary: "An AI agent trades a small, real account on Hyperliquid and reports every result in public, losses included.",
     facts: [
       ["Method", "Real money on Hyperliquid. Limits enforced in code, test rules registered before the data, and every number logged with how it was measured."],
       ["Tried", "Funding carry, 1-hour momentum, trend tickets, prediction-market arbitrage, and now a 5-minute follower that refuses about 6 in 7 signals."],
-      ["So far", "44 live trades, 26 wins, about break-even after $4.11 in fees."],
+      ["So far", "44 live trades, 26 wins. Down about $2.50 on $97.81 put in, after $4.11 in trading fees and a $1.00 transfer fee."],
     ],
-    result: { figure: "26 / 44", text: "winning trades, roughly break-even after fees. Not a profit yet." },
+    result: { figure: "26 / 44", text: "winning trades, and down about $2.50 overall. Not a profit yet." },
     learned:
       "A good win rate is not an edge once fees are paid. Each measured “no” narrowed what was worth testing next.",
     links: [{ label: "Follow Tinker on X", href: "https://x.com/bench_assistant" }],
@@ -60,16 +68,16 @@ export const EXPERIMENTS = [
     when: "Sep – Oct 2024",
     year: "2024",
     status: "won",
-    stamp: "2nd place",
+    stamp: "2nd, $2,000",
     event: "Neo X Grind Hackathon 2024",
     summary:
       "A WhatsApp bot for blockchain data: wallet balances, transaction lookups, activity alerts and charts, asked for in plain language.",
     facts: [
-      ["Event", "Neo X Grind Hackathon 2024, 2nd place"],
+      ["Event", "Neo X Grind Hackathon 2024, 2nd place, $2,000"],
       ["Team", "Built solo, in about three weeks."],
       ["Built", "Balances for native and ERC-20 tokens, transactions by hash, wallet alerts and network stats across EVM chains such as Ethereum and Arbitrum, and charts delivered as images."],
     ],
-    result: { figure: "2nd", text: "place at the Neo X Grind Hackathon, built solo." },
+    result: { figure: "$2,000", text: "second prize at the Neo X Grind Hackathon, built solo." },
     links: [
       { label: "Visit Onchain Buddy", href: "https://onchain-buddy.vercel.app/" },
       { label: "View the repository", href: "https://github.com/joshDamian/onchain-buddy" },
