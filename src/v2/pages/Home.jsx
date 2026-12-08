@@ -12,32 +12,23 @@ export default function Home() {
     <>
       <section className="hero wrap">
         <div className="hero__text">
-          <span className="eyebrow">Software developer</span>
-          {/* The space after <br /> is load-bearing: without it the text
-            alternative reads "Hi, I'm Josh.I build..." — a line break
-            contributes no whitespace. */}
+          <span className="eyebrow">Product engineer</span>
           <h1 className="display">
             Hi, I&apos;m Josh.
-            <br /> I build software people{" "}
+            <br /> I turn complicated ideas into software people{" "}
             <span className="hero__em">
               use
-              {/* hand-drawn underline — decoration only */}
-              <svg
-                className="hero__scribble"
-                viewBox="0 0 200 18"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                focusable="false"
-              >
+              <svg className="hero__scribble" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path d="M3 12 C 40 4, 80 4, 118 9 S 176 15, 197 6" />
               </svg>
             </span>
             .
           </h1>
           <p className="lead" style={{ marginTop: "var(--s5)" }}>
-            Most of my work happens before the code: working out how the system
-            fits together and what the person using it needs. Right now
-            that&apos;s Azza, a stablecoin bank for everyday people.
+            I work across product discovery, technical design and software
+            delivery — getting close to the problem, shaping the right thing
+            to build, then seeing it through. These days, I&apos;m building
+            Azza, a WhatsApp-first stablecoin payments product.
           </p>
           <div className="hero__actions">
             <Link className="btn btn--accent" to={v2Routes.projects}>
