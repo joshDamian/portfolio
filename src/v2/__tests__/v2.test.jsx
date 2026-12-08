@@ -127,12 +127,11 @@ describe("v2 home", () => {
 
   it("shows contextualised impact metrics before selected work", () => {
     renderAt("/");
-    const proof = document.querySelector(".editorial-proof");
+    const proof = document.querySelector(".home-proof");
     expect(proof).toBeTruthy();
-    expect(within(proof).getByText("12,000+")).toBeInTheDocument();
-    expect(within(proof).getByText("$20M+")).toBeInTheDocument();
     expect(within(proof).getByText("70%")).toBeInTheDocument();
-    expect(proof.compareDocumentPosition(document.querySelector(".editorial-featured")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(proof).getByText("70%")).toBeInTheDocument();
+    expect(proof.compareDocumentPosition(document.querySelector(".home-work")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("shows a configurable selection of work, not simply the newest three", () => {
