@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { asset, projectHref } from "../lib/format";
 import { cardSize } from "../data/imageSizes";
+import { projectTypeLabel } from "../data/workTypes";
 
 export const ArrowNE = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -33,7 +34,7 @@ export default function ProjectCard({ project }) {
 
   return (
     <article className="card">
-      <span className="card__kind">{isCaseStudy ? "Case study" : "Live site"}</span>
+      <span className="card__kind">{projectTypeLabel(project)}</span>
       <div className="card__media">
         {/* width/height are the measured intrinsic size — v1 sets none, so
             its cards reflow as each image decodes. */}
