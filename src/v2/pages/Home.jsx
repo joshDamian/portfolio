@@ -3,9 +3,9 @@ import projects from "../../data/visibleProjects";
 import { v2Routes } from "../config";
 import Reveal from "../components/Reveal";
 import ProjectCard, { ArrowR } from "../components/ProjectCard";
+import { FEATURED_PROJECT_IDS } from "../data/portfolio";
 
-const FEATURED = ["bench", "amebo-archive", "globachain-merchant"];
-const featured = FEATURED.map((id) => projects.find((project) => project.id === id || project.name.toLowerCase().replaceAll(" ", "-") === id)).filter(Boolean);
+const featured = FEATURED_PROJECT_IDS.map((id) => projects.find((project) => project.id === id || project.name.toLowerCase().replaceAll(" ", "-") === id)).filter(Boolean);
 
 export default function Home() {
   return (
