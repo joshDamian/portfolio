@@ -178,17 +178,17 @@ describe("v2 projects index", () => {
   it("states the real total and keeps experiments out of Work", () => {
     const visible = projects.filter((p) => !p.hidden);
     expect(visible).toHaveLength(14);
-    // Uwazi moved to the experiments journal; Tinker was never a project.
-    expect(CATALOG).toHaveLength(13);
-    expect(CATALOG.find((item) => item.slug === "uwazi")).toBeUndefined();
+    // Uwazi moved to the experiments journal; TAAS and Duo Wallet were dropped.
+    expect(CATALOG).toHaveLength(11);
+    ["uwazi", "taas", "duo-wallet"].forEach((slug) => expect(CATALOG.find((item) => item.slug === slug)).toBeUndefined());
     expect(yearsOf(visible)).toEqual(["2026", "2024", "2023", "2022", "2021"]);
     CATALOG.forEach((item) => expect(item.type).toMatch(/^(product|client|independent|early)$/));
 
     renderAt("/projects");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Work");
-    expect(screen.getByText(/13 projects since 2021/)).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("Showing all 13 projects");
-    expect(document.querySelectorAll(".scards .scard")).toHaveLength(13);
+    expect(screen.getByText(/11 projects since 2021/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Showing all 11 projects");
+    expect(document.querySelectorAll(".scards .scard")).toHaveLength(11);
     expect(screen.getByRole("link", { name: "experiments journal" })).toHaveAttribute("href", "/experiments");
   });
 
@@ -202,7 +202,7 @@ describe("v2 projects index", () => {
     expect(agency).toEqual(["~$140K"]);
 
     fireEvent.click(screen.getByRole("button", { name: /^All/ }));
-    expect(document.querySelectorAll(".scards .scard")).toHaveLength(13);
+    expect(document.querySelectorAll(".scards .scard")).toHaveLength(11);
   });
 
   /* `.yeargroup` sets `display: grid` in author CSS, which outranks the UA

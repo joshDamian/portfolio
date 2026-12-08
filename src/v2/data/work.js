@@ -308,8 +308,6 @@ const WORK = {
     },
   },
   moments: { type: "independent", context: "Independent project" },
-  taas: { type: "early", role: "Smart contracts and frontend" },
-  "duo-wallet": { type: "early", role: "Landing page and proof of concept" },
   uwazi: {
     // Shown in the experiments journal, not in Work.
     type: "experiment",
@@ -332,7 +330,11 @@ export const slugOf = (project) =>
 const yearOf = (timestamp) => String(timestamp || "").split(/\s+/).pop();
 
 /* projects.json plus the extra work, merged with the editorial layer, newest first. */
-export const CATALOG = projects.filter((project) => slugOf(project) !== "uwazi")
+/* Not in Work: Uwazi lives in the experiments journal, and TAAS and Duo
+   Wallet were dropped by Josh (answers form, 2026-12-08). */
+const LEFT_OUT = ["uwazi", "taas", "duo-wallet"];
+
+export const CATALOG = projects.filter((project) => !LEFT_OUT.includes(slugOf(project)))
   .map((project) => {
     const slug = slugOf(project);
     const extra = WORK[slug] || {};
