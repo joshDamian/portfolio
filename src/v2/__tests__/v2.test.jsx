@@ -296,8 +296,10 @@ describe("v2 case study", () => {
     expect(document.querySelectorAll(".tline__item").length).toBeGreaterThanOrEqual(5);
     // Public receipts link out to the original posts.
     const posts = document.querySelectorAll(".post");
-    expect(posts).toHaveLength(3);
-    expect(within(posts[0]).getByRole("link", { name: /View on X/ })).toHaveAttribute("href", expect.stringContaining("x.com/sophiadew"));
+    expect(posts).toHaveLength(6);
+    expect(within(posts[0]).getByRole("link", { name: /View on X/ })).toHaveAttribute("href", expect.stringContaining("x.com/SuperteamSG"));
+    // Quotes stay whole: a post that ends by switching to a competitor is not quoted.
+    expect(screen.queryByText(/Tonyy/)).toBeNull();
     // Afriflux's figure lives in the evidence receipts, not repeated as a quote.
     expect(document.querySelectorAll(".post--data")).toHaveLength(0);
     // The private incentives spec is not quoted anywhere.

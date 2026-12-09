@@ -58,6 +58,7 @@ export function PostReceipts({ ids, label }) {
             </figcaption>
             {post.figure && <p className="post__fig">{post.figure}</p>}
             <blockquote className="post__quote">{post.quote}</blockquote>
+            {post.note && <p className="post__note">{post.note}</p>}
           </figure>
           <p className="post__meta">
             <span>{post.reach}</span>

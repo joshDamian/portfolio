@@ -98,7 +98,7 @@ const WORK = {
         { when: "Aug 2026", what: "Expiry for stale requests and sessions, and the old single-agent pipeline deleted after every import was traced." },
         { when: "Nov 2026", what: "Faster replies: payment details extracted while the classifier runs, hiding about 1.5 seconds, and every model call capped at 10 seconds." },
       ],
-      posts: ["sophia", "tonyy", "caleb"],
+      posts: ["superteam", "dada", "sophia-interview", "kago", "sophia", "caleb"],
       built: [
         "The three-layer AI pipeline and its evaluation set.",
         "Payout routing that scores providers on health, cost and speed, with fallbacks when one fails.",

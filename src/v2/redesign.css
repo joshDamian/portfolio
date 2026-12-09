@@ -974,3 +974,4 @@
 .v2-root .case__cover--natural { aspect-ratio: auto; }
 .v2-root .case__cover--natural img { height: auto; }
 .v2-root .case__cover--natural::after { display: none; }
+.v2-root .post__note { margin: 0; color: var(--text-2); font-size: var(--step--1); }
