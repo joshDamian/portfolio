@@ -90,7 +90,7 @@ const WORK = {
         },
       ],
       timeline: [
-        { when: "Mar 2026", what: "The assistant learned to say \u201cI don't know\u201d instead of guessing, and it no longer depends on a single AI company." },
+        { when: "Mar 2026", what: "The assistant learned to say \u201cI don't know\u201d instead of guessing, and the AI behind it can be swapped without rewriting the bot." },
         { when: "Apr 2026", what: "Rebuilt so the AI only understands and replies, while plain code moves the money. Good past answers now teach new ones." },
         { when: "Apr 2026", what: "Running costs fell by about 70%. Simple requests skip the AI entirely, and smaller models handle the narrow jobs." },
         { when: "May 2026", what: "A hard rule: the AI can never make up an account number, address or balance. Those only come from Azza's own records." },
