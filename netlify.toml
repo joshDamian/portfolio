@@ -1,0 +1,6 @@
+# Netlify (branch previews) only. Cloudflare, which serves akachi.cc, does the
+# SPA fallback through wrangler.jsonc and rejects a _redirects file of this rule.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
